@@ -19,6 +19,7 @@ class Benchmark(ABC):
     scorings: tuple[str, ...] = ("sanitized", "raw")   # what score() returns besides sanitized_code
     max_new_tokens: int = 2048
     stops: tuple[str, ...] = ()
+    grammar: str | None = None                          # GBNF text for constrained decoding (llama.cpp only)
 
     def gen_group(self, dataset: str) -> str:
         """Name of the raw generation file shared by scoring sets with identical prompts."""

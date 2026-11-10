@@ -10,7 +10,9 @@ figures/speed_vs_bpw.pdf.
 Those use the zero-shot main runs only. When prompt-ablation runs exist (<artifact>@<protocol>), it also writes
 results/prompt_comparisons.csv (McNemar per model between prompts, Holm per dataset), results/prompt_gaps.csv
 (does a prompt shrink the gap between the highest and each lower level), results/prompt_cost.csv (tokens, time) and
-figures/pass1_by_prompt.pdf. Every file name carries the data version and scoring.
+figures/pass1_by_prompt.pdf. When GBNF-ablation runs exist (json_free, json_gbnf), it writes results/json_output.csv
+(JSON compliance, Pass@1, length) and results/json_comparisons.csv. Every file name carries the data version and
+scoring.
 """
 from __future__ import annotations
 
@@ -105,7 +107,7 @@ def comparisons(root: Path, rows: list[dict], version: str, scoring: str) -> lis
         if ref is not None:
             out.extend(_family(root, ref, [r for r in rs if r is not ref], ds, version, scoring, "ladder"))
     big, small = RQ4_SIZES
-    for ds in {d for _, d in groups}:
+    for ds in sorted({d for _, d in groups}):
         ref = reference(groups.get((small, ds), []), RQ4_REFERENCE_ORDER)
         if ref is not None and groups.get((big, ds)):
             out.extend(_family(root, ref, groups[(big, ds)], ds, version, scoring, "rq4"))
@@ -114,10 +116,11 @@ def comparisons(root: Path, rows: list[dict], version: str, scoring: str) -> lis
 
 # ----------------------------------------------------------------------------------------------- prompt ablation
 
-def prompt_rows(rows: list[dict]) -> list[dict]:
-    """Every run of a (model, dataset) that has prompt-ablation runs, its zero-shot main run included."""
-    keys = {(r["model"], r["dataset"]) for r in rows if r["prompt"] != prompts.DEFAULT}
-    return [r for r in rows if (r["model"], r["dataset"]) in keys]
+def prompt_rows(rows: list[dict], family: tuple[str, ...] = prompts.PROMPT_ABLATION) -> list[dict]:
+    """Every run of a (model, dataset) that has runs with the family's prompts, its zero-shot main run included
+    (family: the prompt ablation, or the JSON protocols of the GBNF ablation)."""
+    keys = {(r["model"], r["dataset"]) for r in rows if r["prompt"] in family}
+    return [r for r in rows if (r["model"], r["dataset"]) in keys and r["prompt"] in (prompts.DEFAULT, *family)]
 
 
 def prompt_comparisons(root: Path, rows: list[dict], version: str, scoring: str) -> list[dict]:
@@ -189,6 +192,63 @@ def prompt_cost(root: Path, rows: list[dict], version: str) -> list[dict]:
     return out
 
 
+# ----------------------------------------------------------------------------------------------- GBNF ablation
+
+JSON_PAIRS = (("json_free", "json_gbnf"), ("qwen_eval", "json_free"), ("qwen_eval", "json_gbnf"),
+              ("json_gbnf", "json_gbnf_ex"), ("qwen_eval", "json_gbnf_ex"))
+
+
+def json_output(root: Path, rows: list[dict], version: str) -> list[dict]:
+    """Per model and JSON prompt: how often the answer is the JSON object (postprocess.json_answer: strict = the
+    whole output, lenient = strict, fenced or embedded), how often its code is escaped twice (postprocess.
+    double_escaped), plus Pass@1, output length and truncation. The zero-shot
+    main run of the same model is listed for its Pass@1."""
+    import statistics
+
+    from harness import benchmarks, postprocess
+    out = []
+    for r in prompt_rows(rows, prompts.JSON_PROTOCOLS):
+        b = benchmarks.get(r["dataset"], r["prompt"])
+        raw = root / "raw" / r["artifact"] / f"{b.gen_group(r['dataset'])}.jsonl"
+        gens = {(g["task_id"], g["prompt_sha256"]): g for g in map(json.loads, raw.read_text().splitlines())}
+        recs = b.selection(r["dataset"])[version]
+        chosen = [gens[k] for k in ((x["task_id"], postprocess.prompt_sha256(b.render(x))) for x in recs) if k in gens]
+        answers = [postprocess.json_answer(g["completion"]) for g in chosen]
+        how = [h for _, h in answers]
+        row = {"artifact": r["artifact"], "model": r["model"], "prompt": r["prompt"], "level": r["level"],
+               "measured_bpw": r["measured_bpw"], "dataset": r["dataset"], "n": len(chosen),
+               "pass1_plus": r["pass1_plus"],
+               "output_tokens_mean": statistics.mean(g["n_tokens"] for g in chosen),
+               "hit_limit_share": sum(g["finish_reason"] == "length" for g in chosen) / len(chosen)}
+        if r["prompt"] in prompts.JSON_PROTOCOLS:
+            row.update({f"json_{k}": how.count(k) / len(how) for k in ("strict", "fenced", "embedded", "none")},
+                       json_lenient=1 - how.count("none") / len(how),
+                       json_double_escaped=sum(o is not None and postprocess.double_escaped(o["code"])
+                                               for o, _ in answers) / len(answers))
+        out.append(row)
+    return sorted(out, key=lambda x: (x["dataset"], -(x["measured_bpw"] or 0), x["prompt"]))
+
+
+def json_comparisons(root: Path, rows: list[dict], version: str, scoring: str) -> list[dict]:
+    """McNemar + bootstrap per model for each JSON_PAIRS pair (B vs A), Holm over one dataset."""
+    by = {(r["model"], r["prompt"], r["dataset"]): r for r in prompt_rows(rows, prompts.JSON_PROTOCOLS)}
+    out = []
+    for ds in sorted({d for _, _, d in by}):
+        fam = []
+        for model in sorted({m for m, _, d in by if d == ds}):
+            for pa, pb in JSON_PAIRS:
+                a, b = by.get((model, pa, ds)), by.get((model, pb, ds))
+                if a and b:
+                    x, y = _paired(root, a, b, ds, version, scoring)
+                    fam.append({"family": "json", "dataset": ds, "model": model, "level": a["level"],
+                                "measured_bpw": a["measured_bpw"], "prompt_a": pa, "prompt_b": pb,
+                                "n_tasks": len(x), **stats.compare(x, y)})
+        for row, p in zip(fam, stats.holm([f["p_value"] for f in fam])):
+            row["p_holm"] = p
+        out.extend(fam)
+    return out
+
+
 def plot_prompts(rows: list[dict], path: Path) -> None:
     """Pass@1 (plus) against measured bpw, one line per prompt."""
     import matplotlib
@@ -216,7 +276,7 @@ def plot_prompts(rows: list[dict], path: Path) -> None:
     fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=6.5, columnspacing=1.2)
     fig.tight_layout(rect=(0, 0.08, 1, 1))
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path)
+    fig.savefig(path, metadata={"CreationDate": None})   # no timestamp: an unchanged figure stays byte-identical
     plt.close(fig)
 
 
@@ -411,7 +471,7 @@ def plot(rows: list[dict], y: str, ylabel: str, path: Path, references: bool = F
         fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=6.5, columnspacing=1.2)
         fig.tight_layout(rect=(0, 0.035 * (1 + (len(handles) - 1) // 5) + 0.02, 1, 1))
         path.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(path)
+        fig.savefig(path, metadata={"CreationDate": None})
         plt.close(fig)
 
 
@@ -443,6 +503,9 @@ def main(argv: list[str] | None = None) -> int:
         write_csv(root / f"prompt_gaps-{tag}.csv", prompt_gaps(root, rows, a.version, a.scoring))
         write_csv(root / f"prompt_cost-{tag}.csv", prompt_cost(root, rows, a.version))
         plot_prompts(rows, figs / f"pass1_by_prompt-{tag}.pdf")
+    if prompt_rows(rows, prompts.JSON_PROTOCOLS):
+        write_csv(root / f"json_output-{tag}.csv", json_output(root, rows, a.version))
+        write_csv(root / f"json_comparisons-{tag}.csv", json_comparisons(root, rows, a.version, a.scoring))
     for r in rows:
         print(f"{r['artifact']:42s} {r['dataset']:9s} bpw {r['measured_bpw']:6.2f}  plus {r['pass1_plus']:5.1f}")
     return 0

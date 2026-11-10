@@ -17,7 +17,7 @@ class FakeRunner(Runner):
         self.max_seen = 0
         return {"fake": True}
 
-    def generate(self, prompt_ids, max_new_tokens, stops, eos_ids):
+    def generate(self, prompt_ids, max_new_tokens, stops, eos_ids, grammar=None):
         tid = tasks.decode(prompt_ids)  # the prompt text identifies the task
         if "FAIL_PLEASE" in tid:
             raise RuntimeError("fake backend failure")

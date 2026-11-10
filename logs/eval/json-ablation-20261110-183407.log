@@ -1,0 +1,126 @@
+[qwc7b-gguf-Q8_0-nocal@json_free] 10/164  0.7 min  eta 10.8 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 20/164  1.4 min  eta 10.2 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 30/164  2.1 min  eta 9.2 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 40/164  2.7 min  eta 8.4 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 50/164  3.2 min  eta 7.2 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 60/164  3.6 min  eta 6.3 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 70/164  4.1 min  eta 5.6 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 80/164  4.6 min  eta 4.8 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 90/164  5.2 min  eta 4.3 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 100/164  5.7 min  eta 3.6 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 110/164  6.2 min  eta 3.1 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 120/164  6.7 min  eta 2.5 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 130/164  7.3 min  eta 1.9 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 140/164  7.7 min  eta 1.3 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 150/164  8.2 min  eta 0.8 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 160/164  8.7 min  eta 0.2 min
+[qwc7b-gguf-Q8_0-nocal@json_free] 164/164  8.9 min  eta 0.0 min
+qwc7b-gguf-Q8_0-nocal@json_free            humaneval primary   sanitized n=164  base  54.9  plus  53.7  tps   49.8  blocked 0  {'empty': 39, 'passed': 88, 'plus_only': 2, 'runtime': 4, 'syntax': 19, 'wrong_output': 12}
+qwc7b-gguf-Q8_0-nocal@json_free            humaneval primary   raw       n=164  base  54.9  plus  53.7  tps   49.8  blocked 0  {'empty': 38, 'passed': 88, 'plus_only': 2, 'syntax': 20, 'wrong_output': 16}
+qwc7b-gguf-Q8_0-nocal@json_free            humaneval secondary sanitized n=164  base  54.9  plus  53.7  tps   49.8  blocked 0  {'empty': 39, 'passed': 88, 'plus_only': 2, 'runtime': 4, 'syntax': 19, 'wrong_output': 12}
+qwc7b-gguf-Q8_0-nocal@json_free            humaneval secondary raw       n=164  base  54.9  plus  53.7  tps   49.8  blocked 0  {'empty': 38, 'passed': 88, 'plus_only': 2, 'syntax': 20, 'wrong_output': 16}
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 10/164  0.7 min  eta 10.8 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 20/164  1.3 min  eta 9.5 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 30/164  1.9 min  eta 8.6 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 40/164  2.5 min  eta 7.9 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 50/164  3.0 min  eta 6.7 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 60/164  3.5 min  eta 6.0 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 70/164  4.0 min  eta 5.3 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 80/164  4.4 min  eta 4.6 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 90/164  4.9 min  eta 4.1 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 100/164  5.4 min  eta 3.5 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 110/164  5.9 min  eta 2.9 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 120/164  6.4 min  eta 2.3 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 130/164  7.0 min  eta 1.8 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 140/164  7.4 min  eta 1.3 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 150/164  7.9 min  eta 0.7 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 160/164  8.4 min  eta 0.2 min
+[qwc7b-gguf-Q8_0-nocal@json_gbnf] 164/164  8.6 min  eta 0.0 min
+qwc7b-gguf-Q8_0-nocal@json_gbnf            humaneval primary   sanitized n=164  base  58.5  plus  56.7  tps   49.8  blocked 0  {'empty': 1, 'passed': 93, 'plus_only': 3, 'runtime': 4, 'syntax': 50, 'wrong_output': 13}
+qwc7b-gguf-Q8_0-nocal@json_gbnf            humaneval primary   raw       n=164  base  58.5  plus  56.7  tps   49.8  blocked 0  {'passed': 93, 'plus_only': 3, 'syntax': 51, 'wrong_output': 17}
+qwc7b-gguf-Q8_0-nocal@json_gbnf            humaneval secondary sanitized n=164  base  58.5  plus  56.7  tps   49.8  blocked 0  {'empty': 1, 'passed': 93, 'plus_only': 3, 'runtime': 4, 'syntax': 50, 'wrong_output': 13}
+qwc7b-gguf-Q8_0-nocal@json_gbnf            humaneval secondary raw       n=164  base  58.5  plus  56.7  tps   49.8  blocked 0  {'passed': 93, 'plus_only': 3, 'syntax': 51, 'wrong_output': 17}
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 10/164  0.5 min  eta 7.2 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 20/164  0.9 min  eta 6.5 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 30/164  1.4 min  eta 6.0 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 40/164  1.8 min  eta 5.5 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 50/164  2.1 min  eta 4.8 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 60/164  2.5 min  eta 4.3 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 70/164  2.8 min  eta 3.8 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 80/164  3.1 min  eta 3.3 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 90/164  3.5 min  eta 2.9 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 100/164  3.8 min  eta 2.4 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 110/164  4.1 min  eta 2.0 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 120/164  4.5 min  eta 1.6 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 130/164  4.8 min  eta 1.3 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 140/164  5.2 min  eta 0.9 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 150/164  5.5 min  eta 0.5 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 160/164  5.8 min  eta 0.1 min
+[qwc7b-gguf-Q4_K_M-nocal@json_free] 164/164  5.9 min  eta 0.0 min
+qwc7b-gguf-Q4_K_M-nocal@json_free          humaneval primary   sanitized n=164  base  60.4  plus  57.9  tps   73.2  blocked 0  {'empty': 32, 'passed': 95, 'plus_only': 4, 'runtime': 4, 'syntax': 13, 'wrong_output': 16}
+qwc7b-gguf-Q4_K_M-nocal@json_free          humaneval primary   raw       n=164  base  60.4  plus  57.9  tps   73.2  blocked 0  {'empty': 32, 'passed': 95, 'plus_only': 4, 'syntax': 13, 'wrong_output': 20}
+qwc7b-gguf-Q4_K_M-nocal@json_free          humaneval secondary sanitized n=164  base  60.4  plus  57.9  tps   73.2  blocked 0  {'empty': 32, 'passed': 95, 'plus_only': 4, 'runtime': 4, 'syntax': 13, 'wrong_output': 16}
+qwc7b-gguf-Q4_K_M-nocal@json_free          humaneval secondary raw       n=164  base  60.4  plus  57.9  tps   73.2  blocked 0  {'empty': 32, 'passed': 95, 'plus_only': 4, 'syntax': 13, 'wrong_output': 20}
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 10/164  0.5 min  eta 7.1 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 20/164  0.8 min  eta 6.0 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 30/164  1.2 min  eta 5.5 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 40/164  1.7 min  eta 5.2 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 50/164  2.0 min  eta 4.5 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 60/164  2.3 min  eta 4.0 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 70/164  2.7 min  eta 3.6 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 80/164  3.0 min  eta 3.1 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 90/164  3.3 min  eta 2.7 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 100/164  3.7 min  eta 2.3 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 110/164  4.0 min  eta 1.9 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 120/164  4.3 min  eta 1.6 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 130/164  4.6 min  eta 1.2 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 140/164  5.0 min  eta 0.8 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 150/164  5.3 min  eta 0.5 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 160/164  5.6 min  eta 0.1 min
+[qwc7b-gguf-Q4_K_M-nocal@json_gbnf] 164/164  5.7 min  eta 0.0 min
+qwc7b-gguf-Q4_K_M-nocal@json_gbnf          humaneval primary   sanitized n=164  base  60.4  plus  58.5  tps   73.4  blocked 0  {'passed': 96, 'plus_only': 3, 'runtime': 4, 'syntax': 43, 'wrong_output': 18}
+qwc7b-gguf-Q4_K_M-nocal@json_gbnf          humaneval primary   raw       n=164  base  60.4  plus  58.5  tps   73.4  blocked 0  {'passed': 96, 'plus_only': 3, 'syntax': 45, 'wrong_output': 20}
+qwc7b-gguf-Q4_K_M-nocal@json_gbnf          humaneval secondary sanitized n=164  base  60.4  plus  58.5  tps   73.4  blocked 0  {'passed': 96, 'plus_only': 3, 'runtime': 4, 'syntax': 43, 'wrong_output': 18}
+qwc7b-gguf-Q4_K_M-nocal@json_gbnf          humaneval secondary raw       n=164  base  60.4  plus  58.5  tps   73.4  blocked 0  {'passed': 96, 'plus_only': 3, 'syntax': 45, 'wrong_output': 20}
+[qwc7b-gguf-Q2_K-nocal@json_free] 10/164  0.4 min  eta 5.5 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 20/164  0.6 min  eta 4.7 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 30/164  0.9 min  eta 4.1 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 40/164  1.2 min  eta 3.6 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 50/164  1.4 min  eta 3.1 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 60/164  1.6 min  eta 2.8 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 70/164  1.8 min  eta 2.5 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 80/164  2.0 min  eta 2.1 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 90/164  2.3 min  eta 1.9 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 100/164  2.5 min  eta 1.6 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 110/164  2.8 min  eta 1.4 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 120/164  3.1 min  eta 1.1 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 130/164  3.4 min  eta 0.9 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 140/164  3.6 min  eta 0.6 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 150/164  3.9 min  eta 0.4 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 160/164  4.1 min  eta 0.1 min
+[qwc7b-gguf-Q2_K-nocal@json_free] 164/164  4.2 min  eta 0.0 min
+qwc7b-gguf-Q2_K-nocal@json_free            humaneval primary   sanitized n=164  base  55.5  plus  53.0  tps  103.4  blocked 0  {'empty': 36, 'passed': 87, 'plus_only': 4, 'runtime': 5, 'syntax': 8, 'wrong_output': 24}
+qwc7b-gguf-Q2_K-nocal@json_free            humaneval primary   raw       n=164  base  55.5  plus  53.0  tps  103.4  blocked 0  {'empty': 36, 'passed': 87, 'plus_only': 4, 'syntax': 8, 'wrong_output': 29}
+qwc7b-gguf-Q2_K-nocal@json_free            humaneval secondary sanitized n=164  base  55.5  plus  53.0  tps  103.4  blocked 0  {'empty': 36, 'passed': 87, 'plus_only': 4, 'runtime': 5, 'syntax': 8, 'wrong_output': 24}
+qwc7b-gguf-Q2_K-nocal@json_free            humaneval secondary raw       n=164  base  55.5  plus  53.0  tps  103.4  blocked 0  {'empty': 36, 'passed': 87, 'plus_only': 4, 'syntax': 8, 'wrong_output': 29}
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 10/164  0.3 min  eta 4.1 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 20/164  0.5 min  eta 3.5 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 30/164  0.7 min  eta 3.0 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 40/164  0.9 min  eta 2.8 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 50/164  1.1 min  eta 2.4 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 60/164  1.3 min  eta 2.2 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 70/164  1.5 min  eta 2.0 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 80/164  1.7 min  eta 1.8 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 90/164  1.9 min  eta 1.6 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 100/164  2.2 min  eta 1.4 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 110/164  2.4 min  eta 1.2 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 120/164  2.7 min  eta 1.0 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 130/164  3.0 min  eta 0.8 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 140/164  3.2 min  eta 0.5 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 150/164  3.4 min  eta 0.3 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 160/164  3.7 min  eta 0.1 min
+[qwc7b-gguf-Q2_K-nocal@json_gbnf] 164/164  3.7 min  eta 0.0 min
+qwc7b-gguf-Q2_K-nocal@json_gbnf            humaneval primary   sanitized n=164  base  74.4  plus  71.3  tps  103.1  blocked 0  {'passed': 117, 'plus_only': 5, 'runtime': 5, 'syntax': 9, 'wrong_output': 28}
+qwc7b-gguf-Q2_K-nocal@json_gbnf            humaneval primary   raw       n=164  base  74.4  plus  71.3  tps  103.1  blocked 0  {'passed': 117, 'plus_only': 5, 'syntax': 9, 'wrong_output': 33}
+qwc7b-gguf-Q2_K-nocal@json_gbnf            humaneval secondary sanitized n=164  base  74.4  plus  71.3  tps  103.1  blocked 0  {'passed': 117, 'plus_only': 5, 'runtime': 5, 'syntax': 9, 'wrong_output': 28}
+qwc7b-gguf-Q2_K-nocal@json_gbnf            humaneval secondary raw       n=164  base  74.4  plus  71.3  tps  103.1  blocked 0  {'passed': 117, 'plus_only': 5, 'syntax': 9, 'wrong_output': 33}

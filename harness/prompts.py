@@ -10,10 +10,18 @@ Prompt ablation (docs/learn/harness_evaluation.md section 10): each variant chan
   free_zero   qwen_eval without the pre-fill: the model answers freely, the code is the last python block
   cot         free_zero + a zero-shot chain-of-thought instruction (explain the approach, then the code)
 free_zero vs qwen_eval measures the pre-fill, cot vs free_zero the reasoning.
+
+GBNF ablation (docs/learn/harness_evaluation.md section 14): structured output.
+  json_free   free_zero + an instruction to answer as one JSON object {"code", "explanation"}; nothing enforces it
+  json_gbnf   json_free with llama.cpp grammar-constrained decoding (harness/grammar/answer_json.gbnf)
+  json_gbnf_ex json_gbnf with a worked example and a rule against escaping the code twice (section 14.1)
+json_gbnf vs json_free measures the grammar alone; both against qwen_eval measure the cost of a JSON answer;
+json_gbnf_ex vs json_gbnf measures the instruction wording.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from harness import fewshot
 
@@ -27,6 +35,17 @@ QWEN_STOPS = EOS_STOPS + ("\nif __name__", "\ndef main(", "\nprint(", "\n#", "\n
 # Kojima et al. (NeurIPS 2022) zero-shot CoT trigger, plus where to put the code so it can be found.
 COT_INSTRUCTION = ("Let's think step by step. First explain your approach, then write the complete function "
                    "in one ```python code block.")
+JSON_INSTRUCTION = ('Answer with one JSON object and nothing else, in this form: {"code": "<the complete Python '
+                    'function>", "explanation": "<one or two sentences>"}. Escape newlines and quotes inside the '
+                    'strings as JSON requires.')
+# Second wording (json_gbnf_ex): a worked example instead of placeholders, one rule against escaping twice, and one
+# about imports (a first example without an import made the model drop its imports; section 14.1).
+# In the prompt text below, \\n is the two characters backslash and n, as they appear in JSON.
+JSON_EXAMPLE_INSTRUCTION = ('Answer with one JSON object and nothing else, like this example: {"code": "from typing '
+                            'import List\\n\\n\\ndef total(xs: List[int]) -> int:\\n    return sum(xs)", '
+                            '"explanation": "Returns the sum of the list."} Include every import the code needs. Write '
+                            'each line break in the code as \\n (one backslash), never as \\\\n.')
+GRAMMAR_DIR = Path(__file__).resolve().parent / "grammar"
 
 
 @dataclass(frozen=True)
@@ -36,12 +55,17 @@ class PromptProtocol:
     stops: tuple[str, ...]
     max_new_tokens: int = 2048
     ctx: int = 4096
-    code_rule: str = "qwen"           # qwen: text before the first ``` ; last_block: last python block of a free answer
+    code_rule: str = "qwen"           # qwen: text before the first ``` ; last_block: last python block of a free answer;
+                                      # json: the "code" field of a JSON answer
+    grammar: str = ""                 # GBNF file in harness/grammar/ for constrained decoding (llama.cpp only)
     source: str = ""
     notes: list[str] = field(default_factory=list)
 
     def render(self, task_prompt: str, dataset: str = "humaneval") -> str:
         raise NotImplementedError
+
+    def grammar_text(self) -> str | None:
+        return (GRAMMAR_DIR / self.grammar).read_text() if self.grammar else None
 
 
 def _user(task_prompt: str, extra: str = "") -> str:
@@ -111,7 +135,39 @@ PROTOCOLS: dict[str, PromptProtocol] = {
         source=f"{QWEN_SOURCE} without the pre-fill, + zero-shot CoT instruction",
         notes=["zero-shot CoT: Kojima et al., NeurIPS 2022; CoT: Wei et al., NeurIPS 2022"],
     ),
+    "json_free": FreeAnswer(
+        name="json_free",
+        response_prefix="",
+        stops=EOS_STOPS,
+        code_rule="json",
+        instruction=JSON_INSTRUCTION,
+        source=f"{QWEN_SOURCE} without the pre-fill, + JSON answer instruction",
+        notes=["control for json_gbnf: same prompt, no grammar"],
+    ),
+    "json_gbnf": FreeAnswer(
+        name="json_gbnf",
+        response_prefix="",
+        stops=EOS_STOPS,
+        code_rule="json",
+        instruction=JSON_INSTRUCTION,
+        grammar="answer_json.gbnf",
+        source=f"{QWEN_SOURCE} without the pre-fill, + JSON answer instruction + GBNF grammar",
+        notes=["llama.cpp grammar-constrained sampling (/completion field 'grammar')"],
+    ),
 }
+PROTOCOLS["json_gbnf_ex"] = FreeAnswer(
+    name="json_gbnf_ex",
+    response_prefix="",
+    stops=EOS_STOPS,
+    code_rule="json",
+    instruction=JSON_EXAMPLE_INSTRUCTION,
+    grammar="answer_json.gbnf",
+    source=f"{QWEN_SOURCE} without the pre-fill, + JSON instruction with a worked example + GBNF grammar",
+    notes=["follow-up to json_gbnf: same grammar, instruction changed against double escaping"],
+)
+# Protocols of the prompt ablation (report family "prompt"); the JSON ones have their own report (json_output).
+PROMPT_ABLATION = ("fewshot3", "free_zero", "cot")
+JSON_PROTOCOLS = ("json_free", "json_gbnf", "json_gbnf_ex")
 
 
 def get(name: str) -> PromptProtocol:

@@ -153,7 +153,8 @@ def plan(cfg: dto.RunConfig, datasets: list[str], limit: int | None, task_ids: l
                 if key not in seen:
                     seen.add(key)
                     items.append({"dataset": group, "task_id": r["task_id"], "prompt_sha256": key[2], "text": text,
-                                  "stops": list(b.stops), "max_new_tokens": b.max_new_tokens})
+                                  "stops": list(b.stops), "max_new_tokens": b.max_new_tokens,
+                                  **({"grammar": b.grammar} if b.grammar else {})})
     return items
 
 
@@ -207,7 +208,8 @@ def generate(cfg: dto.RunConfig, items: list[dict], root: Path = RESULTS, log=sy
            "tasks": [{"task_id": f"{i['dataset']}|{i['task_id']}|{i['prompt_sha256']}",
                       "prompt_ids": tasks.encode(i["text"]),
                       **({"stops": i["stops"]} if "stops" in i else {}),
-                      **({"max_new_tokens": i["max_new_tokens"]} if "max_new_tokens" in i else {})} for i in todo]}
+                      **({"max_new_tokens": i["max_new_tokens"]} if "max_new_tokens" in i else {}),
+                      **({"grammar": i["grammar"]} if "grammar" in i else {})} for i in todo]}
     job_path = run_dir / f"job-{stamp}.json"
     job_path.write_text(json.dumps(job))
     by_key = {f"{i['dataset']}|{i['task_id']}|{i['prompt_sha256']}": i for i in todo}

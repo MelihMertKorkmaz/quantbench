@@ -23,6 +23,7 @@ class EvalPlus(Benchmark):
         self.protocol = prompts.get(protocol)
         self.max_new_tokens = self.protocol.max_new_tokens
         self.stops = self.protocol.stops
+        self.grammar = self.protocol.grammar_text()
 
     def with_protocol(self, name):
         return _with_protocol(name)
@@ -40,6 +41,8 @@ class EvalPlus(Benchmark):
     def code(self, completion, entry_point=None):
         if self.protocol.code_rule == "last_block":
             return postprocess.last_code_block(completion, entry_point)
+        if self.protocol.code_rule == "json":
+            return postprocess.json_code(completion, entry_point)
         return postprocess.qwen_code(completion)
 
     def all_task_ids(self):

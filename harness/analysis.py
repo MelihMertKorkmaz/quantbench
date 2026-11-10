@@ -282,7 +282,7 @@ def plot(rows: list[dict], factor: str, path: Path, artifacts: set[str] | None =
     axes[0][-1].legend(fontsize=6, frameon=False)
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path)
+    fig.savefig(path, metadata={"CreationDate": None})   # no timestamp: an unchanged figure stays byte-identical
     plt.close(fig)
     return True
 

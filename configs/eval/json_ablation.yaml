@@ -1,0 +1,16 @@
+# GBNF ablation (docs/learn/harness_evaluation.md section 14): structured JSON output with and without
+# grammar-constrained decoding. 7B GGUF at three levels, llama.cpp only (the runtime with GBNF). json_free and
+# json_gbnf share one prompt; only the grammar differs. The zero-shot main runs (qwc7b.yaml) are reused.
+# HumanEval+ only (decided 2026-11-10):
+#   .venv/bin/python -m harness.bench run configs/eval/json_ablation.yaml --datasets humaneval
+suite: standard
+size: 7b
+models:
+  - {artifact: qwc7b-gguf-Q8_0-nocal, protocol: json_free}
+  - {artifact: qwc7b-gguf-Q8_0-nocal, protocol: json_gbnf}
+  - {artifact: qwc7b-gguf-Q4_K_M-nocal, protocol: json_free}
+  - {artifact: qwc7b-gguf-Q4_K_M-nocal, protocol: json_gbnf}
+  - {artifact: qwc7b-gguf-Q2_K-nocal, protocol: json_free}
+  - {artifact: qwc7b-gguf-Q2_K-nocal, protocol: json_gbnf}
+  # follow-up (section 14.1): second instruction wording against double escaping, Q8_0 only
+  - {artifact: qwc7b-gguf-Q8_0-nocal, protocol: json_gbnf_ex}

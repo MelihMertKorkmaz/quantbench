@@ -5,6 +5,7 @@
 options: ngl (default 999 = all layers; "auto" lets llama.cpp fit the free VRAM, used for 7B BF16 offload),
          flash_attn (default "auto"), threads (default: llama.cpp's choice).
 Greedy: temperature 0 (llama.cpp samples argmax), top_k 1, repeat_penalty 1.0, no prompt cache between tasks.
+A task may carry a GBNF grammar (GBNF ablation); the server then only samples tokens the grammar allows.
 TTFT = prompt_ms (prefill) and decode TPS = predicted_per_second, both measured by the server.
 """
 from __future__ import annotations
@@ -69,11 +70,12 @@ class LlamaCppRunner(Runner):
             time.sleep(0.5)
         raise TimeoutError("llama-server did not become healthy")
 
-    def generate(self, prompt_ids: list[int], max_new_tokens: int, stops: list[str], eos_ids: list[int]) -> dict:
+    def generate(self, prompt_ids: list[int], max_new_tokens: int, stops: list[str], eos_ids: list[int],
+                 grammar: str | None = None) -> dict:
         body = {"prompt": prompt_ids, "n_predict": max_new_tokens, "temperature": 0.0, "top_k": 1, "top_p": 1.0,
                 "min_p": 0.0, "repeat_penalty": 1.0, "presence_penalty": 0.0, "frequency_penalty": 0.0,
                 "seed": 0, "stop": stops, "cache_prompt": False, "return_tokens": True, "stream": False,
-                "ignore_eos": self.ignore_eos}
+                "ignore_eos": self.ignore_eos, **({"grammar": grammar} if grammar else {})}
         req = urllib.request.Request(self.url + "/completion", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=3600) as r:

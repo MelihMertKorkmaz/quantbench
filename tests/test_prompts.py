@@ -192,4 +192,4 @@ def test_report_prompt_family(tmp_path):
     assert float(cost[("q2", "cot")]["time_per_solved_s"]) == pytest.approx(n / 32)
     assert (tmp_path / "fig" / "pass1_by_prompt-primary-sanitized.pdf").stat().st_size > 1000
     summary = read("summary")
-    assert {r["prompt"] for r in summary} == set(prompts.PROTOCOLS) and len(summary) == 8
+    assert {r["prompt"] for r in summary} == {prompts.DEFAULT, *prompts.PROMPT_ABLATION} and len(summary) == 8

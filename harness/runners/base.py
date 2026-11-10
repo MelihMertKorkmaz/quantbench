@@ -7,7 +7,8 @@ JSON lines into DTOs and measures VRAM itself, at device level, so a runner does
 Protocol between orchestrator and worker:
   python -m harness.workers.<backend> <job.json>
   job.json  {"model_path", "options": {...}, "max_new_tokens", "stops": [...], "eos_ids": [...],
-             "tasks": [{"task_id", "prompt_ids": [...], "max_new_tokens", "stops" (optional overrides)}, ...]}
+             "tasks": [{"task_id", "prompt_ids": [...], "max_new_tokens", "stops" (optional overrides),
+                        "grammar" (optional GBNF text; only runners whose generate() takes grammar=)}, ...]}
   stdout    one JSON object per line: first {"event": "loaded", ...}, then {"event": "generation", ...} per task,
             last {"event": "done"}. Anything else a backend prints must go to stderr.
 Interactive mode (the demo service, harness/service.py): a job without "tasks" keeps the model loaded and reads one
@@ -79,7 +80,7 @@ def serve(runner: Runner, job_path: str) -> None:
         t = time.perf_counter()
         task_stops = stops if ignore_eos else task.get("stops", stops)
         out = runner.generate(task["prompt_ids"], task.get("max_new_tokens", job["max_new_tokens"]), task_stops,
-                              eos_ids)
+                              eos_ids, **({"grammar": task["grammar"]} if task.get("grammar") else {}))
         emit({"event": "generation", "task_id": task["task_id"], "n_prompt_tokens": len(task["prompt_ids"]),
               "wall_ms": round((time.perf_counter() - t) * 1000, 2), **out})
 

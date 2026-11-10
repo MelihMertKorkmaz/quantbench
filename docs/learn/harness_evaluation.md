@@ -404,3 +404,81 @@ instead of performance as on 31 October. The CPU A/B of 31 October found no CPU-
   prefill with a decode run.
 - Conclusion: the speed numbers in section 11 are not an artifact of our harness or llama-server; the decode ladder
   and the low-bit TTFT growth (7B 142 ms at Q8_0 to 177 ms at Q2_K; llama-bench 158 to 188 ms) appear in both tools.
+
+## 14. GBNF ablation: JSON output with and without a grammar, run 2026-11-10
+
+**What.** Does grammar-constrained decoding make a quantized model's structured output reliable, and what does a JSON
+answer cost? 7B GGUF Q8_0, Q4_K_M and Q2_K on HumanEval+ (164 tasks, primary data, sanitized scoring), llama.cpp,
+greedy (`configs/eval/json_ablation.yaml`, log `logs/eval/json-ablation-20261110-183407.log`). Two new protocols in `harness/prompts.py` share one prompt:
+the zero-shot task without the pre-fill, plus an instruction to answer with one JSON object
+`{"code": ..., "explanation": ...}`.
+- `json_free`: nothing enforces the format.
+- `json_gbnf`: llama.cpp samples only tokens allowed by `harness/grammar/answer_json.gbnf` (exactly that object,
+  keys in order, JSON string escapes, bounded whitespace). The grammar text travels with each task to the worker.
+
+So json_gbnf vs json_free isolates the grammar, and both against the zero-shot main run (qwen_eval) show the cost of
+asking for JSON at all. Scoring takes the code field of a valid object (`postprocess.json_code`); no valid object
+means no code, so a format failure is a failed task. Compliance (`postprocess.json_answer`): strict = the whole
+output is the object (what a program reading it needs), fenced = inside a ```json block, embedded = text around it,
+none. `results/json_output-primary-sanitized.csv`, paired tests (McNemar, Holm over the dataset) in
+`results/json_comparisons-primary-sanitized.csv`.
+
+| 7B level | Prompt | HE+ Pass@1 | Strict | Fenced | None | Code escaped twice |
+|---|---|---|---|---|---|---|
+| Q8_0 | zero-shot (qwen_eval) | 86.0 | | | | |
+| Q8_0 | json_free | 53.7 | 0% | 77% | 23% | 12% |
+| Q8_0 | json_gbnf | 56.7 | 100% | 0% | 0% | 30% |
+| Q4_K_M | zero-shot | 86.0 | | | | |
+| Q4_K_M | json_free | 57.9 | 0% | 80% | 20% | 7% |
+| Q4_K_M | json_gbnf | 58.5 | 100% | 0% | 0% | 26% |
+| Q2_K | zero-shot | 78.7 | | | | |
+| Q2_K | json_free | 53.0 | 42% | 36% | 22% | 4% |
+| Q2_K | json_gbnf | 71.3 | 100% | 0% | 0% | 5% |
+
+**Findings.**
+- The grammar makes the format reliable at every level: 100% strict JSON. Without it no answer at Q8_0 or Q4_K_M is
+  bare JSON (the model wraps it in a ```json block), and about a fifth are broken JSON: 99 of the 106 broken
+  answers copy the docstring with raw `"""`, which ends the JSON string early.
+- Asking for JSON costs a lot of Pass@1, with or without the grammar: Q8_0 -32.3 (json_free) and -29.3 (json_gbnf)
+  points, Q4_K_M -28.0 and -27.4 (all p_holm < 0.001). Most of it is escaping, not coding: the model escapes its
+  code twice (`\\n` inside the JSON string), so the decoded code is one line with literal backslash-n and fails to
+  parse. Every such answer fails (Q8_0 json_gbnf 50 of 50). The other Q8_0 json_gbnf answers pass 93 of 114 (82%,
+  zero-shot 86%). Nothing is repaired: a program reading the JSON would get the same broken code.
+- The grammar alone (json_gbnf vs json_free) helps only where the free format fails most: Q2_K +18.3 points
+  (CI 11.6 to 25.0, p_holm < 0.001); at Q8_0 +3.0 and Q4_K_M +0.6 (not significant). With the grammar Q2_K loses
+  7.3 points to its zero-shot run (CI -13.4 to -1.2, p_holm 0.09).
+- Q2_K under the grammar scores above Q8_0 under the grammar (71.3 vs 56.7) because it escapes twice far less often
+  (8 vs 50 answers). The quantized model kept fewer of the higher model's formatting habits; this is a format effect,
+  not better coding. It also answers bare JSON without a grammar more often (42% vs 0%).
+- Caveats: one benchmark, one prompt wording, greedy decoding, llama.cpp only (GBNF is a llama.cpp feature; vLLM and
+  ExLlamaV2 were not tested). A different instruction (for example "do not escape twice", or a code field after the
+  explanation) could change the escaping rate; not tested.
+
+### 14.1 Follow-up: a second instruction against double escaping (run 2026-11-10)
+
+**What.** Is the JSON loss the format or the wording? One new protocol, `json_gbnf_ex`: the same grammar, but the
+instruction shows a worked example instead of placeholders and adds two rules ("Include every import the code needs",
+"Write each line break in the code as \\n (one backslash), never as \\\\n"). 7B Q8_0 only, HumanEval+
+(log `logs/eval/json-ablation-ex-20261110-192837.log`).
+
+**Tuning, stated openly.** The wording was changed once before the run. A first example without an import line fixed
+the escaping in a 5-task dry run but made the model drop its own imports (3 of 5 failed with NameError), so the example
+got an import and the import rule was added. The second dry run passed 4 of 5; no further changes, to avoid fitting
+the wording to a few tasks. Both dry runs used the first HumanEval tasks, which are also in the full run.
+
+| 7B Q8_0, HumanEval+ | Pass@1 base / plus | Strict JSON | Code escaped twice |
+|---|---|---|---|
+| zero-shot (qwen_eval) | 90.2 / 86.0 | | |
+| json_gbnf (placeholders) | 58.5 / 56.7 | 100% | 50 of 164 |
+| json_gbnf_ex (worked example) | 84.8 / 78.7 | 100% | 2 of 164 |
+
+**Findings.**
+- The wording, not the JSON format, caused most of the loss: json_gbnf_ex vs json_gbnf +22.0 points (CI 14.6 to
+  29.3; 42 tasks gained, 6 lost; p_holm < 0.001). Double escaping fell from 50 answers to 2.
+- Against zero-shot, json_gbnf_ex is 7.3 points lower (CI -12.8 to -1.8; 17 tasks lost, 5 gained), not significant
+  after Holm (p_holm 0.07). Its base-to-plus gap (6.1 points) is close to the other free-answer prompts (free_zero 4.9,
+  cot 7.3).
+- New failure from the example: 2 answers return the example function itself (HumanEval/38 and /50, prompts with two
+  functions). Examples can leak into answers.
+- So for a local code assistant: a grammar guarantees the JSON shape, but the instruction still decides whether the
+  code inside it is usable. Not tested: the new wording without the grammar, other levels, MBPP+.
