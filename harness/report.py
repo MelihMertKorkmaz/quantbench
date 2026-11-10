@@ -195,7 +195,8 @@ def prompt_cost(root: Path, rows: list[dict], version: str) -> list[dict]:
 # ----------------------------------------------------------------------------------------------- GBNF ablation
 
 JSON_PAIRS = (("json_free", "json_gbnf"), ("qwen_eval", "json_free"), ("qwen_eval", "json_gbnf"),
-              ("json_gbnf", "json_gbnf_ex"), ("qwen_eval", "json_gbnf_ex"))
+              ("json_gbnf", "json_gbnf_ex"), ("qwen_eval", "json_gbnf_ex"),
+              ("json_free_ex", "json_gbnf_ex"), ("json_free", "json_free_ex"), ("qwen_eval", "json_free_ex"))
 
 
 def json_output(root: Path, rows: list[dict], version: str) -> list[dict]:

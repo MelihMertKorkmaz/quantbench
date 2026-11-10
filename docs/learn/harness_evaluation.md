@@ -446,7 +446,7 @@ none. `results/json_output-primary-sanitized.csv`, paired tests (McNemar, Holm o
   zero-shot 86%). Nothing is repaired: a program reading the JSON would get the same broken code.
 - The grammar alone (json_gbnf vs json_free) helps only where the free format fails most: Q2_K +18.3 points
   (CI 11.6 to 25.0, p_holm < 0.001); at Q8_0 +3.0 and Q4_K_M +0.6 (not significant). With the grammar Q2_K loses
-  7.3 points to its zero-shot run (CI -13.4 to -1.2, p_holm 0.09).
+  7.3 points to its zero-shot run (CI -13.4 to -1.2, p_holm 0.28; Holm over all 24 JSON comparisons, section 14.2).
 - Q2_K under the grammar scores above Q8_0 under the grammar (71.3 vs 56.7) because it escapes twice far less often
   (8 vs 50 answers). The quantized model kept fewer of the higher model's formatting habits; this is a format effect,
   not better coding. It also answers bare JSON without a grammar more often (42% vs 0%).
@@ -476,7 +476,7 @@ the wording to a few tasks. Both dry runs used the first HumanEval tasks, which 
 - The wording, not the JSON format, caused most of the loss: json_gbnf_ex vs json_gbnf +22.0 points (CI 14.6 to
   29.3; 42 tasks gained, 6 lost; p_holm < 0.001). Double escaping fell from 50 answers to 2.
 - Against zero-shot, json_gbnf_ex is 7.3 points lower (CI -12.8 to -1.8; 17 tasks lost, 5 gained), not significant
-  after Holm (p_holm 0.07). Its base-to-plus gap (6.1 points) is close to the other free-answer prompts (free_zero 4.9,
+  after Holm (p_holm 0.19 over all 24 JSON comparisons of section 14.2; 0.07 when only 15 existed). Its base-to-plus gap (6.1 points) is close to the other free-answer prompts (free_zero 4.9,
   cot 7.3).
 - New failure from the example: 2 answers return the example function itself (HumanEval/38 and /50, prompts with two
   functions). Examples can leak into answers.
@@ -528,3 +528,49 @@ reported number and the first security control. Each mutant is tested by `tests/
 
 So every non-equivalent mutant is killed (588 of 588). 18 new test cases; the full suite has 238 (CPU only), line
 coverage of the three modules 100%, of `harness/` 93%.
+
+### 14.2 Completing the grid: the second wording at every level (run 2026-11-10)
+
+**What.** Sections 14 and 14.1 left an uneven design: the placeholder wording at three levels, the worked-example
+wording at Q8_0 only, so the level comparison mixed two wordings. Five more configs complete a 2 x 2 grid per level
+(wording x grammar): `json_free_ex` (the worked-example instruction, no grammar) at Q8_0, Q4_K_M, Q2_K, and
+`json_gbnf_ex` at Q4_K_M and Q2_K. The wording was not changed again. 7B GGUF, HumanEval+, log
+`logs/eval/json-ablation-grid-20261110-222322.log` (about 35 min). Holm now runs over 24 comparisons (8 pairs x 3 levels),
+so the p_holm values of 14 and 14.1 above were updated.
+
+HE+ Pass@1 (plus), strict JSON share in brackets:
+
+| 7B level | zero-shot | json_free | json_gbnf | json_free_ex | json_gbnf_ex |
+|---|---|---|---|---|---|
+| Q8_0 | 86.0 | 53.7 (0%) | 56.7 (100%) | 78.7 (74%) | 78.7 (100%) |
+| Q4_K_M | 86.0 | 57.9 (0%) | 58.5 (100%) | 77.4 (72%) | 79.3 (99%) |
+| Q2_K | 78.7 | 53.0 (42%) | 71.3 (100%) | 70.1 (90%) | 72.6 (97%) |
+
+Code escaped twice, worked-example wording: 1, 1, 0 answers without the grammar and 2, 1, 0 with it (placeholder
+wording: up to 50). Without the grammar the new wording still wraps a quarter of the answers at Q8_0 and Q4_K_M in a
+```json block (lenient parse 98%, strict 72 to 74%).
+
+**Findings.**
+- **Wording is the large effect, at every level.** Without the grammar the worked example gains +25.0, +19.5 and
+  +17.1 points (Q8_0, Q4_K_M, Q2_K; all p_holm < 0.002). With the grammar it gains +22.0 and +20.7 at Q8_0 and
+  Q4_K_M (p_holm < 0.001) but only +1.2 at Q2_K (not significant): Q2_K hardly escaped twice under the old wording,
+  so there was little to fix.
+- **With a good wording the grammar adds no accuracy.** json_gbnf_ex vs json_free_ex: 0.0, +1.8, +2.4 points, none
+  significant. Its value is the format: 97 to 100% strict JSON instead of 72 to 90%. The large grammar gain at Q2_K
+  in section 14 (+18.3) only existed under the weak wording.
+- **The cost of answering in JSON is about the same at every level.** Against zero-shot the worked-example wording
+  loses 6.1 to 8.5 points (json_gbnf_ex -7.3, -6.7, -6.1; json_free_ex -7.3, -8.5, -8.5). Each CI excludes zero, but
+  none is significant after Holm over 24 comparisons (p_holm 0.14 to 0.45). So a JSON answer costs a few points,
+  and the cost does not grow at lower bit-widths; the study is too small to pin the size down.
+- **A grammar does not stop low-bit loops.** At Q2_K 5 answers (3%) run to the token limit with or without the
+  grammar (repeated `assert` lines or repeated code inside the JSON string), and the mean answer grows from about
+  130 to 230 tokens with the new wording. The grammar fixes the outer shape, not what the model writes inside a
+  string. One Q4_K_M grammar answer also loops (backslashes).
+- **Examples leak.** HumanEval/38 and /50 copy the example function at Q8_0 and Q4_K_M, HumanEval/32 at Q2_K, in both
+  _ex protocols.
+
+**Summary for the report.** Grammar-constrained decoding guarantees the JSON shape (and is the only way to get bare
+JSON reliably), but accuracy depends on the instruction: a worked example removes the double escaping that cost up
+to 30 points. With a good instruction, JSON output costs about 6 to 8 points at every level (not significant after
+correction), and the grammar adds no accuracy. Limits: one model size, HumanEval+ only, one wording tuned once on
+the first HumanEval tasks (section 14.1).

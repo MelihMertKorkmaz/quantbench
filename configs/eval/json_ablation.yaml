@@ -14,3 +14,9 @@ models:
   - {artifact: qwc7b-gguf-Q2_K-nocal, protocol: json_gbnf}
   # follow-up (section 14.1): second instruction wording against double escaping, Q8_0 only
   - {artifact: qwc7b-gguf-Q8_0-nocal, protocol: json_gbnf_ex}
+  # grid completion (section 14.2): the second wording at every level, with and without the grammar
+  - {artifact: qwc7b-gguf-Q8_0-nocal, protocol: json_free_ex}
+  - {artifact: qwc7b-gguf-Q4_K_M-nocal, protocol: json_free_ex}
+  - {artifact: qwc7b-gguf-Q4_K_M-nocal, protocol: json_gbnf_ex}
+  - {artifact: qwc7b-gguf-Q2_K-nocal, protocol: json_free_ex}
+  - {artifact: qwc7b-gguf-Q2_K-nocal, protocol: json_gbnf_ex}

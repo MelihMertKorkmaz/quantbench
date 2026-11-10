@@ -1,11 +1,16 @@
 artifact,dataset,hit_limit_share,json_double_escaped,json_embedded,json_fenced,json_lenient,json_none,json_strict,level,measured_bpw,model,n,output_tokens_mean,pass1_plus,prompt
 qwc7b-gguf-Q8_0-nocal@json_free,humaneval,0.0,0.11585365853658537,0.0,0.7682926829268293,0.7682926829268293,0.23170731707317074,0.0,Q8_0,8.5073,qwc7b-gguf-Q8_0-nocal,164,159.52439024390245,53.66,json_free
+qwc7b-gguf-Q8_0-nocal@json_free_ex,humaneval,0.0,0.006097560975609756,0.0,0.24390243902439024,0.9817073170731707,0.018292682926829267,0.7378048780487805,Q8_0,8.5073,qwc7b-gguf-Q8_0-nocal,164,146.5,78.66,json_free_ex
 qwc7b-gguf-Q8_0-nocal@json_gbnf,humaneval,0.0,0.3048780487804878,0.0,0.0,1.0,0.0,1.0,Q8_0,8.5073,qwc7b-gguf-Q8_0-nocal,164,152.46951219512195,56.71,json_gbnf
 qwc7b-gguf-Q8_0-nocal@json_gbnf_ex,humaneval,0.0,0.012195121951219513,0.0,0.0,1.0,0.0,1.0,Q8_0,8.5073,qwc7b-gguf-Q8_0-nocal,164,146.390243902439,78.66,json_gbnf_ex
 qwc7b-gguf-Q8_0-nocal,humaneval,0.0,,,,,,,Q8_0,8.5073,qwc7b-gguf-Q8_0-nocal,164,170.0121951219512,85.98,qwen_eval
 qwc7b-gguf-Q4_K_M-nocal@json_free,humaneval,0.0,0.07317073170731707,0.0,0.8048780487804879,0.8048780487804879,0.1951219512195122,0.0,Q4_K_M,4.9194,qwc7b-gguf-Q4_K_M-nocal,164,153,57.93,json_free
+qwc7b-gguf-Q4_K_M-nocal@json_free_ex,humaneval,0.0,0.006097560975609756,0.0,0.2621951219512195,0.9817073170731707,0.018292682926829267,0.7195121951219512,Q4_K_M,4.9194,qwc7b-gguf-Q4_K_M-nocal,164,140.4512195121951,77.44,json_free_ex
 qwc7b-gguf-Q4_K_M-nocal@json_gbnf,humaneval,0.0,0.2621951219512195,0.0,0.0,1.0,0.0,1.0,Q4_K_M,4.9194,qwc7b-gguf-Q4_K_M-nocal,164,146.859756097561,58.54,json_gbnf
+qwc7b-gguf-Q4_K_M-nocal@json_gbnf_ex,humaneval,0.006097560975609756,0.006097560975609756,0.0,0.0,0.9939024390243902,0.006097560975609756,0.9939024390243902,Q4_K_M,4.9194,qwc7b-gguf-Q4_K_M-nocal,164,150.77439024390245,79.27,json_gbnf_ex
 qwc7b-gguf-Q4_K_M-nocal,humaneval,0.0,,,,,,,Q4_K_M,4.9194,qwc7b-gguf-Q4_K_M-nocal,164,171.34146341463415,85.98,qwen_eval
 qwc7b-gguf-Q2_K-nocal@json_free,humaneval,0.0,0.042682926829268296,0.0,0.3597560975609756,0.7804878048780488,0.21951219512195122,0.42073170731707316,Q2_K,3.1682,qwc7b-gguf-Q2_K-nocal,164,149.5548780487805,53.05,json_free
+qwc7b-gguf-Q2_K-nocal@json_free_ex,humaneval,0.03048780487804878,0.0,0.0,0.012195121951219513,0.9146341463414634,0.08536585365853659,0.9024390243902439,Q2_K,3.1682,qwc7b-gguf-Q2_K-nocal,164,229.4878048780488,70.12,json_free_ex
 qwc7b-gguf-Q2_K-nocal@json_gbnf,humaneval,0.0,0.04878048780487805,0.0,0.0,1.0,0.0,1.0,Q2_K,3.1682,qwc7b-gguf-Q2_K-nocal,164,131.1158536585366,71.34,json_gbnf
+qwc7b-gguf-Q2_K-nocal@json_gbnf_ex,humaneval,0.03048780487804878,0.0,0.0,0.0,0.9695121951219512,0.03048780487804878,0.9695121951219512,Q2_K,3.1682,qwc7b-gguf-Q2_K-nocal,164,232.79268292682926,72.56,json_gbnf_ex
 qwc7b-gguf-Q2_K-nocal,humaneval,0.0,,,,,,,Q2_K,3.1682,qwc7b-gguf-Q2_K-nocal,164,156.7621951219512,78.66,qwen_eval

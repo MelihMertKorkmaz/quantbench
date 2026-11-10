@@ -85,6 +85,7 @@ qwc7b-gguf-Q8_0-nocal@cot,llamacpp,humaneval,50.18,gguf,Q8_0,8.5073,qwc7b-gguf-Q
 qwc7b-gguf-Q8_0-nocal@fewshot3,llamacpp,humaneval,49.46,gguf,Q8_0,8.5073,qwc7b-gguf-Q8_0-nocal,0,164,87.2,81.71,fewshot3,7b,7772.0,,,134,9,,2,,,,19
 qwc7b-gguf-Q8_0-nocal@free_zero,llamacpp,humaneval,50.05,gguf,Q8_0,8.5073,qwc7b-gguf-Q8_0-nocal,0,164,87.8,82.93,free_zero,7b,8245.0,,,135,9,,1,,,,19
 qwc7b-gguf-Q8_0-nocal@json_free,llamacpp,humaneval,49.82,gguf,Q8_0,8.5073,qwc7b-gguf-Q8_0-nocal,0,164,54.88,53.66,json_free,7b,7865.0,,39,88,2,,4,19,,,12
+qwc7b-gguf-Q8_0-nocal@json_free_ex,llamacpp,humaneval,50.13,gguf,Q8_0,8.5073,qwc7b-gguf-Q8_0-nocal,0,164,84.76,78.66,json_free_ex,7b,7858.0,,6,129,10,,3,1,,,15
 qwc7b-gguf-Q8_0-nocal@json_gbnf,llamacpp,humaneval,49.78,gguf,Q8_0,8.5073,qwc7b-gguf-Q8_0-nocal,0,164,58.54,56.71,json_gbnf,7b,7768.0,,1,93,3,,4,50,,,13
 qwc7b-gguf-Q8_0-nocal@json_gbnf_ex,llamacpp,humaneval,46.75,gguf,Q8_0,8.5073,qwc7b-gguf-Q8_0-nocal,0,164,84.76,78.66,json_gbnf_ex,7b,7768.0,,3,129,10,,4,2,,,16
 qwc7b-exl2-8.0bpw-code_v1,exl2,humaneval,48.96,exl2,8.0bpw,8.4256,qwc7b-exl2-8.0bpw-code_v1,0,164,89.63,85.98,qwen_eval,7b,9386.0,,,141,6,,2,,,,15
@@ -99,7 +100,9 @@ qwc7b-gguf-Q4_K_M-nocal@cot,llamacpp,humaneval,72.24,gguf,Q4_K_M,4.9194,qwc7b-gg
 qwc7b-gguf-Q4_K_M-nocal@fewshot3,llamacpp,humaneval,72.54,gguf,Q4_K_M,4.9194,qwc7b-gguf-Q4_K_M-nocal,0,164,83.54,79.88,fewshot3,7b,4893.0,,,131,6,,2,,,,25
 qwc7b-gguf-Q4_K_M-nocal@free_zero,llamacpp,humaneval,73.47,gguf,Q4_K_M,4.9194,qwc7b-gguf-Q4_K_M-nocal,0,164,87.2,81.71,free_zero,7b,5260.0,,,134,9,,1,,,,20
 qwc7b-gguf-Q4_K_M-nocal@json_free,llamacpp,humaneval,73.23,gguf,Q4_K_M,4.9194,qwc7b-gguf-Q4_K_M-nocal,0,164,60.37,57.93,json_free,7b,4772.0,,32,95,4,,4,13,,,16
+qwc7b-gguf-Q4_K_M-nocal@json_free_ex,llamacpp,humaneval,74.29,gguf,Q4_K_M,4.9194,qwc7b-gguf-Q4_K_M-nocal,0,164,82.32,77.44,json_free_ex,7b,4772.0,,7,127,8,,6,1,,,15
 qwc7b-gguf-Q4_K_M-nocal@json_gbnf,llamacpp,humaneval,73.37,gguf,Q4_K_M,4.9194,qwc7b-gguf-Q4_K_M-nocal,0,164,60.37,58.54,json_gbnf,7b,4772.0,,,96,3,,4,43,,,18
+qwc7b-gguf-Q4_K_M-nocal@json_gbnf_ex,llamacpp,humaneval,74.27,gguf,Q4_K_M,4.9194,qwc7b-gguf-Q4_K_M-nocal,0,164,84.15,79.27,json_gbnf_ex,7b,4772.0,,4,130,8,,7,1,,,14
 qwc7b-exl2-3.0bpw-code_v1,exl2,humaneval,98.28,exl2,3.0bpw,4.1732,qwc7b-exl2-3.0bpw-code_v1,1,164,85.98,81.1,qwen_eval,7b,5518.0,1,,133,8,,1,,,,21
 qwc7b-exl2-3.0bpw-wiki_v1,exl2,humaneval,98.18,exl2,3.0bpw,4.1732,qwc7b-exl2-3.0bpw-wiki_v1,0,164,79.27,74.39,qwen_eval,7b,5508.0,,,120,10,,5,,,,29
 qwc7b-gguf-Q3_K_M-im-code_v1,llamacpp,humaneval,82.32,gguf,Q3_K_M,4.0006,qwc7b-gguf-Q3_K_M-im-code_v1,1,164,87.2,82.32,qwen_eval,7b,5198.0,1,,135,8,,3,,,,17
@@ -114,7 +117,9 @@ qwc7b-gguf-Q2_K-nocal@cot,llamacpp,humaneval,103.88,gguf,Q2_K,3.1682,qwc7b-gguf-
 qwc7b-gguf-Q2_K-nocal@fewshot3,llamacpp,humaneval,100.07,gguf,Q2_K,3.1682,qwc7b-gguf-Q2_K-nocal,0,164,80.49,75.0,fewshot3,7b,3608.0,,1,123,9,,5,,,,26
 qwc7b-gguf-Q2_K-nocal@free_zero,llamacpp,humaneval,102.46,gguf,Q2_K,3.1682,qwc7b-gguf-Q2_K-nocal,0,164,84.76,78.05,free_zero,7b,3303.0,,,128,11,1,4,,,,20
 qwc7b-gguf-Q2_K-nocal@json_free,llamacpp,humaneval,103.38,gguf,Q2_K,3.1682,qwc7b-gguf-Q2_K-nocal,0,164,55.49,53.05,json_free,7b,3306.0,,36,87,4,,5,8,,,24
+qwc7b-gguf-Q2_K-nocal@json_free_ex,llamacpp,humaneval,102.36,gguf,Q2_K,3.1682,qwc7b-gguf-Q2_K-nocal,0,164,72.56,70.12,json_free_ex,7b,3306.0,,15,114,5,,6,,,,24
 qwc7b-gguf-Q2_K-nocal@json_gbnf,llamacpp,humaneval,103.11,gguf,Q2_K,3.1682,qwc7b-gguf-Q2_K-nocal,0,164,74.39,71.34,json_gbnf,7b,3306.0,,,117,5,,5,9,,,28
+qwc7b-gguf-Q2_K-nocal@json_gbnf_ex,llamacpp,humaneval,102.19,gguf,Q2_K,3.1682,qwc7b-gguf-Q2_K-nocal,0,164,75.0,72.56,json_gbnf_ex,7b,3306.0,,6,118,5,,6,,,,29
 qwc7b-gguf-BF16-nocal,llamacpp,mbpp,,gguf,BF16,16.007,qwc7b-gguf-BF16-nocal,2,399,82.21,71.18,qwen_eval,7b,10102.0,2,1,283,45,,14,,,,54
 qwc7b-gguf-Q8_0-nocal,llamacpp,mbpp,49.54,gguf,Q8_0,8.5073,qwc7b-gguf-Q8_0-nocal,2,399,82.21,71.68,qwen_eval,7b,7772.0,2,,284,44,,13,,,,56
 qwc7b-gguf-Q8_0-nocal@cot,llamacpp,mbpp,50.27,gguf,Q8_0,8.5073,qwc7b-gguf-Q8_0-nocal,0,399,82.46,69.17,cot,7b,7827.0,,1,274,55,,7,,,,62

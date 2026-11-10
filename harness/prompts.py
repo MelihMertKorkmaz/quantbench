@@ -15,8 +15,9 @@ GBNF ablation (docs/learn/harness_evaluation.md section 14): structured output.
   json_free   free_zero + an instruction to answer as one JSON object {"code", "explanation"}; nothing enforces it
   json_gbnf   json_free with llama.cpp grammar-constrained decoding (harness/grammar/answer_json.gbnf)
   json_gbnf_ex json_gbnf with a worked example and a rule against escaping the code twice (section 14.1)
+  json_free_ex json_gbnf_ex without the grammar (section 14.2)
 json_gbnf vs json_free measures the grammar alone; both against qwen_eval measure the cost of a JSON answer;
-json_gbnf_ex vs json_gbnf measures the instruction wording.
+json_gbnf_ex vs json_gbnf measures the instruction wording. The two wordings times grammar on/off form a 2 x 2 grid.
 """
 from __future__ import annotations
 
@@ -165,9 +166,18 @@ PROTOCOLS["json_gbnf_ex"] = FreeAnswer(
     source=f"{QWEN_SOURCE} without the pre-fill, + JSON instruction with a worked example + GBNF grammar",
     notes=["follow-up to json_gbnf: same grammar, instruction changed against double escaping"],
 )
+PROTOCOLS["json_free_ex"] = FreeAnswer(
+    name="json_free_ex",
+    response_prefix="",
+    stops=EOS_STOPS,
+    code_rule="json",
+    instruction=JSON_EXAMPLE_INSTRUCTION,
+    source=f"{QWEN_SOURCE} without the pre-fill, + JSON instruction with a worked example",
+    notes=["control for json_gbnf_ex: same prompt, no grammar"],
+)
 # Protocols of the prompt ablation (report family "prompt"); the JSON ones have their own report (json_output).
 PROMPT_ABLATION = ("fewshot3", "free_zero", "cot")
-JSON_PROTOCOLS = ("json_free", "json_gbnf", "json_gbnf_ex")
+JSON_PROTOCOLS = ("json_free", "json_gbnf", "json_free_ex", "json_gbnf_ex")
 
 
 def get(name: str) -> PromptProtocol:
