@@ -7,7 +7,7 @@ import re
 
 import pytest
 
-from harness import bench, benchmarks, dto, fewshot, postprocess, prompts, report, stats, tasks
+from harness import bench, benchmarks, dto, fewshot, postprocess, prompts, report, tasks
 
 FAKE = "tests.fake_worker"
 # Digest of every zero-shot prompt (both benchmarks, both data versions) as rendered before the ablation existed:
@@ -129,15 +129,6 @@ def test_bench_runs_a_prompt_variant_into_its_own_files(tmp_path, monkeypatch):
     assert len(gens) == 2 and not (tmp_path / "r" / "raw" / "fake").exists()
     job = json.loads(next((tmp_path / "r" / "raw" / "fake@cot").glob("job-*.json")).read_text())
     assert job["tasks"][0]["stops"] == list(prompts.EOS_STOPS)
-
-
-def test_gap_change_ci():
-    res = stats.gap_change_ci([True] * 10, [True] * 5 + [False] * 5, [True] * 10, [True] * 10)
-    assert res["gap_a"] == 50 and res["gap_b"] == 0 and res["recovery"] == 50
-    assert res["ci_low"] <= 50 <= res["ci_high"]
-    assert stats.gap_change_ci([True], [False], [True], [False])["recovery"] == 0
-    with pytest.raises(ValueError):
-        stats.gap_change_ci([True], [True], [True], [])
 
 
 def _fake(root, model, prompt, level, bpw, passes):

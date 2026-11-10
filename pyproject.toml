@@ -19,3 +19,11 @@ source = ["harness"]
 # two sandbox scripts run only inside the Docker image. They are exercised by the smoke runs (configs/eval/smoke.yaml).
 omit = ["harness/workers/exl2.py", "harness/workers/vllm.py",
         "harness/sandbox/patch_evalplus.py", "harness/sandbox/probe_runner.py"]
+
+[tool.mutmut]
+# Mutation testing: .venv/bin/mutmut run, then .venv/bin/mutmut results.
+# Only the metric, statistics and AST filter code is mutated, and only its own two test files run against each mutant.
+source_paths = ["harness"]
+only_mutate = ["harness/metrics.py", "harness/stats.py", "harness/guard/ast_filter.py"]
+also_copy = ["quantize", "data/benchmarks"]
+pytest_add_cli_args_test_selection = ["tests/test_harness_metrics_stats.py", "tests/test_harness_guard.py"]

@@ -39,3 +39,4 @@ literature/review/*.log
 
 # document PDFs (built from the LaTeX sources)
 literature/review/*.pdf
+mutants/

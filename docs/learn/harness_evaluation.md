@@ -482,3 +482,49 @@ the wording to a few tasks. Both dry runs used the first HumanEval tasks, which 
   functions). Examples can leak into answers.
 - So for a local code assistant: a grammar guarantees the JSON shape, but the instruction still decides whether the
   code inside it is usable. Not tested: the new wording without the grammar, other levels, MBPP+.
+
+## 15. Mutation testing with Mutmut, run 2026-11-10
+
+**What.** Coverage says a line ran; it does not say a test would notice if the line were wrong. Mutation testing makes
+many small wrong versions of the code (mutants: `<` to `<=`, `0` to `1`, a string changed, an argument removed) and
+runs the tests on each. A mutant is *killed* if some test fails, and *survives* if all pass. Mutation score =
+killed / all mutants.
+
+**Setup.** Mutmut 3.8.0, settings in `pyproject.toml` (`[tool.mutmut]`), one command: `scripts/mutation.sh` (CPU only,
+about 8 s). Mutated: `harness/metrics.py`, `harness/stats.py` and `harness/guard/ast_filter.py`, the code behind every
+reported number and the first security control. Each mutant is tested by `tests/test_harness_metrics_stats.py` and
+`tests/test_harness_guard.py` only. Result per mutant: `results/mutation/mutmut_results.txt`.
+
+| Module | Mutants | Killed, first run | Killed, final | Equivalent (survive) |
+|---|---|---|---|---|
+| metrics.py | 79 | 64 (81.0%) | 76 (96.2%) | 3 |
+| stats.py | 294 | 175 (59.5%) | 286 (97.3%) | 8 |
+| guard/ast_filter.py | 234 | 204 (87.2%) | 226 (96.6%) | 8 |
+| total | 607 | 443 (73.0%) | 588 (96.9%) | 19 |
+
+**What the first run found.** 164 mutants were not killed:
+- 87 in `stats.gap_change_ci`: its test lived in `tests/test_prompts.py`, outside the selected files (moved).
+- The AST filter's finding line numbers were never checked: a mutant reporting no line survived. Also untested:
+  `hasattr`, `getattr` with a non-dunder blocked name (`'modules'`) or an unlisted dunder (`'__len__'`), the names
+  `__loader__` and `__spec__`, `io.open(..., 'w')` (attribute call), a relative import followed by another import
+  (`continue` to `break` stopped the scan), and two inputs that would crash a mutant (`getattr(o)`, `f()(1)`).
+- McNemar: the exact test boundary (24 vs 25 discordant tasks) and the cap at p = 1 for a tie were untested.
+- Bootstrap: default seed and resample count, the percentile choice, and the scale (100 points) were untested. With
+  10,000 resamples on 0/1 data the percentiles fall on a few lattice values, so a slightly wrong percentile or seed
+  gives the same CI; a test with 7 resamples and a step-by-step reference implementation pins them.
+- `pass_at_1` rounding, the roofline input boundary, `holm` with one value, `compare` passing its options on, and the
+  error messages.
+
+**Equivalent mutants (19).** No test can kill them, because the program behaves the same for every valid input:
+- `rng.integers(n, size)` vs `rng.integers(0, n, size)`: the same random numbers (2).
+- `dtype=bool` / `dtype=float` removed in `np.asarray` (`_paired`, `holm`, `mean_std`): booleans, 0/1 lists and
+  float lists behave the same either way (8).
+- `pass_at_k`: `n - c < k` to `n + c < k`. When `n - c < k` the product contains the factor `1 - k/k = 0`, so the
+  general formula also returns 1.0 (1).
+- Default values of `getattr(..., "lineno", 0)`: every AST node and every `SyntaxError` in Python 3.12 has `lineno`
+  (null bytes also raise `SyntaxError`) (6).
+- `_top(None)`: a module name is `None` only for relative imports, which are handled before (1).
+- `warnings.simplefilter("ignore", SyntaxWarning)` to ignore all warnings: `ast.parse` emits only SyntaxWarning (1).
+
+So every non-equivalent mutant is killed (588 of 588). 18 new test cases; the full suite has 238 (CPU only), line
+coverage of the three modules 100%, of `harness/` 93%.

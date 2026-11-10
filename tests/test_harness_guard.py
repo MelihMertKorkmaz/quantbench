@@ -87,3 +87,30 @@ def test_gate_no_canonical_solution_is_blocked(version):
     blocked = {t: d["reasons"] for t, d in decisions.items() if not d["allow"]}
     assert blocked == {}
     assert len(decisions) == (563 if version == "primary" else 542)
+
+
+# Tests added after the first Mutmut run (docs/learn/harness_evaluation.md section 15).
+
+def test_findings_carry_line_numbers():
+    code = ("import json\nimport os\nimport fake_pkg\nexec('1')\neval('1')\nopen('x', 'w')\n"
+            "getattr(o, n)\ngetattr(o, '__dict__')\nx.__class__\ny = __spec__\nfrom . import z\n")
+    assert [(f["line"], f["kind"]) for f in check(code)] == [
+        (2, "blocked_import"), (3, "non_stdlib_import"), (4, "blocked_call"), (5, "risky_call"),
+        (6, "blocked_call"), (7, "blocked_call"), (8, "blocked_call"), (9, "blocked_attribute"),
+        (10, "blocked_attribute"), (11, "blocked_import")]
+    assert check("x = 1\x00") == [{"kind": "syntax_error", "name": "SyntaxError", "line": 0}]
+
+
+@pytest.mark.parametrize("code,expected", [
+    ("from . import x\nimport os", {("blocked_import", "."), ("blocked_import", "os")}),   # scan goes on
+    ("import io\nio.open('x', 'w')", {("blocked_call", "open(mode='w')")}),             # attribute call
+    ("hasattr(o, '__globals__')", {("blocked_call", "hasattr(dunder attribute)")}),
+    ("getattr(o, 'modules')", {("blocked_call", "getattr(dunder attribute)")}),         # blocked, not dunder
+    ("getattr(o, '__len__')", {("blocked_call", "getattr(dunder attribute)")}),         # dunder, not listed
+    ("x = __loader__", {("blocked_attribute", "__loader__")}),
+    ("x = __spec__", {("blocked_attribute", "__spec__")}),
+    ("getattr(o)", set()),                     # one argument: no attribute to check, and no crash
+    ("f()(1)\nfs[0](2)", set()),               # callee that is neither a name nor an attribute
+])
+def test_edge_cases(code, expected):
+    assert kinds(code) == expected
