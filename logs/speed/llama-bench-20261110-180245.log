@@ -1,0 +1,172 @@
+llama.cpp 970b51c, profile: custom;ppd profile: balanced;platform profile: max-power;turbo: enabled;governor: performance;EPP: performance;min/max perf %: 16 / 100;clock lock: P 4500 MHz, E 3500 MHz;uncore min/max: 4000 / 4000 MHz;AC power: yes;P-core clock: 2819 MHz avg (CPUs 0-15);E-core clock: 2437 MHz avg (CPUs 16-31);package temp: 64 °C
+NVIDIA GeForce RTX 4080 Laptop GPU, 580.178.04, [N/A], 259 MiB
+skip official-qwen2.5-coder-3b-instruct-q2_k (done)
+skip official-qwen2.5-coder-3b-instruct-q3_k_m (done)
+skip qwc14b-gguf-Q2_K-im-code_v1 (done)
+skip qwc14b-gguf-Q2_K-nocal (done)
+skip qwc14b-gguf-Q3_K_M-im-code_v1 (done)
+skip qwc14b-gguf-Q3_K_M-nocal (done)
+skip qwc14b-gguf-Q4_K_M-im-code_v1 (done)
+skip qwc14b-gguf-Q4_K_M-nocal (done)
+=== qwc3b-gguf-BF16-nocal  GPU 48, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   5779.3 +- 130.1 tok/s
+  tg     56.3 +- 2.3 tok/s
+=== qwc3b-gguf-Q2_K-g1q8-im-code_v1  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   6308.7 +- 103.8 tok/s
+  tg    177.0 +- 2.9 tok/s
+=== qwc3b-gguf-Q2_K-g1q8-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   5985.0 +- 26.7 tok/s
+  tg    178.2 +- 5.1 tok/s
+=== qwc3b-gguf-Q2_K-im-code_v1  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   6265.8 +- 194.8 tok/s
+  tg    177.5 +- 3.8 tok/s
+=== qwc3b-gguf-Q2_K-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   6019.1 +- 124.6 tok/s
+  tg    175.8 +- 5.0 tok/s
+=== qwc3b-gguf-Q3_K_M-g1q8-im-code_v1  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   7065.3 +- 136.4 tok/s
+  tg    144.2 +- 4.3 tok/s
+=== qwc3b-gguf-Q3_K_M-g1q8-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   7209.6 +- 329.6 tok/s
+  tg    143.2 +- 3.9 tok/s
+=== qwc3b-gguf-Q3_K_M-im-code_v1  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   7265.5 +- 182.5 tok/s
+  tg    143.7 +- 3.9 tok/s
+=== qwc3b-gguf-Q3_K_M-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   7350.9 +- 101.7 tok/s
+  tg    143.4 +- 4.3 tok/s
+=== qwc3b-gguf-Q4_K_M-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   7601.6 +- 227.4 tok/s
+  tg    142.9 +- 4.7 tok/s
+=== qwc3b-gguf-Q5_K_M-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   7470.6 +- 306.1 tok/s
+  tg    128.3 +- 3.3 tok/s
+=== qwc3b-gguf-Q6_K-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   6970.8 +- 152.7 tok/s
+  tg    116.9 +- 6.4 tok/s
+=== qwc3b-gguf-Q8_0-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   7633.5 +- 197.2 tok/s
+  tg     96.5 +- 3.4 tok/s
+=== qwc7b-gguf-Q2_K-im-code_v1  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   2841.8 +- 64.6 tok/s
+  tg     99.8 +- 2.1 tok/s
+=== qwc7b-gguf-Q2_K-im-wiki_v1  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   2959.3 +- 108.2 tok/s
+  tg    100.1 +- 1.9 tok/s
+=== qwc7b-gguf-Q2_K-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   2880.8 +- 89.2 tok/s
+  tg     99.7 +- 2.8 tok/s
+=== qwc7b-gguf-Q3_K_M-im-code_v1  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   3420.1 +- 30.2 tok/s
+  tg     79.3 +- 1.2 tok/s
+=== qwc7b-gguf-Q3_K_M-im-wiki_v1  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   3542.8 +- 70.8 tok/s
+  tg     79.4 +- 1.3 tok/s
+=== qwc7b-gguf-Q3_K_M-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   3420.4 +- 122.6 tok/s
+  tg     79.5 +- 1.2 tok/s
+=== qwc7b-gguf-Q4_K_M-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   3511.1 +- 43.0 tok/s
+  tg     73.1 +- 0.5 tok/s
+=== qwc7b-gguf-Q5_K_M-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   3461.3 +- 114.2 tok/s
+  tg     63.5 +- 0.9 tok/s
+=== qwc7b-gguf-Q6_K-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   3107.0 +- 45.0 tok/s
+  tg     57.4 +- 0.6 tok/s
+=== qwc7b-gguf-Q8_0-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   3748.5 +- 76.4 tok/s
+  tg     47.3 +- 0.4 tok/s
+ALL DONE

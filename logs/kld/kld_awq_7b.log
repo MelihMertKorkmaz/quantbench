@@ -1,0 +1,9 @@
+=== awq-w4g128-code_v1
+dequantized 196 linear layers, 339 tensors -> /mnt/winssd/quantbench/_kld_tmp/hf
+KLD awq-w4g128-code_v1 code_heldout-c512 | Mean PPL(base) : 2.184878 ± 0.032185 | Mean PPL(Q) : 2.200033 ± 0.032708 | Mean KLD: 0.010689 ± 0.000280 | Same top p: 96.635 ± 0.160 %
+KLD awq-w4g128-code_v1 wiki_test-c512 | Mean PPL(base) : 9.167937 ± 0.227874 | Mean PPL(Q) : 9.453106 ± 0.235308 | Mean KLD: 0.036700 ± 0.000628 | Same top p: 91.200 ± 0.251 %
+=== awq-w4g128-wiki_v1
+dequantized 196 linear layers, 339 tensors -> /mnt/winssd/quantbench/_kld_tmp/hf
+KLD awq-w4g128-wiki_v1 code_heldout-c512 | Mean PPL(base) : 2.184878 ± 0.032185 | Mean PPL(Q) : 2.198461 ± 0.032613 | Mean KLD: 0.010611 ± 0.000260 | Same top p: 96.549 ± 0.162 %
+KLD awq-w4g128-wiki_v1 wiki_test-c512 | Mean PPL(base) : 9.167937 ± 0.227874 | Mean PPL(Q) : 9.440046 ± 0.235490 | Mean KLD: 0.034350 ± 0.000586 | Same top p: 91.490 ± 0.247 %
+ALL DONE

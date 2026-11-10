@@ -1,0 +1,5 @@
+=== awq-w4g128-code_v1
+dequantized 336 linear layers, 579 tensors -> /mnt/winssd/quantbench/_kld_tmp/hf
+KLD awq-w4g128-code_v1 code_heldout-c512 | Mean PPL(base) : 2.180681 ± 0.031305 | Mean PPL(Q) : 2.186682 ± 0.031327 | Mean KLD: 0.007576 ± 0.000221 | Same top p: 97.333 ± 0.143 %
+KLD awq-w4g128-code_v1 wiki_test-c512 | Mean PPL(base) : 7.464883 ± 0.174919 | Mean PPL(Q) : 7.637975 ± 0.180108 | Mean KLD: 0.028879 ± 0.000587 | Same top p: 91.686 ± 0.245 %
+ALL DONE

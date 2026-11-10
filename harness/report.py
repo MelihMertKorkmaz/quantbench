@@ -343,13 +343,16 @@ def _ordered(values: set, order: tuple) -> list:
     return [v for v in order if v in values] + sorted(values - set(order))
 
 
-def plot(rows: list[dict], y: str, ylabel: str, path: Path, references: bool = False, min_span: float = 10.0) -> None:
+def plot(rows: list[dict], y: str, ylabel: str, path: Path, references: bool = False, min_span: float = 10.0,
+         logy: bool = False, titles: dict | None = None) -> None:
     """One row of panels per model size, one column per dataset, one x range for all. With references, the 16-bit
     runs become horizontal lines (ours solid gray, the published one dotted) so the x axis stays on the quantized
-    range. Every y axis spans at least min_span units, so a fraction of a point never looks like a cliff."""
+    range. Every y axis spans at least min_span units, so a fraction of a point never looks like a cliff (not with
+    logy, a log y axis for values that span orders of magnitude). titles overrides the column titles."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import matplotlib.ticker
 
     rows = [r for r in rows if r.get(y) is not None and r["measured_bpw"]]
     sizes = _ordered({r["size"] for r in rows}, SIZE_ORDER)
@@ -384,12 +387,15 @@ def plot(rows: list[dict], y: str, ylabel: str, path: Path, references: bool = F
                             markeredgecolor="black", markeredgewidth=0.6, color="black", linestyle=line,
                             linewidth=0.8, markersize=5 if marker == "*" else 3.8, zorder=3)
                 lo, hi = ax.get_ylim()
-                if hi - lo < min_span:
+                if logy:
+                    ax.set_yscale("log")
+                    ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+                elif hi - lo < min_span:
                     mid = (lo + hi) / 2
                     ax.set_ylim(mid - min_span / 2, mid + min_span / 2)
                 ax.grid(True, linewidth=0.3, color="0.85")
                 if i == 0:
-                    ax.set_title(DATASET_TITLE.get(ds, ds))
+                    ax.set_title({**DATASET_TITLE, **(titles or {})}.get(ds, ds))
                 if i == len(sizes) - 1:
                     ax.set_xlabel("Measured bits per weight (bpw)")
                 if j == 0:

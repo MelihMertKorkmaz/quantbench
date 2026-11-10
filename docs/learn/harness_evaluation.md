@@ -344,3 +344,63 @@ AWQ and EXL2 look higher than their bandwidth cost (7B AWQ: 5.57 GB on disk, 4.4
 thermal clock reasons appeared in up to 26% of samples at 44 to 55 C. Decode, which is bandwidth bound, is barely
 affected (Extreme vs balanced: 147.4 vs 146.4 tok/s); prefill would probably be faster at a higher limit (not
 measured, stated as a limitation).
+
+## 12. Closeness to BF16 for every format (PPL and KLD), run 2026-11-10
+
+**What.** Perplexity and mean KL divergence to BF16 for all 48 quantized models (3B 20, 7B 19, 14B 9) on two
+held-out texts, `results/kld_summary.csv` (with measured bpw and EvalPlus plus Pass@1 per row) and
+`figures/kld_vs_bpw.pdf` (log y axis). Built by `python -m harness.closeness` from the logs below.
+
+**One procedure for all formats.** Every number uses llama-perplexity's BF16 reference logits
+(`work/gguf/<size>/kld/`, 50 chunks of 512 tokens, the second half of each chunk scored, the same tokens):
+- GGUF: llama-perplexity itself (`scripts/sanity/check_gguf.sh`, logs from quantization: `logs/sanity_*_gguf.log`,
+  `logs/check_14b_*.log`, `logs/sanity_3b_official.log`).
+- AWQ: llama.cpp cannot load AWQ, so `scripts/sanity/awq_dequant.py` turns the AWQ checkpoint into a plain BF16
+  checkpoint of the same weights (int4 values times scales, AWQ-folded norms), which is converted to a BF16 GGUF and
+  measured by llama-perplexity (`scripts/sanity/kld_awq.sh`, `logs/kld/kld_awq_*.log`). Check: on 3B the dequantized
+  checkpoint gives logits identical to transformers' own AWQ loading (max difference 0.0). Caveat: this measures the
+  AWQ weights, not vLLM's Marlin kernel arithmetic; kernel rounding is far below the quantization error.
+- EXL2: `scripts/sanity/kld_exl2.py` reads the reference file (header `_logits_`, n_ctx, n_vocab, n_chunk, tokens,
+  then per scored token a scale, a minimum log-prob and 16-bit log-probs) and computes PPL, KLD and same top token
+  exactly like llama-perplexity (`logs/kld/kld_exl2.log`). Check: its BF16 perplexity from the file equals
+  llama-perplexity's to six digits (3B code 2.249633), and a rerun reproduced every line.
+
+**Findings (code text unless stated).**
+- KLD tracks Pass@1. Spearman rank correlation between KLD on code and plus Pass@1, within each size:
+  3B -0.92 (HumanEval+) / -0.97 (MBPP+) over 20 models, 7B -0.92 / -0.94 over 19, 14B -0.80 / -0.86 over 9.
+  Cheap KLD on held-out code ranks the models almost like the benchmarks do.
+- At 8 and 6 bits every format is practically BF16: KLD below 0.001, same top token 99%.
+- At about 4 bits GGUF Q4_K_M and EXL2 4.0 bpw are close (7B 0.0054 vs 0.0057; 14B 0.0038 vs 0.0057). AWQ w4g128
+  has about twice the KLD of Q4_K_M (7B 0.0107, 14B 0.0076, 3B 0.0187 vs 0.0113) although its measured bpw is
+  higher. Its measured bpw counts the 16-bit embedding and head; the linear layers are uniform 4-bit, while Q4_K_M
+  keeps some tensors at 6 bits. Pass@1 barely separates them (7B HE+ 84.8 vs 86.0, two problems; no paired test between them).
+- Below 4 bits EXL2 is further from BF16 than GGUF at a similar bpw (7B EXL2 3.0 bpw 0.033 at 4.17 bpw vs Q3_K_M
+  0.016 at 4.00 bpw).
+- Calibration domain: the GGUF imatrix domain barely matters (7B Q2_K code vs wiki imatrix 0.044 vs 0.045), but
+  EXL2 follows its calibration text: at 2.5 bpw code calibration gives 0.067 on code and 0.393 on WikiText, wiki
+  calibration 0.155 and 0.221. The imatrix itself helps (7B Q2_K 0.073 plain, 0.044 with code imatrix).
+- 3B plain Q3_K_M and Q2_K collapse (KLD 1.8 and 10.3), as found during quantization; g1q8 and imatrix fix it.
+
+## 13. llama-bench cross-check of the GGUF speeds, run 2026-11-10
+
+**What.** llama.cpp's own `llama-bench` (same build, 970b51c) on all 31 GGUF configs of the speed runs, with our
+workload: prefill of 512 tokens (pp512) and 128 tokens generated after a 512-token context (tg128 at depth 512),
+5 repetitions, all layers on the GPU, flash attention auto, cool-down to 50 C before each model
+(`scripts/llama_bench.sh`, raw JSONL in `results/llama_bench/`, logs `logs/speed/llama-bench-20261110-*.log`).
+`python -m harness.crosscheck` writes `results/llama_bench_summary.csv`. TTFT is not a llama-bench number; its
+estimate is the pp512 time plus one tg step.
+
+**Conditions.** GPU limit 80 W (checked with `nvidia-smi -q`), CPU clocks locked at P 4500 / E 3500 / uncore
+4000 MHz, platform profile max-power, but the power-profiles daemon reported balanced (powermode status "custom")
+instead of performance as on 31 October. The CPU A/B of 31 October found no CPU-mode effect at 80 W.
+
+**Results.**
+- Decode agrees: our TPS minus llama-bench's is -2.0% to +5.7% (3B), +2.9% to +5.1% (7B), -1.2% to +5.8% (14B);
+  most configs are 2 to 4% faster in our harness. Rank agreement within size (Spearman): 3B 0.84, 7B 0.97, 14B 0.94.
+  The 3B value is lower because its Q3_K_M and Q2_K variants differ by about 1% and swap places.
+- TTFT ranks agree (Spearman 0.81 / 0.87 / 0.89), but our measured TTFT is 0 to 18% lower than the llama-bench
+  estimate, most for the compute-heavy 3B BF16 (87 vs 106 ms). A likely reason, not tested: llama-bench runs five
+  prefills back to back, which keeps the power-capped GPU at its limit, while harness.speed alternates one short
+  prefill with a decode run.
+- Conclusion: the speed numbers in section 11 are not an artifact of our harness or llama-server; the decode ladder
+  and the low-bit TTFT growth (7B 142 ms at Q8_0 to 177 ms at Q2_K; llama-bench 158 to 188 ms) appear in both tools.

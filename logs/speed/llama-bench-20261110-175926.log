@@ -1,0 +1,65 @@
+llama.cpp 970b51c, profile: custom;ppd profile: balanced;platform profile: max-power;turbo: enabled;governor: performance;EPP: performance;min/max perf %: 16 / 100;clock lock: P 4500 MHz, E 3500 MHz;uncore min/max: 4000 / 4000 MHz;AC power: yes;P-core clock: 3325 MHz avg (CPUs 0-15);E-core clock: 1837 MHz avg (CPUs 16-31);package temp: 60 °C
+NVIDIA GeForce RTX 4080 Laptop GPU, 580.178.04, [N/A], 259 MiB
+=== official-qwen2.5-coder-3b-instruct-q2_k  GPU 43, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   5958.7 +- 111.2 tok/s
+  tg    171.2 +- 3.7 tok/s
+=== official-qwen2.5-coder-3b-instruct-q3_k_m  GPU 49, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   7265.2 +- 583.4 tok/s
+  tg    141.2 +- 2.4 tok/s
+=== qwc14b-gguf-Q2_K-im-code_v1  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   1379.0 +- 23.9 tok/s
+  tg     50.6 +- 0.4 tok/s
+=== qwc14b-gguf-Q2_K-nocal  GPU 48, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   1374.2 +- 17.8 tok/s
+  tg     54.2 +- 1.0 tok/s
+=== qwc14b-gguf-Q3_K_M-im-code_v1  GPU 49, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   1801.0 +- 23.4 tok/s
+  tg     42.7 +- 0.1 tok/s
+=== qwc14b-gguf-Q3_K_M-nocal  GPU 49, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   1766.4 +- 47.8 tok/s
+  tg     42.6 +- 0.0 tok/s
+=== qwc14b-gguf-Q4_K_M-im-code_v1  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   1902.7 +- 31.2 tok/s
+  tg     37.8 +- 0.1 tok/s
+=== qwc14b-gguf-Q4_K_M-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+  pp   1867.3 +- 52.7 tok/s
+  tg     37.8 +- 0.1 tok/s
+=== qwc3b-gguf-BF16-nocal  GPU 50, [N/A]
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 11848 MiB):
+  Device 0: NVIDIA GeForce RTX 4080 Laptop GPU, compute capability 8.9, VMM: yes, VRAM: 11848 MiB
+gguf_init_from_file: failed to open GGUF file 'models/gguf/3b/qwc3b-gguf-BF16-nocal.gguf' (No such file or directory)
+llama_model_load: error loading model: llama_model_loader: failed to load model from models/gguf/3b/qwc3b-gguf-BF16-nocal.gguf
+llama_model_load_from_file_impl: failed to load model
+llama_bench: error: failed to load model 'models/gguf/3b/qwc3b-gguf-BF16-nocal.gguf'
