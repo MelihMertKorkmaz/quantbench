@@ -1,0 +1,3 @@
+power profile performance, platform max-power, GPU power limit 80 W
+power profile 'performance', GPU limit 80 W: run `powermode bench` (or fixed) first (or pass --allow-balanced for a test run)
+scripts/run_speed.sh failed with exit status 1.

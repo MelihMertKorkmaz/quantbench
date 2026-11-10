@@ -1,0 +1,25 @@
+0it [00:00, ?it/s]/usr/local/lib/python3.10/site-packages/tree_sitter/__init__.py:36: FutureWarning: Language(path, name) is deprecated. Use Language(ptr, name) instead.
+  warn("{} is deprecated. Use {} instead.".format(old, new), FutureWarning)
+7it [00:00, 28.66it/s]12it [00:00, 33.57it/s]19it [00:00, 43.53it/s]20it [00:00, 39.92it/s]
+Sanitized: BigCodeBench/13 (line 1 in /work/samples.jsonl)
+Sanitized: BigCodeBench/15 (line 2 in /work/samples.jsonl)
+Sanitized: BigCodeBench/17 (line 3 in /work/samples.jsonl)
+Sanitized: BigCodeBench/19 (line 4 in /work/samples.jsonl)
+Sanitized: BigCodeBench/34 (line 5 in /work/samples.jsonl)
+Sanitized: BigCodeBench/37 (line 6 in /work/samples.jsonl)
+Sanitized: BigCodeBench/82 (line 7 in /work/samples.jsonl)
+Sanitized: BigCodeBench/89 (line 8 in /work/samples.jsonl)
+Sanitized: BigCodeBench/92 (line 9 in /work/samples.jsonl)
+Sanitized: BigCodeBench/93 (line 10 in /work/samples.jsonl)
+Sanitized: BigCodeBench/99 (line 11 in /work/samples.jsonl)
+Sanitized: BigCodeBench/100 (line 12 in /work/samples.jsonl)
+Sanitized: BigCodeBench/101 (line 13 in /work/samples.jsonl)
+Sanitized: BigCodeBench/108 (line 14 in /work/samples.jsonl)
+Sanitized: BigCodeBench/120 (line 15 in /work/samples.jsonl)
+Sanitized: BigCodeBench/123 (line 16 in /work/samples.jsonl)
+Sanitized: BigCodeBench/124 (line 17 in /work/samples.jsonl)
+Sanitized: BigCodeBench/129 (line 18 in /work/samples.jsonl)
+Sanitized: BigCodeBench/139 (line 19 in /work/samples.jsonl)
+Sanitized: BigCodeBench/147 (line 20 in /work/samples.jsonl)
+Sanitized 20 out of 20 files.
+Check the sanitized files at /work/samples-sanitized-calibrated.jsonl

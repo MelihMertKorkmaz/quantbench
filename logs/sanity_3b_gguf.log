@@ -1,0 +1,176 @@
+=== Q2_K-g1q8-im-code_v1
+```python
+import re
+
+def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    # Check if the cleaned string is equal to its reverse
+    return cleaned == cleaned[::-1]
+``` [end of text]
+
+
+KLD Q2_K-g1q8-im-code_v1 code_heldout-c512 | Mean PPL(base) : 2.249633 ± 0.033403 | Mean PPL(Q) : 2.342797 ± 0.035649 | Mean KLD: 0.078334 ± 0.001621 | Same top p: 90.729 ± 0.257 %
+KLD Q2_K-g1q8-im-code_v1 wiki_test-c512 | Mean PPL(base) : 9.850721 ± 0.245360 | Mean PPL(Q) : 12.271054 ± 0.315932 | Mean KLD: 0.224107 ± 0.003134 | Same top p: 77.725 ± 0.369 %
+=== Q2_K-g1q8-nocal
+```python
+def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    cleaned_s = ''.join(filter(str.isalnum, s)).lower()
+    # Check if the cleaned string is equal to its reverse
+    return cleaned_s == cleaned_s[::-1]
+``` [end of text]
+
+
+KLD Q2_K-g1q8-nocal code_heldout-c512 | Mean PPL(base) : 2.249633 ± 0.033403 | Mean PPL(Q) : 2.522604 ± 0.040223 | Mean KLD: 0.174169 ± 0.003570 | Same top p: 86.980 ± 0.298 %
+KLD Q2_K-g1q8-nocal wiki_test-c512 | Mean PPL(base) : 9.850721 ± 0.245360 | Mean PPL(Q) : 17.042057 ± 0.460857 | Mean KLD: 0.590822 ± 0.007696 | Same top p: 66.518 ± 0.418 %
+=== Q2_K-im-code_v1
+```python
+import re
+
+def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    # Check if the cleaned string is equal to its reverse
+    return cleaned == cleaned[::-1]
+``` [end of text]
+
+
+KLD Q2_K-im-code_v1 code_heldout-c512 | Mean PPL(base) : 2.249633 ± 0.033403 | Mean PPL(Q) : 2.343079 ± 0.035609 | Mean KLD: 0.078307 ± 0.001637 | Same top p: 90.706 ± 0.257 %
+KLD Q2_K-im-code_v1 wiki_test-c512 | Mean PPL(base) : 9.850721 ± 0.245360 | Mean PPL(Q) : 12.320032 ± 0.317582 | Mean KLD: 0.225351 ± 0.003145 | Same top p: 77.678 ± 0.369 %
+=== Q2_K-nocal
+ program  bil
+bil: program9 thrift = program  demon
+ program
+
+ program
+ program
+ program
+ program
+ program
+ program
+ program
+ program
+ program
+ program
+KLD Q2_K-nocal code_heldout-c512 | Mean PPL(base) : 2.249633 ± 0.033403 | Mean PPL(Q) : 52746.060675 ± 1721.703846 | Mean KLD: 10.313040 ± 0.030926 | Same top p: 0.831 ± 0.080 %
+KLD Q2_K-nocal wiki_test-c512 | Mean PPL(base) : 9.850721 ± 0.245360 | Mean PPL(Q) : 79090.504897 ± 2716.539057 | Mean KLD: 9.469601 ± 0.029270 | Same top p: 0.165 ± 0.036 %
+=== Q3_K_M-g1q8-im-code_v1
+```python
+import re
+
+def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    cleaned_s = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    
+    # Check if the cleaned string is equal to its reverse
+    return cleaned_s == cleaned_s[::-1]
+``` [end of text]
+
+
+KLD Q3_K_M-g1q8-im-code_v1 code_heldout-c512 | Mean PPL(base) : 2.249633 ± 0.033403 | Mean PPL(Q) : 2.281281 ± 0.034004 | Mean KLD: 0.022789 ± 0.000462 | Same top p: 95.490 ± 0.184 %
+KLD Q3_K_M-g1q8-im-code_v1 wiki_test-c512 | Mean PPL(base) : 9.850721 ± 0.245360 | Mean PPL(Q) : 10.674383 ± 0.269697 | Mean KLD: 0.078598 ± 0.001529 | Same top p: 86.125 ± 0.306 %
+=== Q3_K_M-g1q8-nocal
+```python
+def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    cleaned_s = ''.join(char.lower() for char in s if char.isalnum())
+    
+    # Check if the cleaned string is equal to its reverse
+    return cleaned_s == cleaned_s[::-1]
+``` [end of text]
+
+
+KLD Q3_K_M-g1q8-nocal code_heldout-c512 | Mean PPL(base) : 2.249633 ± 0.033403 | Mean PPL(Q) : 2.292459 ± 0.034012 | Mean KLD: 0.033690 ± 0.000667 | Same top p: 94.039 ± 0.210 %
+KLD Q3_K_M-g1q8-nocal wiki_test-c512 | Mean PPL(base) : 9.850721 ± 0.245360 | Mean PPL(Q) : 10.781079 ± 0.271973 | Mean KLD: 0.103182 ± 0.001867 | Same top p: 84.243 ± 0.323 %
+=== Q3_K_M-im-code_v1
+Certainly! Below is a Python function `is_palindrome` that checks if a given string is a palindrome, ignoring case and non-alphanumeric characters:
+
+```python
+import re
+
+def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    cleaned_string = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    
+    # Check if the cleaned string is equal to its reverse
+    return cleaned_string == cleaned_string[::-1::-1]
+
+# Example usage:
+print(is_palindrome("A man, a plan, a canal, Panama"))  # True
+KLD Q3_K_M-im-code_v1 code_heldout-c512 | Mean PPL(base) : 2.249633 ± 0.033403 | Mean PPL(Q) : 3.129046 ± 0.062108 | Mean KLD: 0.380922 ± 0.012889 | Same top p: 85.545 ± 0.311 %
+KLD Q3_K_M-im-code_v1 wiki_test-c512 | Mean PPL(base) : 9.850721 ± 0.245360 | Mean PPL(Q) : 17.458874 ± 0.464826 | Mean KLD: 0.628301 ± 0.010623 | Same top p: 67.224 ± 0.416 %
+=== Q3_K_M-nocal
+
+
+
+
+
+def is_palindrome(s):
+
+
+    """
+    def is_palindrome(s):
+    """
+    def is_palindrome(s
+ 
+
+KLD Q3_K_M-nocal code_heldout-c512 | Mean PPL(base) : 2.249633 ± 0.033403 | Mean PPL(Q) : 12.066400 ± 0.375849 | Mean KLD: 1.809013 ± 0.027072 | Same top p: 61.569 ± 0.431 %
+KLD Q3_K_M-nocal wiki_test-c512 | Mean PPL(base) : 9.850721 ± 0.245360 | Mean PPL(Q) : 53.947200 ± 1.620307 | Mean KLD: 1.814476 ± 0.017842 | Same top p: 43.945 ± 0.440 %
+=== Q4_K_M-nocal
+```python
+import re
+
+def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    # Check if the cleaned string is equal to its reverse
+    return cleaned == cleaned[::-1]
+``` [end of text]
+
+
+KLD Q4_K_M-nocal code_heldout-c512 | Mean PPL(base) : 2.249633 ± 0.033403 | Mean PPL(Q) : 2.258661 ± 0.033596 | Mean KLD: 0.011262 ± 0.000325 | Same top p: 96.784 ± 0.156 %
+KLD Q4_K_M-nocal wiki_test-c512 | Mean PPL(base) : 9.850721 ± 0.245360 | Mean PPL(Q) : 10.327180 ± 0.260400 | Mean KLD: 0.039530 ± 0.001374 | Same top p: 90.604 ± 0.258 %
+=== Q5_K_M-nocal
+```python
+import re
+
+def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    cleaned_s = re.sub(r'[^A-Za-z0-9]', '', s).lower()
+    # Check if the cleaned string is equal to its reverse
+    return cleaned_s == cleaned_s[::-1]
+``` [end of text]
+
+
+KLD Q5_K_M-nocal code_heldout-c512 | Mean PPL(base) : 2.249633 ± 0.033403 | Mean PPL(Q) : 2.246760 ± 0.033253 | Mean KLD: 0.004010 ± 0.000269 | Same top p: 98.024 ± 0.123 %
+KLD Q5_K_M-nocal wiki_test-c512 | Mean PPL(base) : 9.850721 ± 0.245360 | Mean PPL(Q) : 9.970271 ± 0.249252 | Mean KLD: 0.011630 ± 0.000255 | Same top p: 94.620 ± 0.200 %
+=== Q6_K-nocal
+```python
+import re
+
+def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    cleaned_s = re.sub(r'[^A-Za-z0-9]', '', s).lower()
+    # Check if the cleaned string is equal to its reverse
+    return cleaned_s == cleaned_s[::-1]
+``` [end of text]
+
+
+KLD Q6_K-nocal code_heldout-c512 | Mean PPL(base) : 2.249633 ± 0.033403 | Mean PPL(Q) : 2.249093 ± 0.033426 | Mean KLD: 0.001209 ± 0.000022 | Same top p: 98.910 ± 0.092 %
+KLD Q6_K-nocal wiki_test-c512 | Mean PPL(base) : 9.850721 ± 0.245360 | Mean PPL(Q) : 9.945288 ± 0.248964 | Mean KLD: 0.003773 ± 0.000064 | Same top p: 96.800 ± 0.156 %
+=== Q8_0-nocal
+```python
+import re
+
+def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    cleaned_s = re.sub(r'[^A-Za-z0-9]', '', s).lower()
+    # Check if the cleaned string is equal to its reverse
+    return cleaned_s == cleaned_s[::-1]
+``` [end of text]
+
+
+KLD Q8_0-nocal code_heldout-c512 | Mean PPL(base) : 2.249633 ± 0.033403 | Mean PPL(Q) : 2.252009 ± 0.033568 | Mean KLD: 0.000326 ± 0.000006 | Same top p: 99.341 ± 0.072 %
+KLD Q8_0-nocal wiki_test-c512 | Mean PPL(base) : 9.850721 ± 0.245360 | Mean PPL(Q) : 9.891509 ± 0.247152 | Mean KLD: 0.001051 ± 0.000015 | Same top p: 98.369 ± 0.112 %
+ALL DONE

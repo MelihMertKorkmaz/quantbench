@@ -1,0 +1,171 @@
+{
+ "config": {
+  "artifact": "qwc7b-gguf-Q4_K_M-nocal",
+  "model_path": "/home/mekayevski/Desktop/projects/quantization/models/gguf/7b/qwc7b-gguf-Q4_K_M-nocal.gguf",
+  "backend": "llamacpp",
+  "size": "7b",
+  "fmt": "gguf",
+  "level": "Q4_K_M",
+  "measured_bpw": 4.9194,
+  "options": {},
+  "accuracy_only": false,
+  "suite": "core",
+  "protocol": {
+   "name": "qwen_eval",
+   "ctx": 4096,
+   "max_new_tokens": 2048,
+   "temperature": 0.0,
+   "repetition_penalty": 1.0,
+   "seed": 0,
+   "parallel_slots": 1,
+   "stops": [
+    "<|endoftext|>",
+    "<|endofmask|>",
+    "</s>",
+    "\nif __name__",
+    "\ndef main(",
+    "\nprint(",
+    "\n#",
+    "\n```"
+   ],
+   "eos_ids": [
+    151645,
+    151643
+   ]
+  }
+ },
+ "prompt_tokens": 512,
+ "gen_tokens": 128,
+ "reps": 5,
+ "ttft_ms": [
+  151.57,
+  148.37,
+  149.4,
+  150.77,
+  148.38
+ ],
+ "decode_tps": [
+  76.44,
+  76.18,
+  75.95,
+  75.97,
+  75.75
+ ],
+ "vram_baseline_mib": 718.0,
+ "vram_loaded_mib": 4772.0,
+ "vram_peak_mib": 4772.0,
+ "gpu": {
+  "before": {
+   "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+   "driver": "580.178.04",
+   "mem_total_mib": 12282,
+   "mem_used_mib": 718,
+   "power_limit_w": 80.0,
+   "power_w": 8.444,
+   "power_avg_w": 8.449,
+   "temp_c": 50,
+   "sm_clock_mhz": 210,
+   "mem_clock_mhz": 405,
+   "power_profile": "performance",
+   "platform_profile": "max-power",
+   "power_cap_s": 2301.658666112,
+   "cpu": {
+    "powermode": "fixed",
+    "p_core_mhz_mean": 3477,
+    "p_core_lock_mhz": 4500,
+    "e_core_mhz_mean": 1704,
+    "e_core_lock_mhz": 3500
+   }
+  },
+  "after": {
+   "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+   "driver": "580.178.04",
+   "mem_total_mib": 12282,
+   "mem_used_mib": 718,
+   "power_limit_w": 80.0,
+   "power_w": 79.437,
+   "power_avg_w": 79.86,
+   "temp_c": 53,
+   "sm_clock_mhz": 2280,
+   "mem_clock_mhz": 9001,
+   "power_profile": "performance",
+   "platform_profile": "max-power",
+   "power_cap_s": 2315.53850944,
+   "cpu": {
+    "powermode": "fixed",
+    "p_core_mhz_mean": 3918,
+    "p_core_lock_mhz": 4500,
+    "e_core_mhz_mean": 1624,
+    "e_core_lock_mhz": 3500
+   }
+  },
+  "poll": {
+   "vram_baseline_mib": 718,
+   "vram_loaded_mib": 4772,
+   "vram_peak_mib": 4772,
+   "vram_gen_peak_mib": 4772,
+   "sm_clock_mhz_min": 915,
+   "sm_clock_mhz_max": 2445,
+   "temp_c_max": 55,
+   "power_w_max": 84.8,
+   "n_samples": 141,
+   "slowdown_share": {
+    "sw_power_cap": 0.929,
+    "sw_thermal": 0.106,
+    "hw_slowdown": 0.0,
+    "hw_thermal": 0.0,
+    "hw_power_brake": 0.0
+   }
+  },
+  "loaded": {
+   "event": "loaded",
+   "load_s": 2.008,
+   "backend": "llamacpp",
+   "server_cmd": [
+    "/home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-server",
+    "-m",
+    "/home/mekayevski/Desktop/projects/quantization/models/gguf/7b/qwc7b-gguf-Q4_K_M-nocal.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "49023",
+    "-c",
+    "4096",
+    "-np",
+    "1",
+    "-ngl",
+    "999",
+    "-fa",
+    "auto",
+    "--no-webui",
+    "--cache-reuse",
+    "0"
+   ],
+   "n_ctx": 4096,
+   "build": "b1-970b51c"
+  },
+  "pass": 1,
+  "cooldown": {
+   "start_c": 53,
+   "end_c": 50,
+   "waited_s": 8.0,
+   "target_c": 50.0
+  },
+  "power_capped_s": 13.88,
+  "backend_ttft_ms": [
+   140.307,
+   140.408,
+   140.113,
+   140.587,
+   141.489
+  ],
+  "backend_decode_tps": [
+   75.98947874807632,
+   75.88744994864153,
+   75.60693916915714,
+   75.5759392393252,
+   75.50149041131073
+  ]
+ },
+ "started": "2026-10-31T15:45:31+03:00"
+}

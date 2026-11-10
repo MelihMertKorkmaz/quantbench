@@ -1,0 +1,7 @@
+# Pipeline smoke tests (not part of the study): few tasks, small models.
+protocol: qwen_eval
+models:
+  - artifact: qwc0.5b-gguf-Q8_0-nocal
+  - artifact: qwc3b-gguf-Q8_0-nocal
+  - artifact: qwc3b-exl2-8.0bpw-code_v1
+  - artifact: qwc3b-awq-w4g128-code_v1

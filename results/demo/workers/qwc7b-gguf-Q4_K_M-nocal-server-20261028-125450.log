@@ -1,0 +1,21 @@
+0.00.134.416 I srv  llama_server: initializing ...
+0.00.134.445 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.134.667 I srv  init_listene: The UI is disabled
+0.00.134.669 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.134.855 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.142.024 I srv    load_model: loading model '/home/mekayevski/Desktop/projects/quantization/models/gguf/7b/qwc7b-gguf-Q4_K_M-nocal.gguf'
+0.00.630.655 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.458.530 I cmn          init: llama threadpool init, n_threads = 8
+0.01.540.309 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.01.546.321 I srv  llama_server: model loaded
+0.01.546.328 I srv  llama_server: listening on http://127.0.0.1:34685
+0.06.410.775 I slot get_availabl: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.06.410.818 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.09.452.063 I slot print_timing: id  0 | task 0 | n_gen =    226, tg =  74.99 t/s, tg_3s =  75.32 t/s
+0.11.524.015 I slot print_timing: id  0 | task 0 | prompt eval time =      40.73 ms /    47 tokens (    0.87 ms per token,  1153.80 tokens per second)
+0.11.524.020 I slot print_timing: id  0 | task 0 |        eval time =    5072.44 ms /   384 tokens (   13.24 ms per token,    75.51 tokens per second)
+0.11.524.021 I slot print_timing: id  0 | task 0 |       total time =    5113.17 ms /   431 tokens
+0.11.524.026 I slot print_timing: id  0 | task 0 |    graphs reused =        382
+0.11.524.027 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.11.524.058 I slot      release: id  0 | task 0 | stop processing: n_tokens = 430, truncated = 0
+0.36.408.590 I srv    operator(): operator(): cleaning up before exit...

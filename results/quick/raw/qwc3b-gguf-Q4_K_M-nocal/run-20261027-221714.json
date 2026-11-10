@@ -1,0 +1,69 @@
+{
+ "started": "2026-10-27T22:17:14+03:00",
+ "gpu_before": {
+  "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "driver": "580.178.04",
+  "mem_total_mib": 12282,
+  "mem_used_mib": 570,
+  "power_limit_w": 80.0,
+  "power_w": 7.74,
+  "temp_c": 41,
+  "sm_clock_mhz": 210,
+  "mem_clock_mhz": 405,
+  "power_profile": "balanced"
+ },
+ "n_todo": 20,
+ "job": "job-20261027-221714.json",
+ "loaded": {
+  "event": "loaded",
+  "load_s": 1.518,
+  "backend": "llamacpp",
+  "server_cmd": [
+   "/home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-server",
+   "-m",
+   "/home/mekayevski/Desktop/projects/quantization/models/gguf/3b/qwc3b-gguf-Q4_K_M-nocal.gguf",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "44149",
+   "-c",
+   "4096",
+   "-np",
+   "1",
+   "-ngl",
+   "999",
+   "-fa",
+   "auto",
+   "--no-webui",
+   "--cache-reuse",
+   "0"
+  ],
+  "n_ctx": 4096,
+  "build": "b1-970b51c"
+ },
+ "returncode": 0,
+ "finished": "2026-10-27T22:17:38+03:00",
+ "gpu": {
+  "vram_baseline_mib": 570,
+  "vram_loaded_mib": 2296,
+  "vram_peak_mib": 2296,
+  "sm_clock_mhz_min": 1380,
+  "sm_clock_mhz_max": 2280,
+  "temp_c_max": 49,
+  "power_w_max": 80.1,
+  "n_samples": 118
+ },
+ "gpu_after": {
+  "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "driver": "580.178.04",
+  "mem_total_mib": 12282,
+  "mem_used_mib": 570,
+  "power_limit_w": 80.0,
+  "power_w": 71.494,
+  "temp_c": 47,
+  "sm_clock_mhz": 2460,
+  "mem_clock_mhz": 9001,
+  "power_profile": "balanced"
+ },
+ "n_done": 20
+}

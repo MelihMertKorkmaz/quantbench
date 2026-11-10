@@ -1,0 +1,3 @@
+artifact,backend,dataset,decode_tps_mean,format,level,measured_bpw,n_blocked,n_tasks,pass1_base,pass1_plus,size,vram_peak_mib,err_passed,err_runtime,err_wrong_output
+qwc3b-gguf-Q4_K_M-nocal,llamacpp,bcb_hard,144.08,gguf,Q4_K_M,5.0031,0,20,10.0,10.0,3b,2300.0,2,6,12
+qwc3b-gguf-Q4_K_M-nocal,llamacpp,humaneval,146.01,gguf,Q4_K_M,5.0031,0,20,100.0,100.0,3b,2300.0,20,,

@@ -1,0 +1,11 @@
+qwc3b-gguf-Q4_K_M-nocal                    humaneval primary   sanitized n= 20  base 100.0  plus 100.0  tps  146.0  blocked 0  {'passed': 20}
+qwc3b-gguf-Q4_K_M-nocal                    humaneval primary   raw       n= 20  base 100.0  plus 100.0  tps  146.0  blocked 0  {'passed': 20}
+qwc3b-gguf-Q4_K_M-nocal                    humaneval secondary sanitized n= 20  base 100.0  plus 100.0  tps  146.0  blocked 0  {'passed': 20}
+qwc3b-gguf-Q4_K_M-nocal                    humaneval secondary raw       n= 20  base 100.0  plus 100.0  tps  146.0  blocked 0  {'passed': 20}
+qwc3b-gguf-Q4_K_M-nocal                    bcb_hard  primary   sanitized n= 20  base  10.0  plus  10.0  tps  144.1  blocked 0  {'passed': 2, 'runtime': 6, 'wrong_output': 12}
+qwc3b-gguf-Q4_K_M-nocal                    bcb_hard  bpw   5.00  plus  10.0
+qwc3b-gguf-Q4_K_M-nocal                    humaneval bpw   5.00  plus 100.0
+
+metrics: /home/mekayevski/Desktop/projects/quantization/results/quick/metrics
+summary: /home/mekayevski/Desktop/projects/quantization/results/quick/summary-primary-sanitized.csv
+figures: /home/mekayevski/Desktop/projects/quantization/results/quick/figures

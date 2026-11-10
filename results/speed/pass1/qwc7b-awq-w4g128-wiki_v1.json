@@ -1,0 +1,155 @@
+{
+ "config": {
+  "artifact": "qwc7b-awq-w4g128-wiki_v1",
+  "model_path": "/home/mekayevski/Desktop/projects/quantization/models/awq/7b/qwc7b-awq-w4g128-wiki_v1",
+  "backend": "vllm",
+  "size": "7b",
+  "fmt": "awq",
+  "level": "w4g128",
+  "measured_bpw": 5.852,
+  "options": {},
+  "accuracy_only": false,
+  "suite": "standard",
+  "protocol": {
+   "name": "qwen_eval",
+   "ctx": 4096,
+   "max_new_tokens": 2048,
+   "temperature": 0.0,
+   "repetition_penalty": 1.0,
+   "seed": 0,
+   "parallel_slots": 1,
+   "stops": [
+    "<|endoftext|>",
+    "<|endofmask|>",
+    "</s>",
+    "\nif __name__",
+    "\ndef main(",
+    "\nprint(",
+    "\n#",
+    "\n```"
+   ],
+   "eos_ids": [
+    151645,
+    151643
+   ]
+  }
+ },
+ "prompt_tokens": 512,
+ "gen_tokens": 128,
+ "reps": 5,
+ "ttft_ms": [
+  171.94,
+  172.98,
+  172.99,
+  172.55,
+  174.51
+ ],
+ "decode_tps": [
+  78.54,
+  78.83,
+  78.23,
+  78.72,
+  78.93
+ ],
+ "vram_baseline_mib": 718.0,
+ "vram_loaded_mib": 6130.0,
+ "vram_peak_mib": 6520.0,
+ "gpu": {
+  "before": {
+   "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+   "driver": "580.178.04",
+   "mem_total_mib": 12282,
+   "mem_used_mib": 718,
+   "power_limit_w": 80.0,
+   "power_w": 13.821,
+   "power_avg_w": 14.047,
+   "temp_c": 50,
+   "sm_clock_mhz": 450,
+   "mem_clock_mhz": 810,
+   "power_profile": "performance",
+   "platform_profile": "max-power",
+   "power_cap_s": 2624.191863488,
+   "cpu": {
+    "powermode": "fixed",
+    "p_core_mhz_mean": 3351,
+    "p_core_lock_mhz": 4500,
+    "e_core_mhz_mean": 1871,
+    "e_core_lock_mhz": 3500
+   }
+  },
+  "after": {
+   "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+   "driver": "580.178.04",
+   "mem_total_mib": 12282,
+   "mem_used_mib": 718,
+   "power_limit_w": 80.0,
+   "power_w": 32.354,
+   "power_avg_w": 34.888,
+   "temp_c": 52,
+   "sm_clock_mhz": 2445,
+   "mem_clock_mhz": 7001,
+   "power_profile": "performance",
+   "platform_profile": "max-power",
+   "power_cap_s": 2649.23291104,
+   "cpu": {
+    "powermode": "fixed",
+    "p_core_mhz_mean": 2909,
+    "p_core_lock_mhz": 4500,
+    "e_core_mhz_mean": 1524,
+    "e_core_lock_mhz": 3500
+   }
+  },
+  "poll": {
+   "vram_baseline_mib": 718,
+   "vram_loaded_mib": 6130,
+   "vram_peak_mib": 6520,
+   "vram_gen_peak_mib": 6130,
+   "sm_clock_mhz_min": 1305,
+   "sm_clock_mhz_max": 2445,
+   "temp_c_max": 56,
+   "power_w_max": 81.5,
+   "n_samples": 277,
+   "slowdown_share": {
+    "sw_power_cap": 0.661,
+    "sw_thermal": 0.209,
+    "hw_slowdown": 0.0,
+    "hw_thermal": 0.0,
+    "hw_power_brake": 0.0
+   }
+  },
+  "loaded": {
+   "event": "loaded",
+   "load_s": 14.313,
+   "backend": "vllm",
+   "vllm": "0.31.0",
+   "torch": "2.13.0+cu130",
+   "ctx": 4096,
+   "quantization": "compressed-tensors",
+   "kv_cache_bytes": 258369126,
+   "enforce_eager": false
+  },
+  "pass": 1,
+  "cooldown": {
+   "start_c": 51,
+   "end_c": 50,
+   "waited_s": 2.0,
+   "target_c": 50.0
+  },
+  "power_capped_s": 25.04,
+  "backend_ttft_ms": [
+   167.74,
+   167.395,
+   167.139,
+   163.877,
+   166.185
+  ],
+  "backend_decode_tps": [
+   78.332,
+   78.565,
+   77.943,
+   78.3,
+   78.532
+  ]
+ },
+ "started": "2026-10-31T15:51:26+03:00"
+}

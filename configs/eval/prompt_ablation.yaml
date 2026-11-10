@@ -1,0 +1,17 @@
+# Prompt ablation (docs/learn/harness_evaluation.md section 10): does a prompt recover quantization loss?
+# 7B GGUF at three levels, one runtime (llama.cpp). The zero-shot runs (qwen_eval) are the main runs in qwc7b.yaml and
+# are reused; each entry here is stored as <artifact>@<protocol> (results/raw/qwc7b-gguf-Q8_0-nocal@cot/ ...).
+# EvalPlus only: HumanEval+ and MBPP+, both data versions. Run after the main runs:
+#   .venv/bin/python -m harness.bench run configs/eval/prompt_ablation.yaml
+suite: standard
+size: 7b
+models:
+  - {artifact: qwc7b-gguf-Q8_0-nocal, protocol: fewshot3}
+  - {artifact: qwc7b-gguf-Q8_0-nocal, protocol: free_zero}
+  - {artifact: qwc7b-gguf-Q8_0-nocal, protocol: cot}
+  - {artifact: qwc7b-gguf-Q4_K_M-nocal, protocol: fewshot3}
+  - {artifact: qwc7b-gguf-Q4_K_M-nocal, protocol: free_zero}
+  - {artifact: qwc7b-gguf-Q4_K_M-nocal, protocol: cot}
+  - {artifact: qwc7b-gguf-Q2_K-nocal, protocol: fewshot3}
+  - {artifact: qwc7b-gguf-Q2_K-nocal, protocol: free_zero}
+  - {artifact: qwc7b-gguf-Q2_K-nocal, protocol: cot}

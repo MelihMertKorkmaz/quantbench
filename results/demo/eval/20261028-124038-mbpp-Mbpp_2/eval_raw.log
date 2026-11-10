@@ -1,0 +1,9 @@
+Computing expected output...
+Expected outputs computed in 0.00s
+Reading samples...
+0it [00:00, ?it/s]1it [00:00, 30.70it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 27.59it/s]
+mbpp (base tests)
+pass@1:	1.000
+mbpp+ (base + extra tests)
+pass@1:	1.000

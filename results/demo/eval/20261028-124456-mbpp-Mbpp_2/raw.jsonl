@@ -1,0 +1,1 @@
+{"task_id": "Mbpp/2", "solution": "def similar_elements(list1, list2):\n    # Convert both lists to sets to remove duplicates and then find the intersection\n    result = set(list1) & set(list2)\n    return result\n"}

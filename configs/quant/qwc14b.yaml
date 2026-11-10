@@ -1,0 +1,17 @@
+# Qwen2.5-Coder-14B-Instruct: RQ4 equal-memory comparison.
+# FP16/Q8 do not fit 12 GB, so only 4 bits and below.
+size: 14b
+gguf:
+  plain: [Q4_K_M, Q3_K_M, Q2_K]
+  imatrix:
+    code_v1: [Q4_K_M, Q3_K_M, Q2_K]
+  kld_base:                  # BF16 reference logits, made before the BF16 GGUF is deleted
+    chunks: 50               # ~3.9 GB per text
+    texts: [code_heldout, wiki_test]
+exl2:
+  code_v1: [4.0, 3.0]
+  head_rtn: true             # GPTQ on the 778M-param LM head needs ~12 GiB VRAM; RTN fits (quantize/exl2_convert.py)
+awq:
+  calib: [code_v1]
+  cpu_mem_gib: 14            # 14B BF16 is 29.5 GB, RAM is 31 GB: weights over 14 GiB go to disk (work/),
+                             # and AWQ's activation cache (~6 GB per layer) is kept in RAM, not VRAM

@@ -1,0 +1,118 @@
+=== Q2_K-im-code_v1
+```python
+def is_palindrome(s):
+    filtered_chars = [char.lower() for char in s if char.isalnum()]
+    return ''.join(filtered_chars) == ''.join(reversed(filtered_chars))
+``` [end of text]
+
+
+KLD Q2_K-im-code_v1 code_heldout-c512 | Mean PPL(base) : 2.184878 ± 0.032185 | Mean PPL(Q) : 2.236173 ± 0.033850 | Mean KLD: 0.043757 ± 0.001141 | Same top p: 93.561 ± 0.217 %
+KLD Q2_K-im-code_v1 wiki_test-c512 | Mean PPL(base) : 9.167937 ± 0.227874 | Mean PPL(Q) : 10.454751 ± 0.266052 | Mean KLD: 0.149484 ± 0.002272 | Same top p: 81.702 ± 0.342 %
+=== Q2_K-im-wiki_v1
+```python
+def is_palindrome(s):
+    filtered_chars = [char.lower() for char in s if char.isalnum()]
+    return ''.join(filtered_chars) == ''.join(reversed(filtered_chars))
+``` [end of text]
+
+
+KLD Q2_K-im-wiki_v1 code_heldout-c512 | Mean PPL(base) : 2.184878 ± 0.032185 | Mean PPL(Q) : 2.237741 ± 0.033831 | Mean KLD: 0.045247 ± 0.001042 | Same top p: 93.333 ± 0.221 %
+KLD Q2_K-im-wiki_v1 wiki_test-c512 | Mean PPL(base) : 9.167937 ± 0.227874 | Mean PPL(Q) : 10.459169 ± 0.266322 | Mean KLD: 0.142149 ± 0.002153 | Same top p: 82.102 ± 0.340 %
+=== Q2_K-nocal
+```python
+import re
+
+def is_palindrome(s):
+    s = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    return s == s[::-1]
+``` [end of text]
+
+
+KLD Q2_K-nocal code_heldout-c512 | Mean PPL(base) : 2.184878 ± 0.032185 | Mean PPL(Q) : 2.257461 ± 0.033670 | Mean KLD: 0.072539 ± 0.001623 | Same top p: 91.490 ± 0.247 %
+KLD Q2_K-nocal wiki_test-c512 | Mean PPL(base) : 9.167937 ± 0.227874 | Mean PPL(Q) : 11.253185 ± 0.284584 | Mean KLD: 0.243780 ± 0.003168 | Same top p: 76.894 ± 0.373 %
+=== Q3_K_M-im-code_v1
+```python
+import re
+
+def is_palindrome(s):
+    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    return cleaned == cleaned[::-1]
+``` [end of text]
+
+
+KLD Q3_K_M-im-code_v1 code_heldout-c512 | Mean PPL(base) : 2.184878 ± 0.032185 | Mean PPL(Q) : 2.192472 ± 0.032674 | Mean KLD: 0.012468 ± 0.000261 | Same top p: 96.651 ± 0.159 %
+KLD Q3_K_M-im-code_v1 wiki_test-c512 | Mean PPL(base) : 9.167937 ± 0.227874 | Mean PPL(Q) : 9.487493 ± 0.236862 | Mean KLD: 0.043373 ± 0.000691 | Same top p: 89.780 ± 0.268 %
+=== Q3_K_M-im-wiki_v1
+```python
+import re
+
+def is_palindrome(s):
+    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    return cleaned == cleaned[::-1]
+``` [end of text]
+
+
+KLD Q3_K_M-im-wiki_v1 code_heldout-c512 | Mean PPL(base) : 2.184878 ± 0.032185 | Mean PPL(Q) : 2.198118 ± 0.032889 | Mean KLD: 0.012601 ± 0.000249 | Same top p: 96.557 ± 0.161 %
+KLD Q3_K_M-im-wiki_v1 wiki_test-c512 | Mean PPL(base) : 9.167937 ± 0.227874 | Mean PPL(Q) : 9.483572 ± 0.236652 | Mean KLD: 0.042217 ± 0.000688 | Same top p: 90.133 ± 0.264 %
+=== Q3_K_M-nocal
+```python
+import re
+
+def is_palindrome(s):
+    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    return cleaned == cleaned[::-1]
+``` [end of text]
+
+
+KLD Q3_K_M-nocal code_heldout-c512 | Mean PPL(base) : 2.184878 ± 0.032185 | Mean PPL(Q) : 2.213599 ± 0.033377 | Mean KLD: 0.016429 ± 0.000385 | Same top p: 95.922 ± 0.175 %
+KLD Q3_K_M-nocal wiki_test-c512 | Mean PPL(base) : 9.167937 ± 0.227874 | Mean PPL(Q) : 9.668789 ± 0.243059 | Mean KLD: 0.057425 ± 0.000812 | Same top p: 88.314 ± 0.285 %
+=== Q4_K_M-nocal
+```python
+import re
+
+def is_palindrome(s):
+    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    return cleaned == cleaned[::-1]
+``` [end of text]
+
+
+KLD Q4_K_M-nocal code_heldout-c512 | Mean PPL(base) : 2.184878 ± 0.032185 | Mean PPL(Q) : 2.183304 ± 0.032135 | Mean KLD: 0.005409 ± 0.000171 | Same top p: 97.522 ± 0.138 %
+KLD Q4_K_M-nocal wiki_test-c512 | Mean PPL(base) : 9.167937 ± 0.227874 | Mean PPL(Q) : 9.274834 ± 0.231445 | Mean KLD: 0.017114 ± 0.000239 | Same top p: 93.624 ± 0.216 %
+=== Q5_K_M-nocal
+```python
+import re
+
+def is_palindrome(s):
+    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    return cleaned == cleaned[::-1]
+``` [end of text]
+
+
+KLD Q5_K_M-nocal code_heldout-c512 | Mean PPL(base) : 2.184878 ± 0.032185 | Mean PPL(Q) : 2.190207 ± 0.032432 | Mean KLD: 0.001719 ± 0.000036 | Same top p: 98.588 ± 0.104 %
+KLD Q5_K_M-nocal wiki_test-c512 | Mean PPL(base) : 9.167937 ± 0.227874 | Mean PPL(Q) : 9.197070 ± 0.228601 | Mean KLD: 0.005599 ± 0.000081 | Same top p: 96.102 ± 0.171 %
+=== Q6_K-nocal
+```python
+import re
+
+def is_palindrome(s):
+    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    return cleaned == cleaned[::-1]
+``` [end of text]
+
+
+KLD Q6_K-nocal code_heldout-c512 | Mean PPL(base) : 2.184878 ± 0.032185 | Mean PPL(Q) : 2.185713 ± 0.032346 | Mean KLD: 0.000548 ± 0.000011 | Same top p: 99.184 ± 0.080 %
+KLD Q6_K-nocal wiki_test-c512 | Mean PPL(base) : 9.167937 ± 0.227874 | Mean PPL(Q) : 9.199976 ± 0.229262 | Mean KLD: 0.001884 ± 0.000025 | Same top p: 97.694 ± 0.133 %
+=== Q8_0-nocal
+```python
+import re
+
+def is_palindrome(s):
+    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    return cleaned == cleaned[::-1]
+``` [end of text]
+
+
+KLD Q8_0-nocal code_heldout-c512 | Mean PPL(base) : 2.184878 ± 0.032185 | Mean PPL(Q) : 2.185405 ± 0.032291 | Mean KLD: 0.000143 ± 0.000003 | Same top p: 99.561 ± 0.059 %
+KLD Q8_0-nocal wiki_test-c512 | Mean PPL(base) : 9.167937 ± 0.227874 | Mean PPL(Q) : 9.174075 ± 0.228295 | Mean KLD: 0.000500 ± 0.000007 | Same top p: 98.776 ± 0.097 %
+ALL DONE
+exit 0

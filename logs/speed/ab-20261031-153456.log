@@ -1,0 +1,72 @@
+=== A: powermode bench
+profile:           bench
+ppd profile:       performance
+platform profile:  max-power
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    100 / 100
+clock lock:        none
+uncore min/max:    800 / 4800 MHz
+AC power:          yes
+P-core clock:      1602 MHz avg (CPUs 0-15)
+E-core clock:      2537 MHz avg (CPUs 16-31)
+package temp:      58 °C
+power.limit [W]
+[N/A]
+log: logs/speed/speed-20261031-153500.log
+power profile performance, platform max-power, GPU power limit 80 W
+qwc3b-gguf-Q4_K_M-nocal                    llamacpp TTFT    71.6 +-   0.8 ms   decode  146.5 +-  0.4 tok/s   peak VRAM   2300 MiB   pass 1  start 42 C  power-capped 6.93 s
+qwc3b-exl2-4.0bpw-code_v1                  exl2     TTFT    72.8 +-   0.5 ms   decode  133.5 +-  1.1 tok/s   peak VRAM   3788 MiB   pass 1  start 46 C  power-capped 3.22 s
+power profile performance, platform max-power, GPU power limit 80 W
+qwc7b-gguf-Q8_0-nocal                      llamacpp TTFT   141.9 +-   0.9 ms   decode   49.0 +-  0.1 tok/s   peak VRAM   7768 MiB   pass 1  start 46 C  power-capped 19.66 s
+power profile performance, platform max-power, GPU power limit 80 W
+power profile performance, platform max-power, GPU power limit 80 W
+power profile performance, platform max-power, GPU power limit 80 W
+qwc7b-gguf-Q8_0-nocal                      llamacpp TTFT   142.8 +-   1.4 ms   decode   49.0 +-  0.1 tok/s   peak VRAM   7768 MiB   pass 2  start 48 C  power-capped 18.51 s
+power profile performance, platform max-power, GPU power limit 80 W
+qwc3b-exl2-4.0bpw-code_v1                  exl2     TTFT    73.9 +-   0.5 ms   decode  133.2 +-  1.0 tok/s   peak VRAM   3010 MiB   pass 2  start 50 C  power-capped 2.77 s
+qwc3b-gguf-Q4_K_M-nocal                    llamacpp TTFT    72.5 +-   0.8 ms   decode  146.7 +-  0.3 tok/s   peak VRAM   2300 MiB   pass 2  start 50 C  power-capped 6.97 s
+=== B: powermode fixed 4500 3500 4000
+profile:           fixed
+ppd profile:       performance
+platform profile:  max-power
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 4500 MHz, E 3500 MHz
+uncore min/max:    4000 / 4000 MHz
+AC power:          yes
+P-core clock:      3359 MHz avg (CPUs 0-15)
+E-core clock:      1409 MHz avg (CPUs 16-31)
+package temp:      62 °C
+power.limit [W]
+[N/A]
+log: logs/speed/speed-20261031-153621.log
+power profile performance, platform max-power, GPU power limit 80 W
+qwc3b-gguf-Q4_K_M-nocal                    llamacpp TTFT    72.9 +-   0.7 ms   decode  147.1 +-  1.1 tok/s   peak VRAM   2300 MiB   pass 1  start 49 C  power-capped 7.09 s
+qwc3b-exl2-4.0bpw-code_v1                  exl2     TTFT    72.8 +-   2.1 ms   decode  132.4 +-  1.3 tok/s   peak VRAM   3788 MiB   pass 1  start 49 C  power-capped 3.25 s
+power profile performance, platform max-power, GPU power limit 80 W
+qwc7b-gguf-Q8_0-nocal                      llamacpp TTFT   142.5 +-   1.3 ms   decode   48.9 +-  0.1 tok/s   peak VRAM   7768 MiB   pass 1  start 49 C  power-capped 18.93 s
+power profile performance, platform max-power, GPU power limit 80 W
+power profile performance, platform max-power, GPU power limit 80 W
+power profile performance, platform max-power, GPU power limit 80 W
+qwc7b-gguf-Q8_0-nocal                      llamacpp TTFT   143.7 +-   1.3 ms   decode   48.9 +-  0.1 tok/s   peak VRAM   7768 MiB   pass 2  start 50 C  power-capped 18.82 s
+power profile performance, platform max-power, GPU power limit 80 W
+qwc3b-exl2-4.0bpw-code_v1                  exl2     TTFT    72.1 +-   1.3 ms   decode  131.9 +-  0.9 tok/s   peak VRAM   3788 MiB   pass 2  start 50 C  power-capped 3.22 s
+qwc3b-gguf-Q4_K_M-nocal                    llamacpp TTFT    73.0 +-   0.5 ms   decode  145.9 +-  0.2 tok/s   peak VRAM   2300 MiB   pass 2  start 50 C  power-capped 7.06 s
+=== done; power mode left as:
+profile:           fixed
+ppd profile:       performance
+platform profile:  max-power
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    16 / 100
+clock lock:        P 4500 MHz, E 3500 MHz
+uncore min/max:    4000 / 4000 MHz
+AC power:          yes
+P-core clock:      3451 MHz avg (CPUs 0-15)
+E-core clock:      2120 MHz avg (CPUs 16-31)
+package temp:      65 °C

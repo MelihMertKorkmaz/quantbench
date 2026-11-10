@@ -1,0 +1,9 @@
+[qwc7b-gguf-BF16-nocal] 4/4  0.9 min  eta 0.0 min
+qwc7b-gguf-BF16-nocal                      humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps      -  blocked 0  {'passed': 2}
+qwc7b-gguf-BF16-nocal                      humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps      -  blocked 0  {'passed': 2}
+qwc7b-gguf-BF16-nocal                      humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps      -  blocked 0  {'passed': 2}
+qwc7b-gguf-BF16-nocal                      humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps      -  blocked 0  {'passed': 2}
+qwc7b-gguf-BF16-nocal                      mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps      -  blocked 0  {'passed': 2}
+qwc7b-gguf-BF16-nocal                      mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps      -  blocked 0  {'passed': 2}
+qwc7b-gguf-BF16-nocal                      mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps      -  blocked 0  {'passed': 2}
+qwc7b-gguf-BF16-nocal                      mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps      -  blocked 0  {'passed': 2}

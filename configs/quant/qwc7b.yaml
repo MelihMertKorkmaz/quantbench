@@ -1,0 +1,17 @@
+# Qwen2.5-Coder-7B-Instruct: main accuracy study and all ablations.
+size: 7b
+gguf:
+  plain: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+  imatrix:                   # ablation: imatrix on/off and calibration domain at <= 3 bits
+    code_v1: [Q3_K_M, Q2_K]
+    wiki_v1: [Q3_K_M, Q2_K]
+  kld_base:
+    chunks: 50
+    texts: [code_heldout, wiki_test]
+exl2:
+  code_v1: [8.0, 6.0, 4.0, 3.0, 2.5]
+  wiki_v1: [3.0, 2.5]        # calibration domain ablation
+awq:
+  calib: [code_v1, wiki_v1]  # wiki_v1 is optional (disk)
+  cpu_mem_gib: 8             # cache_on_cpu alone was OOM-killed at layer 26/28 (2026-10-25): 15 GB weights
+                             # + ~10 GB AWQ caches > 31 GB RAM. Weights over 8 GiB go to disk (work/)

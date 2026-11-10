@@ -1,0 +1,554 @@
+
+# 2026-10-27T19:22:41+03:00
+$ PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True /home/mekayevski/Desktop/projects/quantization/.venv-exl2/bin/python -m quantize.exl2_convert -i /home/mekayevski/Desktop/projects/quantization/models/hf/Qwen2.5-Coder-3B-Instruct -o /home/mekayevski/Desktop/projects/quantization/work/exl2-qwc3b-exl2-6.0bpw-code_v1 -nr -c /home/mekayevski/Desktop/projects/quantization/data/calib/code_v1/calib.parquet -mr 16 -ml 2048 -r 100 -l 2048 -m /home/mekayevski/Desktop/projects/quantization/models/exl2/3b/qwc3b-code_v1.measurement.json -b 6.0 -hb 6 -cf /home/mekayevski/Desktop/projects/quantization/models/exl2/3b/qwc3b-exl2-6.0bpw-code_v1
+ -- quantize.exl2_convert: SDPA causal mask fix active
+ -- Created output directory: /home/mekayevski/Desktop/projects/quantization/work/exl2-qwc3b-exl2-6.0bpw-code_v1
+ -- Beginning new job
+ -- Input: /home/mekayevski/Desktop/projects/quantization/models/hf/Qwen2.5-Coder-3B-Instruct
+ -- Output: /home/mekayevski/Desktop/projects/quantization/work/exl2-qwc3b-exl2-6.0bpw-code_v1
+ -- Calibration dataset: /home/mekayevski/Desktop/projects/quantization/data/calib/code_v1/calib.parquet, 100 / 16 rows, 2048 tokens per sample
+ -- Target bits per weight: 6.0 (decoder), 6 (head)
+ -- Max shard size: 8192 MB
+ -- Full model will be compiled to: /home/mekayevski/Desktop/projects/quantization/models/exl2/3b/qwc3b-exl2-6.0bpw-code_v1
+ -- Reusing measurement: /home/mekayevski/Desktop/projects/quantization/models/exl2/3b/qwc3b-code_v1.measurement.json
+ -- Optimizing...
+ -- Optimizing:    1/ 240
+ -- Optimizing:    8/ 240
+ -- Optimizing:   15/ 240
+ -- Optimizing:   22/ 240
+ -- Optimizing:   29/ 240
+ -- Optimizing:   36/ 240
+ -- Optimizing:   43/ 240
+ -- Optimizing:   50/ 240
+ -- Optimizing:   57/ 240
+ -- Optimizing:   64/ 240
+ -- Optimizing:   71/ 240
+ -- Optimizing:   78/ 240
+ -- Optimizing:   80/ 240
+ -- Optimizing:   87/ 240
+ -- Optimizing:   94/ 240
+ -- Optimizing:  101/ 240
+ -- Optimizing:  108/ 240
+ -- Optimizing:  115/ 240
+ -- Optimizing:  122/ 240
+ -- Optimizing:  129/ 240
+ -- Optimizing:  136/ 240
+ -- Optimizing:  143/ 240
+ -- Optimizing:  150/ 240
+ -- Optimizing:  157/ 240
+ -- Optimizing:  164/ 240
+ -- Optimizing:  171/ 240
+ -- Optimizing:  178/ 240
+ -- Optimizing:  185/ 240
+ -- Optimizing:  192/ 240
+ -- Optimizing:  199/ 240
+ -- Optimizing:  206/ 240
+ -- Optimizing:  213/ 240
+ -- Optimizing:  220/ 240
+ -- Optimizing:  227/ 240
+ -- Optimizing:  234/ 240
+ -- max(err): 0.010512
+ -- error_norm: 1.506013
+ -- Quantization strategy:
+ --   model.layers.0.self_attn                           8.0637 bpw - exp. error: 0.00340764
+ --   model.layers.0.mlp                                 6.3059 bpw - exp. error: 0.00524415
+ --   model.layers.1.self_attn                           8.0637 bpw - exp. error: 0.00082898
+ --   model.layers.1.mlp                                 5.3385 bpw - exp. error: 0.00313417
+ --   model.layers.2.self_attn                           6.2695 bpw - exp. error: 0.00220889
+ --   model.layers.2.mlp                                 5.2524 bpw - exp. error: 0.00485364
+ --   model.layers.3.self_attn                           5.3173 bpw - exp. error: 0.00367322
+ --   model.layers.3.mlp                                 5.3385 bpw - exp. error: 0.00384448
+ --   model.layers.4.self_attn                           6.2695 bpw - exp. error: 0.00223174
+ --   model.layers.4.mlp                                 5.3385 bpw - exp. error: 0.00397241
+ --   model.layers.5.self_attn                           8.0637 bpw - exp. error: 0.00099260
+ --   model.layers.5.mlp                                 5.3385 bpw - exp. error: 0.00494342
+ --   model.layers.6.self_attn                           8.0637 bpw - exp. error: 0.00113569
+ --   model.layers.6.mlp                                 5.3385 bpw - exp. error: 0.00583845
+ --   model.layers.7.self_attn                           6.2695 bpw - exp. error: 0.00232761
+ --   model.layers.7.mlp                                 5.3385 bpw - exp. error: 0.00665698
+ --   model.layers.8.self_attn                           8.0637 bpw - exp. error: 0.00096841
+ --   model.layers.8.mlp                                 5.3385 bpw - exp. error: 0.00670836
+ --   model.layers.9.self_attn                           8.0637 bpw - exp. error: 0.00099575
+ --   model.layers.9.mlp                                 5.3385 bpw - exp. error: 0.00700651
+ --   model.layers.10.self_attn                          8.0637 bpw - exp. error: 0.00103839
+ --   model.layers.10.mlp                                5.3385 bpw - exp. error: 0.00756570
+ --   model.layers.11.self_attn                          8.0637 bpw - exp. error: 0.00104627
+ --   model.layers.11.mlp                                6.0751 bpw - exp. error: 0.00586940
+ --   model.layers.12.self_attn                          6.2695 bpw - exp. error: 0.00242556
+ --   model.layers.12.mlp                                6.0751 bpw - exp. error: 0.00527812
+ --   model.layers.13.self_attn                          8.0637 bpw - exp. error: 0.00124479
+ --   model.layers.13.mlp                                6.0751 bpw - exp. error: 0.00541096
+ --   model.layers.14.self_attn                          6.2695 bpw - exp. error: 0.00232860
+ --   model.layers.14.mlp                                6.0751 bpw - exp. error: 0.00533556
+ --   model.layers.15.self_attn                          8.0637 bpw - exp. error: 0.00103204
+ --   model.layers.15.mlp                                6.3059 bpw - exp. error: 0.00505714
+ --   model.layers.16.self_attn                          6.2695 bpw - exp. error: 0.00258422
+ --   model.layers.16.mlp                                6.3059 bpw - exp. error: 0.00503048
+ --   model.layers.17.self_attn                          6.2695 bpw - exp. error: 0.00291872
+ --   model.layers.17.mlp                                6.0751 bpw - exp. error: 0.00528888
+ --   model.layers.18.self_attn                          6.2695 bpw - exp. error: 0.00238878
+ --   model.layers.18.mlp                                5.3385 bpw - exp. error: 0.00750733
+ --   model.layers.19.self_attn                          6.2695 bpw - exp. error: 0.00290605
+ --   model.layers.19.mlp                                6.0751 bpw - exp. error: 0.00489717
+ --   model.layers.20.self_attn                          8.0637 bpw - exp. error: 0.00140872
+ --   model.layers.20.mlp                                6.3059 bpw - exp. error: 0.00475560
+ --   model.layers.21.self_attn                          6.2695 bpw - exp. error: 0.00304444
+ --   model.layers.21.mlp                                5.3385 bpw - exp. error: 0.00769112
+ --   model.layers.22.self_attn                          6.2695 bpw - exp. error: 0.00302700
+ --   model.layers.22.mlp                                6.0751 bpw - exp. error: 0.00532190
+ --   model.layers.23.self_attn                          6.2695 bpw - exp. error: 0.00265264
+ --   model.layers.23.mlp                                5.3385 bpw - exp. error: 0.00849289
+ --   model.layers.24.self_attn                          8.0637 bpw - exp. error: 0.00110258
+ --   model.layers.24.mlp                                6.3059 bpw - exp. error: 0.00508761
+ --   model.layers.25.self_attn                          8.0637 bpw - exp. error: 0.00137226
+ --   model.layers.25.mlp                                6.3059 bpw - exp. error: 0.00569020
+ --   model.layers.26.self_attn                          8.0637 bpw - exp. error: 0.00125214
+ --   model.layers.26.mlp                                6.0751 bpw - exp. error: 0.00689253
+ --   model.layers.27.self_attn                          8.0637 bpw - exp. error: 0.00133579
+ --   model.layers.27.mlp                                5.3385 bpw - exp. error: 0.00972265
+ --   model.layers.28.self_attn                          6.2695 bpw - exp. error: 0.00318985
+ --   model.layers.28.mlp                                6.3059 bpw - exp. error: 0.00582958
+ --   model.layers.29.self_attn                          6.2695 bpw - exp. error: 0.00286117
+ --   model.layers.29.mlp                                5.3385 bpw - exp. error: 0.01034940
+ --   model.layers.30.self_attn                          8.0637 bpw - exp. error: 0.00150029
+ --   model.layers.30.mlp                                8.0385 bpw - exp. error: 0.00235396
+ --   model.layers.31.self_attn                          8.0637 bpw - exp. error: 0.00139543
+ --   model.layers.31.mlp                                6.8718 bpw - exp. error: 0.00569692
+ --   model.layers.32.self_attn                          8.0637 bpw - exp. error: 0.00206160
+ --   model.layers.32.mlp                                6.0751 bpw - exp. error: 0.00651808
+ --   model.layers.33.self_attn                          8.0637 bpw - exp. error: 0.00232554
+ --   model.layers.33.mlp                                5.3385 bpw - exp. error: 0.01051178
+ --   model.layers.34.self_attn                          6.2695 bpw - exp. error: 0.00188698
+ --   model.layers.34.mlp                                5.3385 bpw - exp. error: 0.00672994
+ --   model.layers.35.self_attn                          8.0637 bpw - exp. error: 0.00053112
+ --   model.layers.35.mlp                                5.3385 bpw - exp. error: 0.00563852
+ -- sum(log(err)): -414.405188
+ -- max(err): 0.010512
+ -- Tokenizing samples...
+ -- First 50 tokens of dataset:
+    '### Instruction\nDesign a Python function that checks whether a given point `(x, y)` is contained within a rectangular region defined by a named tuple `Rect` with attributes `x` and `y` representing the coordinates of the center of the rectangle'
+ -- Last 50 tokens of dataset:
+    ' Response\nHere is how you could write such a mock or stub in Python:\n\n```python\ndef mock_or_stub(x: int, y: bool) -> float or int or bool:\n    if x <= 0:\n        return True\n   '
+ -- Token embeddings again...
+ -- Quantizing...
+ -- Layer: model.layers.0 (Attention)
+ -- Linear: model.layers.0.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.0.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.0.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.0.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.003840
+ -- Layer: model.layers.0 (MLP)
+ -- Linear: model.layers.0.mlp.gate_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.0.mlp.up_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.0.mlp.down_proj -> 0.15:8b_128g/0.85:6b_128g s4, 6.35 bpw
+ -- Module quantized, rfn_error: 0.006311
+ -- Layer: model.layers.1 (Attention)
+ -- Linear: model.layers.1.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.1.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.1.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.1.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.000862
+ -- Layer: model.layers.1 (MLP)
+ -- Linear: model.layers.1.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.1.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.1.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.003153
+ -- Layer: model.layers.2 (Attention)
+ -- Linear: model.layers.2.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.2.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.2.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.2.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.002317
+ -- Layer: model.layers.2 (MLP)
+ -- Linear: model.layers.2.mlp.gate_proj -> 0.1:6b_128g/0.9:5b_128g s4, 5.16 bpw
+ -- Linear: model.layers.2.mlp.up_proj -> 0.25:6b_128g/0.75:5b_128g s4, 5.28 bpw
+ -- Linear: model.layers.2.mlp.down_proj -> 0.05:8b_32g/0.1:6b_128g/0.85:5b_128g s4, 5.31 bpw
+ -- Module quantized, rfn_error: 0.005495
+ -- Layer: model.layers.3 (Attention)
+ -- Linear: model.layers.3.self_attn.q_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.25 bpw
+ -- Linear: model.layers.3.self_attn.k_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.37 bpw
+ -- Linear: model.layers.3.self_attn.v_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.3.self_attn.o_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.25 bpw
+ -- Module quantized, rfn_error: 0.004066
+ -- Layer: model.layers.3 (MLP)
+ -- Linear: model.layers.3.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.3.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.3.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.004421
+ -- Layer: model.layers.4 (Attention)
+ -- Linear: model.layers.4.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.4.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.4.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.4.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.002456
+ -- Layer: model.layers.4 (MLP)
+ -- Linear: model.layers.4.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.4.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.4.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.004631
+ -- Layer: model.layers.5 (Attention)
+ -- Linear: model.layers.5.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.5.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.5.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.5.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001075
+ -- Layer: model.layers.5 (MLP)
+ -- Linear: model.layers.5.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.5.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.5.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.005870
+ -- Layer: model.layers.6 (Attention)
+ -- Linear: model.layers.6.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.6.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.6.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.6.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001227
+ -- Layer: model.layers.6 (MLP)
+ -- Linear: model.layers.6.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.6.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.6.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.006889
+ -- Layer: model.layers.7 (Attention)
+ -- Linear: model.layers.7.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.7.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.7.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.7.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.002530
+ -- Layer: model.layers.7 (MLP)
+ -- Linear: model.layers.7.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.7.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.7.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.007874
+ -- Layer: model.layers.8 (Attention)
+ -- Linear: model.layers.8.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.8.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.8.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.8.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001071
+ -- Layer: model.layers.8 (MLP)
+ -- Linear: model.layers.8.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.8.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.8.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.008032
+ -- Layer: model.layers.9 (Attention)
+ -- Linear: model.layers.9.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.9.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.9.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.9.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001097
+ -- Layer: model.layers.9 (MLP)
+ -- Linear: model.layers.9.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.9.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.9.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.008408
+ -- Layer: model.layers.10 (Attention)
+ -- Linear: model.layers.10.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.10.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.10.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.10.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001168
+ -- Layer: model.layers.10 (MLP)
+ -- Linear: model.layers.10.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.10.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.10.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.008947
+ -- Layer: model.layers.11 (Attention)
+ -- Linear: model.layers.11.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.11.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.11.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.11.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001179
+ -- Layer: model.layers.11 (MLP)
+ -- Linear: model.layers.11.mlp.gate_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.11.mlp.up_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.11.mlp.down_proj -> 0.05:8b_32g/0.95:6b_128g s4, 6.16 bpw
+ -- Module quantized, rfn_error: 0.006929
+ -- Layer: model.layers.12 (Attention)
+ -- Linear: model.layers.12.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.12.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.12.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.12.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.003185
+ -- Layer: model.layers.12 (MLP)
+ -- Linear: model.layers.12.mlp.gate_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.12.mlp.up_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.12.mlp.down_proj -> 0.05:8b_32g/0.95:6b_128g s4, 6.16 bpw
+ -- Module quantized, rfn_error: 0.006319
+ -- Layer: model.layers.13 (Attention)
+ -- Linear: model.layers.13.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.13.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.13.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.13.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001546
+ -- Layer: model.layers.13 (MLP)
+ -- Linear: model.layers.13.mlp.gate_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.13.mlp.up_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.13.mlp.down_proj -> 0.05:8b_32g/0.95:6b_128g s4, 6.16 bpw
+ -- Module quantized, rfn_error: 0.006410
+ -- Layer: model.layers.14 (Attention)
+ -- Linear: model.layers.14.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.14.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.14.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.14.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.003457
+ -- Layer: model.layers.14 (MLP)
+ -- Linear: model.layers.14.mlp.gate_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.14.mlp.up_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.14.mlp.down_proj -> 0.05:8b_32g/0.95:6b_128g s4, 6.16 bpw
+ -- Module quantized, rfn_error: 0.006253
+ -- Layer: model.layers.15 (Attention)
+ -- Linear: model.layers.15.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.15.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.15.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.15.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001227
+ -- Layer: model.layers.15 (MLP)
+ -- Linear: model.layers.15.mlp.gate_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.15.mlp.up_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.15.mlp.down_proj -> 0.15:8b_128g/0.85:6b_128g s4, 6.35 bpw
+ -- Module quantized, rfn_error: 0.005807
+ -- Layer: model.layers.16 (Attention)
+ -- Linear: model.layers.16.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.16.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.16.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.16.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.002890
+ -- Layer: model.layers.16 (MLP)
+ -- Linear: model.layers.16.mlp.gate_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.16.mlp.up_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.16.mlp.down_proj -> 0.15:8b_128g/0.85:6b_128g s4, 6.35 bpw
+ -- Module quantized, rfn_error: 0.005713
+ -- Layer: model.layers.17 (Attention)
+ -- Linear: model.layers.17.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.17.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.17.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.17.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.003197
+ -- Layer: model.layers.17 (MLP)
+ -- Linear: model.layers.17.mlp.gate_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.17.mlp.up_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.17.mlp.down_proj -> 0.05:8b_32g/0.95:6b_128g s4, 6.16 bpw
+ -- Module quantized, rfn_error: 0.006100
+ -- Layer: model.layers.18 (Attention)
+ -- Linear: model.layers.18.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.18.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.18.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.18.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.002560
+ -- Layer: model.layers.18 (MLP)
+ -- Linear: model.layers.18.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.18.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.18.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.008454
+ -- Layer: model.layers.19 (Attention)
+ -- Linear: model.layers.19.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.19.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.19.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.19.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.003018
+ -- Layer: model.layers.19 (MLP)
+ -- Linear: model.layers.19.mlp.gate_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.19.mlp.up_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.19.mlp.down_proj -> 0.05:8b_32g/0.95:6b_128g s4, 6.16 bpw
+ -- Module quantized, rfn_error: 0.005534
+ -- Saving checkpoint...
+ -- Layer: model.layers.20 (Attention)
+ -- Linear: model.layers.20.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.20.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.20.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.20.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001409
+ -- Layer: model.layers.20 (MLP)
+ -- Linear: model.layers.20.mlp.gate_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.20.mlp.up_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.20.mlp.down_proj -> 0.15:8b_128g/0.85:6b_128g s4, 6.35 bpw
+ -- Module quantized, rfn_error: 0.005274
+ -- Layer: model.layers.21 (Attention)
+ -- Linear: model.layers.21.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.21.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.21.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.21.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.003303
+ -- Layer: model.layers.21 (MLP)
+ -- Linear: model.layers.21.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.21.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.21.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.008581
+ -- Layer: model.layers.22 (Attention)
+ -- Linear: model.layers.22.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.22.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.22.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.22.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.003581
+ -- Layer: model.layers.22 (MLP)
+ -- Linear: model.layers.22.mlp.gate_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.22.mlp.up_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.22.mlp.down_proj -> 0.05:8b_32g/0.95:6b_128g s4, 6.16 bpw
+ -- Module quantized, rfn_error: 0.005999
+ -- Layer: model.layers.23 (Attention)
+ -- Linear: model.layers.23.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.23.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.23.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.23.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.002849
+ -- Layer: model.layers.23 (MLP)
+ -- Linear: model.layers.23.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.23.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.23.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.009413
+ -- Layer: model.layers.24 (Attention)
+ -- Linear: model.layers.24.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.24.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.24.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.24.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001179
+ -- Layer: model.layers.24 (MLP)
+ -- Linear: model.layers.24.mlp.gate_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.24.mlp.up_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.24.mlp.down_proj -> 0.15:8b_128g/0.85:6b_128g s4, 6.35 bpw
+ -- Module quantized, rfn_error: 0.005610
+ -- Layer: model.layers.25 (Attention)
+ -- Linear: model.layers.25.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.25.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.25.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.25.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001460
+ -- Layer: model.layers.25 (MLP)
+ -- Linear: model.layers.25.mlp.gate_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.25.mlp.up_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.25.mlp.down_proj -> 0.15:8b_128g/0.85:6b_128g s4, 6.35 bpw
+ -- Module quantized, rfn_error: 0.006256
+ -- Layer: model.layers.26 (Attention)
+ -- Linear: model.layers.26.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.26.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.26.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.26.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001319
+ -- Layer: model.layers.26 (MLP)
+ -- Linear: model.layers.26.mlp.gate_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.26.mlp.up_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.26.mlp.down_proj -> 0.05:8b_32g/0.95:6b_128g s4, 6.16 bpw
+ -- Module quantized, rfn_error: 0.007638
+ -- Layer: model.layers.27 (Attention)
+ -- Linear: model.layers.27.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.27.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.27.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.27.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001435
+ -- Layer: model.layers.27 (MLP)
+ -- Linear: model.layers.27.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.27.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.27.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.010812
+ -- Layer: model.layers.28 (Attention)
+ -- Linear: model.layers.28.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.28.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.28.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.28.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.003421
+ -- Layer: model.layers.28 (MLP)
+ -- Linear: model.layers.28.mlp.gate_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.28.mlp.up_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.28.mlp.down_proj -> 0.15:8b_128g/0.85:6b_128g s4, 6.35 bpw
+ -- Module quantized, rfn_error: 0.006454
+ -- Layer: model.layers.29 (Attention)
+ -- Linear: model.layers.29.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.29.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.29.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.29.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.003032
+ -- Layer: model.layers.29 (MLP)
+ -- Linear: model.layers.29.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.29.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.29.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.011440
+ -- Layer: model.layers.30 (Attention)
+ -- Linear: model.layers.30.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.30.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.30.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.30.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001664
+ -- Layer: model.layers.30 (MLP)
+ -- Linear: model.layers.30.mlp.gate_proj -> 1:8b_128g s4, 8.03 bpw
+ -- Linear: model.layers.30.mlp.up_proj -> 1:8b_128g s4, 8.03 bpw
+ -- Linear: model.layers.30.mlp.down_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.002612
+ -- Layer: model.layers.31 (Attention)
+ -- Linear: model.layers.31.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.31.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.31.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.31.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.001479
+ -- Layer: model.layers.31 (MLP)
+ -- Linear: model.layers.31.mlp.gate_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.31.mlp.up_proj -> 0.1:8b_128g/0.9:6b_128g s4, 6.28 bpw
+ -- Linear: model.layers.31.mlp.down_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.006064
+ -- Layer: model.layers.32 (Attention)
+ -- Linear: model.layers.32.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.32.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.32.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.32.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.002220
+ -- Layer: model.layers.32 (MLP)
+ -- Linear: model.layers.32.mlp.gate_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.32.mlp.up_proj -> 1:6b_128g s4, 6.03 bpw
+ -- Linear: model.layers.32.mlp.down_proj -> 0.05:8b_32g/0.95:6b_128g s4, 6.16 bpw
+ -- Module quantized, rfn_error: 0.007284
+ -- Layer: model.layers.33 (Attention)
+ -- Linear: model.layers.33.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.33.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.33.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.33.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.002455
+ -- Layer: model.layers.33 (MLP)
+ -- Linear: model.layers.33.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.33.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.33.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.011576
+ -- Layer: model.layers.34 (Attention)
+ -- Linear: model.layers.34.self_attn.q_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Linear: model.layers.34.self_attn.k_proj -> 1:6b_32g s4, 6.26 bpw
+ -- Linear: model.layers.34.self_attn.v_proj -> 1:8b_32g s4, 8.26 bpw
+ -- Linear: model.layers.34.self_attn.o_proj -> 1:6b_32g s4, 6.14 bpw
+ -- Module quantized, rfn_error: 0.001948
+ -- Layer: model.layers.34 (MLP)
+ -- Linear: model.layers.34.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.34.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.34.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.007565
+ -- Layer: model.layers.35 (Attention)
+ -- Linear: model.layers.35.self_attn.q_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Linear: model.layers.35.self_attn.k_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.35.self_attn.v_proj -> 1:8b_128g s4, 8.16 bpw
+ -- Linear: model.layers.35.self_attn.o_proj -> 1:8b_128g s4, 8.05 bpw
+ -- Module quantized, rfn_error: 0.000566
+ -- Layer: model.layers.35 (MLP)
+ -- Linear: model.layers.35.mlp.gate_proj -> 0.1:6b_32g/0.9:5b_32g s4, 5.24 bpw
+ -- Linear: model.layers.35.mlp.up_proj -> 0.25:6b_32g/0.75:5b_32g s4, 5.38 bpw
+ -- Linear: model.layers.35.mlp.down_proj -> 0.05:8b_32g/0.1:6b_32g/0.85:5b_32g s4, 5.40 bpw
+ -- Module quantized, rfn_error: 0.006414
+ -- Layer: model.norm (RMSNorm)
+ -- Module quantized, rfn_error: 0.000000
+ -- Layer: lm_head (Linear)
+ -- Linear: lm_head -> 0.15:8b_128g/0.85:6b_128g s4, 6.41 bpw
+ -- Module quantized, calibration perplexity (quant): 2.3179
+ -- Saving checkpoint...
+ -- Compiling output file...
+ -- Writing shard 1...
+ -- Creating directory /home/mekayevski/Desktop/projects/quantization/models/exl2/3b/qwc3b-exl2-6.0bpw-code_v1
+ --   /home/mekayevski/Desktop/projects/quantization/models/exl2/3b/qwc3b-exl2-6.0bpw-code_v1/output.safetensors (2,815 MB)
+ -- Copying non-tensor files to output directory /home/mekayevski/Desktop/projects/quantization/models/exl2/3b/qwc3b-exl2-6.0bpw-code_v1
+ --   .gitattributes
+ --   config.json
+ --   generation_config.json
+ --   LICENSE
+ --   merges.txt
+ --   model.safetensors.index.json
+ --   README.md
+ --   tokenizer.json
+ --   tokenizer_config.json
+ --   vocab.json
+ -- Finished
+[W1027 19:29:31.442489354 AllocatorConfig.cpp:28] Warning: PYTORCH_CUDA_ALLOC_CONF is deprecated, use PYTORCH_ALLOC_CONF instead (function operator())
+# exit 0

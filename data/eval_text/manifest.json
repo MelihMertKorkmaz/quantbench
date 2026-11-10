@@ -1,0 +1,43 @@
+{
+  "created": "2026-10-25T03:13:52+03:00",
+  "seed": 42,
+  "mix_target": {
+    "instruct": 0.7777777777777778,
+    "pycode": 0.2222222222222222
+  },
+  "code_heldout": {
+    "n_tokens": 51200,
+    "sha256": "49fcb5071a0dcb66f6fd9f4e09e9efddb7e0059cbe4b3de9e1fccecf07a455f4",
+    "decontamination": {
+      "instruct": {
+        "examined": 128,
+        "dropped": 0,
+        "taken": 128,
+        "tokens": 40743
+      },
+      "pycode": {
+        "examined": 12,
+        "dropped": 0,
+        "taken": 12,
+        "tokens": 12919
+      },
+      "wiki": {
+        "examined": 0,
+        "dropped": 0,
+        "taken": 0,
+        "tokens": 0
+      }
+    }
+  },
+  "wiki_test": {
+    "source": {
+      "repo": "Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "license": "cc-by-sa-3.0",
+      "file": "wikitext/wikitext-2-raw-v1/test-00000-of-00001.parquet"
+    },
+    "note": "HF parquet rows joined, blank rows as newlines",
+    "n_tokens": 298939,
+    "sha256": "7952b062817620ac99b47296dc945942b55068d0e85baf1f95f300c7ad1480ef"
+  }
+}

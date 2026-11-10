@@ -1,0 +1,3 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+path=/home/mekayevski/Desktop/projects/quantization/models/hf/Qwen2.5-Coder-14B-Instruct
+EXIT=0

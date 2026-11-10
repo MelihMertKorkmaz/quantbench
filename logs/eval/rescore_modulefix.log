@@ -1,0 +1,4 @@
+qwc3b-gguf-BF16-nocal                      bcb_full  primary   sanitized n=1140  base  35.5  plus  35.5  tps   59.6  blocked 5  {'blocked': 5, 'passed': 405, 'repetition': 2, 'runtime': 410, 'timeout': 5, 'truncation': 2, 'wrong_output': 311}
+qwc3b-gguf-BF16-nocal                      bcb_hard  primary   sanitized n=148  base  10.8  plus  10.8  tps   59.6  blocked 1  {'blocked': 1, 'passed': 16, 'runtime': 73, 'timeout': 2, 'truncation': 1, 'wrong_output': 55}
+qwc7b-gguf-Q8_0-nocal                      bcb_full  primary   sanitized n=1140  base  41.3  plus  41.3  tps   49.6  blocked 7  {'blocked': 7, 'passed': 471, 'runtime': 370, 'timeout': 4, 'wrong_output': 288}
+qwc7b-gguf-Q8_0-nocal                      bcb_hard  primary   sanitized n=148  base  16.2  plus  16.2  tps   49.5  blocked 1  {'blocked': 1, 'passed': 24, 'runtime': 74, 'timeout': 1, 'wrong_output': 48}

@@ -1,0 +1,19 @@
+# Qwen2.5-Coder-3B-Instruct: fits at FP16 on the GPU, gives the clean speed curve.
+size: 3b
+gguf:
+  plain: [Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+  imatrix:                   # added 2026-10-27: plain Q3_K_M/Q2_K collapse on 3B (layer-1 ffn_gate, see the
+    code_v1: [Q3_K_M, Q2_K]  # teaching doc section 12); does an imatrix prevent it? (Q2_K yes, Q3_K_M no)
+  fixed:                     # the one-tensor fix: layer-1 ffn_gate kept at Q8_0 (+14 MB per file)
+    tag: g1q8
+    tensor_types: ['blk\.1\.ffn_gate=q8_0']
+    plain: [Q3_K_M, Q2_K]
+    imatrix:
+      code_v1: [Q3_K_M, Q2_K]
+  kld_base:
+    chunks: 50
+    texts: [code_heldout, wiki_test]
+exl2:
+  code_v1: [8.0, 6.0, 4.0, 3.0, 2.5]
+awq:
+  calib: [code_v1]

@@ -1,0 +1,59 @@
+=== Q4_K_M-nocal
+```python
+def is_palindrome(s):
+    s = ''.join(c for c in s if c.isalnum()).lower()
+    return s == s[::-1]
+``` [end of text]
+
+
+KLD Q4_K_M-nocal | Mean PPL(Q) : 2.183636 ± 0.031448 | Mean KLD: 0.003828 ± 0.000093 | Same top p: 97.890 ± 0.127 %
+=== Q4_K_M-im-code_v1
+```python
+def is_palindrome(s):
+    s = ''.join(c for c in s if c.isalnum()).lower()
+    return s == s[::-1]
+``` [end of text]
+
+
+KLD Q4_K_M-im-code_v1 | Mean PPL(Q) : 2.188101 ± 0.031658 | Mean KLD: 0.003073 ± 0.000095 | Same top p: 98.243 ± 0.116 %
+=== Q3_K_M-nocal
+```python
+def is_palindrome(s):
+    s = ''.join(c for c in s if c.isalnum()).lower()
+    return s == s[::-1]
+``` [end of text]
+
+
+KLD Q3_K_M-nocal | Mean PPL(Q) : 2.199076 ± 0.031767 | Mean KLD: 0.011935 ± 0.000310 | Same top p: 96.478 ± 0.163 %
+=== Q3_K_M-im-code_v1
+```python
+def is_palindrome(s):
+    s = ''.join(c for c in s if c.isalnum()).lower()
+    return s == s[::-1]
+``` [end of text]
+
+
+KLD Q3_K_M-im-code_v1 | Mean PPL(Q) : 2.193039 ± 0.031817 | Mean KLD: 0.009213 ± 0.000264 | Same top p: 96.839 ± 0.155 %
+=== Q2_K-nocal
+```python
+import re
+
+def is_palindrome(s):
+    s = s.lower()
+    s = re.sub(r'[^a-z0-9]', '', s)
+    return s == s[::-1]
+``` [end of text]
+
+
+KLD Q2_K-nocal | Mean PPL(Q) : 2.244936 ± 0.032656 | Mean KLD: 0.053293 ± 0.001379 | Same top p: 92.769 ± 0.229 %
+=== Q2_K-im-code_v1
+```python
+def is_palindrome(s):
+    s = ''.join(c for c in s if c.isalnum()).lower()
+    return s == s[::-1]
+``` [end of text]
+
+
+KLD Q2_K-im-code_v1 | Mean PPL(Q) : 2.225512 ± 0.033112 | Mean KLD: 0.033539 ± 0.000868 | Same top p: 94.376 ± 0.204 %
+ALL DONE
+Mean PPL(base)                :   2.180681 ±   0.031305

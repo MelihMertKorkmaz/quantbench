@@ -1,0 +1,149 @@
+[qwc3b-gguf-BF16-nocal] 10/581  0.5 min  eta 28.6 min
+[qwc3b-gguf-BF16-nocal] 20/581  1.0 min  eta 27.1 min
+[qwc3b-gguf-BF16-nocal] 30/581  1.3 min  eta 24.4 min
+[qwc3b-gguf-BF16-nocal] 40/581  1.9 min  eta 25.2 min
+[qwc3b-gguf-BF16-nocal] 50/581  2.3 min  eta 24.8 min
+[qwc3b-gguf-BF16-nocal] 60/581  2.7 min  eta 23.4 min
+[qwc3b-gguf-BF16-nocal] 70/581  3.1 min  eta 22.7 min
+[qwc3b-gguf-BF16-nocal] 80/581  3.6 min  eta 22.4 min
+[qwc3b-gguf-BF16-nocal] 90/581  4.2 min  eta 23.0 min
+[qwc3b-gguf-BF16-nocal] 100/581  4.8 min  eta 23.2 min
+[qwc3b-gguf-BF16-nocal] 110/581  5.4 min  eta 23.2 min
+[qwc3b-gguf-BF16-nocal] 120/581  6.0 min  eta 23.2 min
+[qwc3b-gguf-BF16-nocal] 130/581  6.8 min  eta 23.5 min
+[qwc3b-gguf-BF16-nocal] 140/581  7.3 min  eta 23.0 min
+[qwc3b-gguf-BF16-nocal] 150/581  7.9 min  eta 22.7 min
+[qwc3b-gguf-BF16-nocal] 160/581  8.4 min  eta 22.1 min
+[qwc3b-gguf-BF16-nocal] 170/581  8.7 min  eta 21.1 min
+[qwc3b-gguf-BF16-nocal] 180/581  8.9 min  eta 19.9 min
+[qwc3b-gguf-BF16-nocal] 190/581  9.2 min  eta 18.9 min
+[qwc3b-gguf-BF16-nocal] 200/581  9.4 min  eta 17.9 min
+[qwc3b-gguf-BF16-nocal] 210/581  9.6 min  eta 16.9 min
+[qwc3b-gguf-BF16-nocal] 220/581  9.8 min  eta 16.1 min
+[qwc3b-gguf-BF16-nocal] 230/581  10.1 min  eta 15.4 min
+[qwc3b-gguf-BF16-nocal] 240/581  10.4 min  eta 14.8 min
+[qwc3b-gguf-BF16-nocal] 250/581  10.7 min  eta 14.1 min
+[qwc3b-gguf-BF16-nocal] 260/581  11.0 min  eta 13.5 min
+[qwc3b-gguf-BF16-nocal] 270/581  11.2 min  eta 12.9 min
+[qwc3b-gguf-BF16-nocal] 280/581  11.4 min  eta 12.3 min
+[qwc3b-gguf-BF16-nocal] 290/581  11.7 min  eta 11.7 min
+[qwc3b-gguf-BF16-nocal] 300/581  11.9 min  eta 11.2 min
+[qwc3b-gguf-BF16-nocal] 310/581  12.1 min  eta 10.6 min
+[qwc3b-gguf-BF16-nocal] 320/581  12.3 min  eta 10.0 min
+[qwc3b-gguf-BF16-nocal] 330/581  12.6 min  eta 9.6 min
+[qwc3b-gguf-BF16-nocal] 340/581  12.8 min  eta 9.1 min
+[qwc3b-gguf-BF16-nocal] 350/581  13.0 min  eta 8.6 min
+[qwc3b-gguf-BF16-nocal] 360/581  13.2 min  eta 8.1 min
+[qwc3b-gguf-BF16-nocal] 370/581  13.4 min  eta 7.7 min
+[qwc3b-gguf-BF16-nocal] 380/581  13.6 min  eta 7.2 min
+[qwc3b-gguf-BF16-nocal] 390/581  13.8 min  eta 6.8 min
+[qwc3b-gguf-BF16-nocal] 400/581  14.1 min  eta 6.4 min
+[qwc3b-gguf-BF16-nocal] 410/581  14.3 min  eta 5.9 min
+[qwc3b-gguf-BF16-nocal] 420/581  14.5 min  eta 5.6 min
+[qwc3b-gguf-BF16-nocal] 430/581  14.7 min  eta 5.2 min
+[qwc3b-gguf-BF16-nocal] 440/581  14.9 min  eta 4.8 min
+[qwc3b-gguf-BF16-nocal] 450/581  15.2 min  eta 4.4 min
+[qwc3b-gguf-BF16-nocal] 460/581  15.4 min  eta 4.1 min
+[qwc3b-gguf-BF16-nocal] 470/581  15.6 min  eta 3.7 min
+[qwc3b-gguf-BF16-nocal] 480/581  15.9 min  eta 3.3 min
+[qwc3b-gguf-BF16-nocal] 490/581  16.1 min  eta 3.0 min
+[qwc3b-gguf-BF16-nocal] 500/581  16.4 min  eta 2.7 min
+[qwc3b-gguf-BF16-nocal] 510/581  16.6 min  eta 2.3 min
+[qwc3b-gguf-BF16-nocal] 520/581  16.8 min  eta 2.0 min
+[qwc3b-gguf-BF16-nocal] 530/581  17.0 min  eta 1.6 min
+[qwc3b-gguf-BF16-nocal] 540/581  17.4 min  eta 1.3 min
+[qwc3b-gguf-BF16-nocal] 550/581  17.6 min  eta 1.0 min
+[qwc3b-gguf-BF16-nocal] 560/581  17.9 min  eta 0.7 min
+[qwc3b-gguf-BF16-nocal] 570/581  18.1 min  eta 0.3 min
+[qwc3b-gguf-BF16-nocal] 580/581  18.4 min  eta 0.0 min
+[qwc3b-gguf-BF16-nocal] 581/581  18.4 min  eta 0.0 min
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+qwc3b-gguf-BF16-nocal                      humaneval primary   sanitized n=164  base  82.9  plus  79.3  tps   59.9  blocked 0  {'passed': 130, 'plus_only': 6, 'runtime': 3, 'wrong_output': 25}
+qwc3b-gguf-BF16-nocal                      humaneval primary   raw       n=164  base  82.9  plus  79.3  tps   59.9  blocked 0  {'passed': 130, 'plus_only': 6, 'wrong_output': 28}
+qwc3b-gguf-BF16-nocal                      humaneval secondary sanitized n=164  base  82.9  plus  79.3  tps   59.9  blocked 0  {'passed': 130, 'plus_only': 6, 'runtime': 3, 'wrong_output': 25}
+qwc3b-gguf-BF16-nocal                      humaneval secondary raw       n=164  base  82.9  plus  79.3  tps   59.9  blocked 0  {'passed': 130, 'plus_only': 6, 'wrong_output': 28}
+qwc3b-gguf-BF16-nocal                      mbpp      primary   sanitized n=399  base  73.9  plus  62.9  tps   60.2  blocked 0  {'passed': 250, 'plus_only': 45, 'runtime': 18, 'wrong_output': 86}
+qwc3b-gguf-BF16-nocal                      mbpp      primary   raw       n=399  base  74.2  plus  63.2  tps   60.2  blocked 0  {'passed': 252, 'plus_only': 44, 'wrong_output': 103}
+qwc3b-gguf-BF16-nocal                      mbpp      secondary sanitized n=378  base  74.6  plus  63.2  tps   60.2  blocked 0  {'passed': 237, 'plus_only': 45, 'runtime': 19, 'wrong_output': 77}
+qwc3b-gguf-BF16-nocal                      mbpp      secondary raw       n=378  base  74.9  plus  63.2  tps   60.2  blocked 0  {'passed': 238, 'plus_only': 45, 'wrong_output': 95}
+[qwc7b-gguf-Q8_0-nocal] 10/581  0.6 min  eta 33.0 min
+[qwc7b-gguf-Q8_0-nocal] 20/581  1.1 min  eta 30.9 min
+[qwc7b-gguf-Q8_0-nocal] 30/581  1.5 min  eta 28.2 min
+[qwc7b-gguf-Q8_0-nocal] 40/581  2.1 min  eta 28.9 min
+[qwc7b-gguf-Q8_0-nocal] 50/581  2.7 min  eta 28.3 min
+[qwc7b-gguf-Q8_0-nocal] 60/581  3.1 min  eta 26.7 min
+[qwc7b-gguf-Q8_0-nocal] 70/581  3.6 min  eta 26.3 min
+[qwc7b-gguf-Q8_0-nocal] 80/581  4.2 min  eta 26.0 min
+[qwc7b-gguf-Q8_0-nocal] 90/581  4.8 min  eta 26.3 min
+[qwc7b-gguf-Q8_0-nocal] 100/581  5.4 min  eta 25.8 min
+[qwc7b-gguf-Q8_0-nocal] 110/581  5.9 min  eta 25.2 min
+[qwc7b-gguf-Q8_0-nocal] 120/581  6.7 min  eta 25.6 min
+[qwc7b-gguf-Q8_0-nocal] 130/581  7.4 min  eta 25.8 min
+[qwc7b-gguf-Q8_0-nocal] 140/581  8.1 min  eta 25.5 min
+[qwc7b-gguf-Q8_0-nocal] 150/581  8.7 min  eta 24.9 min
+[qwc7b-gguf-Q8_0-nocal] 160/581  9.3 min  eta 24.6 min
+[qwc7b-gguf-Q8_0-nocal] 170/581  9.7 min  eta 23.4 min
+[qwc7b-gguf-Q8_0-nocal] 180/581  10.0 min  eta 22.2 min
+[qwc7b-gguf-Q8_0-nocal] 190/581  10.2 min  eta 21.1 min
+[qwc7b-gguf-Q8_0-nocal] 200/581  10.5 min  eta 20.1 min
+[qwc7b-gguf-Q8_0-nocal] 210/581  10.8 min  eta 19.0 min
+[qwc7b-gguf-Q8_0-nocal] 220/581  11.1 min  eta 18.1 min
+[qwc7b-gguf-Q8_0-nocal] 230/581  11.3 min  eta 17.2 min
+[qwc7b-gguf-Q8_0-nocal] 240/581  11.5 min  eta 16.4 min
+[qwc7b-gguf-Q8_0-nocal] 250/581  11.9 min  eta 15.7 min
+[qwc7b-gguf-Q8_0-nocal] 260/581  12.2 min  eta 15.1 min
+[qwc7b-gguf-Q8_0-nocal] 270/581  12.5 min  eta 14.5 min
+[qwc7b-gguf-Q8_0-nocal] 280/581  12.8 min  eta 13.8 min
+[qwc7b-gguf-Q8_0-nocal] 290/581  13.2 min  eta 13.2 min
+[qwc7b-gguf-Q8_0-nocal] 300/581  13.5 min  eta 12.6 min
+[qwc7b-gguf-Q8_0-nocal] 310/581  13.6 min  eta 11.9 min
+[qwc7b-gguf-Q8_0-nocal] 320/581  13.9 min  eta 11.3 min
+[qwc7b-gguf-Q8_0-nocal] 330/581  14.2 min  eta 10.8 min
+[qwc7b-gguf-Q8_0-nocal] 340/581  14.5 min  eta 10.3 min
+[qwc7b-gguf-Q8_0-nocal] 350/581  14.8 min  eta 9.8 min
+[qwc7b-gguf-Q8_0-nocal] 360/581  15.1 min  eta 9.3 min
+[qwc7b-gguf-Q8_0-nocal] 370/581  15.3 min  eta 8.7 min
+[qwc7b-gguf-Q8_0-nocal] 380/581  15.5 min  eta 8.2 min
+[qwc7b-gguf-Q8_0-nocal] 390/581  15.8 min  eta 7.7 min
+[qwc7b-gguf-Q8_0-nocal] 400/581  16.1 min  eta 7.3 min
+[qwc7b-gguf-Q8_0-nocal] 410/581  16.3 min  eta 6.8 min
+[qwc7b-gguf-Q8_0-nocal] 420/581  16.5 min  eta 6.3 min
+[qwc7b-gguf-Q8_0-nocal] 430/581  16.8 min  eta 5.9 min
+[qwc7b-gguf-Q8_0-nocal] 440/581  17.0 min  eta 5.4 min
+[qwc7b-gguf-Q8_0-nocal] 450/581  17.4 min  eta 5.1 min
+[qwc7b-gguf-Q8_0-nocal] 460/581  17.6 min  eta 4.6 min
+[qwc7b-gguf-Q8_0-nocal] 470/581  18.0 min  eta 4.2 min
+[qwc7b-gguf-Q8_0-nocal] 480/581  18.2 min  eta 3.8 min
+[qwc7b-gguf-Q8_0-nocal] 490/581  18.5 min  eta 3.4 min
+[qwc7b-gguf-Q8_0-nocal] 500/581  18.7 min  eta 3.0 min
+[qwc7b-gguf-Q8_0-nocal] 510/581  19.0 min  eta 2.6 min
+[qwc7b-gguf-Q8_0-nocal] 520/581  19.3 min  eta 2.3 min
+[qwc7b-gguf-Q8_0-nocal] 530/581  19.6 min  eta 1.9 min
+[qwc7b-gguf-Q8_0-nocal] 540/581  19.9 min  eta 1.5 min
+[qwc7b-gguf-Q8_0-nocal] 550/581  20.2 min  eta 1.1 min
+[qwc7b-gguf-Q8_0-nocal] 560/581  20.4 min  eta 0.8 min
+[qwc7b-gguf-Q8_0-nocal] 570/581  20.7 min  eta 0.4 min
+[qwc7b-gguf-Q8_0-nocal] 580/581  21.1 min  eta 0.0 min
+[qwc7b-gguf-Q8_0-nocal] 581/581  21.1 min  eta 0.0 min
+<unknown>:5: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\B'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\B'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\w'
+qwc7b-gguf-Q8_0-nocal                      humaneval primary   sanitized n=164  base  90.2  plus  86.0  tps   49.6  blocked 1  {'blocked': 1, 'passed': 141, 'plus_only': 7, 'runtime': 2, 'wrong_output': 13}
+qwc7b-gguf-Q8_0-nocal                      humaneval primary   raw       n=164  base  90.2  plus  86.0  tps   49.6  blocked 1  {'blocked': 1, 'passed': 141, 'plus_only': 7, 'wrong_output': 15}
+qwc7b-gguf-Q8_0-nocal                      humaneval secondary sanitized n=164  base  90.2  plus  86.0  tps   49.6  blocked 1  {'blocked': 1, 'passed': 141, 'plus_only': 7, 'runtime': 2, 'wrong_output': 13}
+qwc7b-gguf-Q8_0-nocal                      humaneval secondary raw       n=164  base  90.2  plus  86.0  tps   49.6  blocked 1  {'blocked': 1, 'passed': 141, 'plus_only': 7, 'wrong_output': 15}
+qwc7b-gguf-Q8_0-nocal                      mbpp      primary   sanitized n=399  base  82.2  plus  71.7  tps   49.5  blocked 2  {'blocked': 2, 'passed': 284, 'plus_only': 44, 'runtime': 13, 'wrong_output': 56}
+qwc7b-gguf-Q8_0-nocal                      mbpp      primary   raw       n=399  base  82.5  plus  71.9  tps   49.5  blocked 2  {'blocked': 2, 'passed': 285, 'plus_only': 44, 'wrong_output': 68}
+qwc7b-gguf-Q8_0-nocal                      mbpp      secondary sanitized n=378  base  83.6  plus  72.5  tps   49.5  blocked 2  {'blocked': 2, 'passed': 273, 'plus_only': 43, 'runtime': 13, 'wrong_output': 47}
+qwc7b-gguf-Q8_0-nocal                      mbpp      secondary raw       n=378  base  83.9  plus  72.8  tps   49.5  blocked 2  {'blocked': 2, 'passed': 274, 'plus_only': 43, 'wrong_output': 59}
+exit 0

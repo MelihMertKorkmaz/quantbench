@@ -1,0 +1,38 @@
+# Qwen2.5-Coder-3B-Instruct: full ladder fully on the GPU (clean speed curve), the layer-1 gate collapse
+# and its fixes, and Qwen's official GGUFs as an external reference. Backend follows the format
+# (gguf: llama.cpp, exl2: ExLlamaV2, awq: vLLM).
+protocol: qwen_eval
+suite: standard            # humaneval + mbpp; `suite: core` adds BigCodeBench-Instruct full + hard
+size: 3b
+models:
+  - artifact: qwc3b-gguf-BF16-nocal          # 16-bit reference (6.2 GB, fits)
+    suite: core
+  - artifact: qwc3b-gguf-Q8_0-nocal
+  - artifact: qwc3b-gguf-Q6_K-nocal
+  - artifact: qwc3b-gguf-Q5_K_M-nocal
+  - artifact: qwc3b-gguf-Q4_K_M-nocal
+    suite: core
+  - artifact: qwc3b-gguf-Q3_K_M-nocal        # collapses (KLD 1.8)
+  - artifact: qwc3b-gguf-Q3_K_M-im-code_v1
+  - artifact: qwc3b-gguf-Q3_K_M-g1q8-nocal
+  - artifact: qwc3b-gguf-Q3_K_M-g1q8-im-code_v1
+  - artifact: qwc3b-gguf-Q2_K-nocal          # collapses (KLD 10.3)
+  - artifact: qwc3b-gguf-Q2_K-im-code_v1
+  - artifact: qwc3b-gguf-Q2_K-g1q8-nocal
+  - artifact: qwc3b-gguf-Q2_K-g1q8-im-code_v1
+  - artifact: official-qwen2.5-coder-3b-instruct-q3_k_m   # Qwen's release, AWQ-scaled source
+    path: models/gguf/3b/official/qwen2.5-coder-3b-instruct-q3_k_m.gguf
+    fmt: gguf
+    level: Q3_K_M-official
+    n_params: 3085938688
+  - artifact: official-qwen2.5-coder-3b-instruct-q2_k
+    path: models/gguf/3b/official/qwen2.5-coder-3b-instruct-q2_k.gguf
+    fmt: gguf
+    level: Q2_K-official
+    n_params: 3085938688
+  - artifact: qwc3b-exl2-8.0bpw-code_v1
+  - artifact: qwc3b-exl2-6.0bpw-code_v1
+  - artifact: qwc3b-exl2-4.0bpw-code_v1
+  - artifact: qwc3b-exl2-3.0bpw-code_v1
+  - artifact: qwc3b-exl2-2.5bpw-code_v1
+  - artifact: qwc3b-awq-w4g128-code_v1

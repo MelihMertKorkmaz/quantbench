@@ -1,0 +1,29 @@
+=== official-q3_k_m
+```python
+def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    cleaned_s = ''.join(char.lower() for char in s if char.isalnum())
+    # Check if the cleaned string is equal to its reverse
+    return cleaned_s == cleaned_s[::-1]
+``` [end of text]
+
+
+KLD official-q3_k_m code_heldout | Mean PPL(Q) : 2.290705 ± 0.034696 | Mean KLD: 0.025883 ± 0.000574 | Same top p: 94.792 ± 0.197 % 
+KLD official-q3_k_m wiki_test | Mean PPL(Q) : 11.033818 ± 0.280662 | Mean KLD: 0.092851 ± 0.001444 | Same top p: 84.753 ± 0.318 % 
+=== official-q2_k
+```python
+import re
+
+def is_palindrome(s):
+    # Normalize the string: remove non-alphanumeric characters and convert to lowercase
+    normalized = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    # Check if the normalized string is equal to its reverse
+    return normalized == normalized[::-1]
+
+# Test the function
+print(is_palindrome("A man, a plan, a canal: Panama"))  # True
+print(is_palindrome("racecar"))  # True
+print(is_palindrome("hello"))  # False
+``` [end of text]
+KLD official-q2_k code_heldout | Mean PPL(Q) : 2.386220 ± 0.036645 | Mean KLD: 0.097197 ± 0.001983 | Same top p: 89.984 ± 0.266 % 
+KLD official-q2_k wiki_test | Mean PPL(Q) : 12.827181 ± 0.330986 | Mean KLD: 0.298127 ± 0.004071 | Same top p: 74.580 ± 0.386 % 

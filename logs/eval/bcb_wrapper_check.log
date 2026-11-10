@@ -1,0 +1,1 @@
+qwc7b-gguf-Q8_0-nocal                      bcb_hard  primary   sanitized n=148  base  16.2  plus  16.2  tps   49.5  blocked 1  {'blocked': 1, 'passed': 24, 'runtime': 74, 'timeout': 1, 'wrong_output': 48}

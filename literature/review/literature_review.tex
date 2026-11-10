@@ -1,0 +1,796 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,margin=2.8cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% Shorter lines and a little more leading make the running text easier to read.
+\linespread{1.06}
+
+% Black, gray and white only (same look as the proposal).
+\definecolor{rule}{gray}{0.55}
+\definecolor{headfill}{gray}{0.90}
+\definecolor{boxfill}{gray}{0.95}
+\definecolor{ourfill}{gray}{0.85}
+\definecolor{zebra}{gray}{0.95}
+\definecolor{rowrule}{gray}{0.72}
+\definecolor{pagegray}{gray}{0.42}
+
+% Summary tables are closed grids: thin gray frame, column line and row lines.
+\newcommand{\rowsep}{\hline}
+\newcommand{\cellpad}{\rule[-3pt]{0pt}{3pt}}% a little space under the last line of each cell
+% Page reference in a summary table, set small and gray so it does not compete with the numbers.
+\newcommand{\pg}[1]{{\color{pagegray}\scriptsize\ (p.\,#1)}}
+% Arrow between the values of a bit-width ladder.
+\newcommand{\ra}{\,$\rightarrow$\,}
+% One finding per line inside a summary table, with an italic lead word.
+\newcommand{\fl}[1]{\textit{#1.}}
+
+\titleformat{\section}{\normalfont\large\scshape}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\itshape}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.8ex plus .4ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.4ex plus .3ex}{0.6ex}
+
+% IEEE style captions: "Fig. 1." below figures, "TABLE I" above tables.
+\renewcommand{\thetable}{\Roman{table}}
+\captionsetup[figure]{name=Fig.,labelsep=period,font=small,skip=6pt}
+\captionsetup[table]{name=TABLE,labelsep=newline,font={small,sc},justification=centering,skip=4pt}
+
+% Let text fill the space around the comparison tables instead of leaving half-empty pages.
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.8}
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=1.4em}
+\setlength{\parskip}{0.35ex}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}p{0.36cm}}
+\newcolumntype{N}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Coverage matrix marks.
+\newcommand{\y}{\checkmark}
+\newcommand{\p}{$\circ$}
+\newcommand{\rot}[1]{\rotatebox{90}{\,#1}}
+
+% Summary card for one paper.
+\newenvironment{card}{%
+  \par\noindent\small
+  \arrayrulecolor{rule}\setlength{\arrayrulewidth}{0.4pt}\setlength{\extrarowheight}{1.5pt}%
+  \tabularx{\textwidth}{|>{\raggedright\arraybackslash\bfseries}p{2.1cm}<{\cellpad}|L<{\cellpad}|}
+  \hline}{%
+  \hline
+  \endtabularx\arrayrulecolor{black}\par\medskip}
+
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{0.5pt plus 0.3pt}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- title block
+\begin{center}
+  {\small\scshape COM4541 AI-Assisted Software Engineering \quad$\cdot$\quad Literature Review \quad$\cdot$\quad Project \#32}\\[1.2ex]
+  {\LARGE Quantized Code LLMs for Local Use:}\\[0.6ex]
+  {\Large A Review of Recent Empirical Studies}\\[1.6ex]
+  {\large Melih Mert Korkmaz}\\[0.3ex]
+  {\small Student ID 25290081 \quad$\cdot$\quad \href{mailto:mekayevski@gmail.com}{mekayevski@gmail.com}}\\[0.2ex]
+  {\small Department of Computer Engineering, Ankara University}\\[0.2ex]
+  {\small Instructor: Dr.\ Feyza Toktaş \quad$\cdot$\quad November 2026}
+\end{center}
+{\color{rule}\hrule height 0.6pt}
+\vspace{1.2ex}
+
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\small
+\textbf{Abstract.} Quantization stores the weights of a language model in fewer bits, so that a code model can
+run on a laptop instead of a server. This review compares ten empirical studies, published between 2023 and 2026,
+that measure what quantization does to code models or to the GGUF format used by local runtimes. Seven of them are
+peer reviewed. For each study it gives a summary table with the setting, the main findings, the strengths and the
+weaknesses, and it then compares the studies in five tables. The studies agree that 8 bits keeps accuracy and that
+4 bits usually costs little on average, with clear exceptions for some models and methods. Below 4 bits the
+method, the calibration data and the model size decide how much is lost, and small models can stop working
+completely. The studies disagree on speed, and the disagreement follows the runtime and the hardware. A few recent
+studies use consumer GPUs or the stricter EvalPlus tests, but none of the reviewed studies compares GGUF, AWQ and
+EXL2 made from one checkpoint across bit-widths with speed measured on the same GPU. The review ends with the
+lessons that shape the design of Project \#32 and the research gap it addresses.
+
+\smallskip
+\textbf{Keywords:} literature review, quantization, code generation, large language models, GGUF, AWQ, EXL2,
+consumer hardware.
+\end{minipage}
+\end{center}
+
+% ---------------------------------------------------------------- 1
+\section{Introduction}
+
+Code assistants based on large language models (LLMs) are now part of daily programming work. Many developers
+would like to run such a model on their own machine, for privacy, for cost or to work offline. The main obstacle
+is memory. A 7B model stored in 16-bit floating point needs about 15~GB for its weights alone, while a typical
+laptop GPU has 8 to 12~GB. Quantization solves part of this problem: it stores each weight in 8, 4 or even 2 bits,
+so the same model fits in a fraction of the memory. The open question is what this costs in code quality and
+whether it really makes generation faster.
+
+This review collects and compares recent studies on this question. It has four review questions, which map to the
+research questions of Project \#32:
+\begin{itemize}
+  \item \textbf{Q1 Accuracy.} How much functional correctness do code models lose at each bit-width?
+  \item \textbf{Q2 Formats and calibration.} Does the quantization method or format matter at the same bit budget,
+        and does the calibration data matter?
+  \item \textbf{Q3 Efficiency.} Does quantization reduce memory, latency and energy, and on which hardware?
+  \item \textbf{Q4 Model size and code quality.} Is a larger model at low precision better than a smaller model at
+        high precision, and what happens to code quality?
+\end{itemize}
+
+Section~\ref{sec:method} explains how the papers were chosen. Section~\ref{sec:background} gives the background
+needed to read them, with a table of the methods. Section~\ref{sec:summaries} summarizes each paper in a table.
+Section~\ref{sec:comparison} compares them, Section~\ref{sec:discussion} evaluates them, and
+Section~\ref{sec:gap} states the research gap and how the project addresses it.
+
+% ---------------------------------------------------------------- 2
+\section{How the Papers Were Selected}
+\label{sec:method}
+
+We searched arXiv, the ACL Anthology, the ACM Digital Library and the PMLR proceedings for \emph{quantization}
+combined with \emph{code generation}, \emph{code LLM}, \emph{GGUF} and \emph{llama.cpp}, and followed the papers
+that cite or are cited by the studies we found. The search was not systematic, so other relevant studies may exist.
+A study was eligible if it (1) was published or posted between 2023 and 2026, (2) is an empirical study with its
+own measurements, (3) runs quantized models on code tasks with executed tests, or evaluates the GGUF format
+directly, (4) has a full text available, and (5) is not published by MDPI. Fig.~\ref{fig:flow} shows the result.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=9mm and 6mm,
+  box/.style={draw, fill=boxfill, align=center, font=\small, minimum height=8mm, inner sep=4pt, text width=#1},
+  box/.default=3.6cm,
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+  \node[box=4.4cm] (all) {18 eligible empirical studies};
+  \node[box, below=of all, fill=ourfill] (core) {\textbf{10 core studies}\\reviewed here};
+  \node[box, left=of core] (bg) {4 cited\\as background};
+  \node[box, right=of core] (ex) {4 excluded\\(off topic)};
+  \draw[arr] (all) -- (core);
+  \draw[arr] (all.south) -- (bg.north);
+  \draw[arr] (all.south) -- (ex.north);
+\end{tikzpicture}
+\caption{Selection of the reviewed studies.}
+\label{fig:flow}
+\end{figure}
+
+The ten core studies were chosen so that together they cover the four review questions. Seven of them are peer
+reviewed. Four eligible studies are cited only as background: Afrin et al.~\cite{afrin2025dealbreaker} (covered by
+newer work), Haque et al.~\cite{haque2025secure} (an unfinished draft), Egashira et al.~\cite{egashira2025gguf}
+(security only) and Jin et al.~\cite{jin2024comprehensive} (no code tasks). Four were excluded as outside the
+review questions: Gupta et al.\ (diffusion models), Fang et al.\ (adversarial robustness), Zheng et al.\ (no code
+benchmarks) and Husom et al.\ (Raspberry Pi energy).
+
+% ---------------------------------------------------------------- 3
+\section{Background}
+\label{sec:background}
+
+\subsection{Quantization in short}
+Most methods in this review use \emph{weight-only, post-training} quantization: the trained weights are rounded
+to a small set of levels, and activations stay in 16-bit floating point. The basic form is affine quantization of
+a group of weights:
+\begin{equation}
+  q = \operatorname{clamp}\!\left(\operatorname{round}\!\left(\frac{w}{s}\right) + z,\; 0,\; 2^{b}-1\right),
+  \qquad \hat{w} = s\,(q - z),
+\end{equation}
+with scale $s$, zero point $z$ and bit-width $b$. Smaller groups give each group its own scale, which lowers the
+error but costs extra bits for the scales. For this reason a format name such as ``4-bit'' is not the real size.
+A fair size comparison uses the measured bits per weight, $\text{bpw} = 8S/N$, where $S$ is the file size in bytes
+and $N$ the number of parameters. Methods differ in how they choose $s$, $z$ and the rounding, and in whether they
+use \emph{calibration data}, a small text sample that shows which weights matter most. The choice of calibration
+data can change downstream results more than is often assumed~\cite{williams2024calibration}.
+Table~\ref{tab:methods} lists the methods that appear in the reviewed studies.
+
+\begin{table}[!htbp]
+\caption{Quantization methods used in the reviewed studies}
+\label{tab:methods}
+\centering\footnotesize
+\rowcolors{2}{}{zebra}
+\begin{tabularx}{\textwidth}{@{}N{1.8cm} L N{1.0cm} L L N{1.9cm}@{}}
+\toprule
+\rowcolor{headfill}
+Method & How it works & Calib.\ data & Pros & Cons & Used in \\
+\midrule
+Int8 and FP8 W8A8~\cite{wei2023greener,xiao2023smoothquant} & Weights and activations in 8 bits, with dynamic or
+  calibrated ranges & Small & Real 8-bit speed with matching CPU or GPU kernels & Needs activation kernels that
+  most local runtimes do not use & Wei, Kurti\'c \\
+GPTQ~\cite{frantar2023gptq} & Rounds one column at a time and corrects the rest with second-order (Hessian)
+  information & Yes & Fast to apply; ahead of AWQ on code in~\cite{kurtic2025bf16} & Fails at 2
+  bits~\cite{jin2024comprehensive}; depends on the calibration data & Afrin 2026, Kurti\'c \\
+AWQ~\cite{lin2024awq} & Finds salient channels from activation size and scales them up before rounding & Yes &
+  No backpropagation; fast kernels in vLLM & Mainly 4 bits; behind GPTQ on HumanEval in one study~\cite{kurtic2025bf16} &
+  Afrin 2026, Vallecillos, Melin, Kurti\'c \\
+GGUF k-quants~\cite{llamacpp,egashira2025gguf} & Block-wise affine quantization in 256-weight super-blocks with an
+  importance-weighted fit; mixed types per tensor; optional importance matrix (imatrix) & Optional & Runs on CPU
+  and GPU through llama.cpp and Ollama; many levels from 2 to 8 bits & A community format with little
+  peer-reviewed evaluation~\cite{kurt2026llamacpp}; uncalibrated low-bit files of small models can
+  fail~\cite{patodiya2026broken} & Afrin 2026, Kurt, Nyamsuren, Alizadeh, Patodiya \\
+EXL2~\cite{exllamav2} & GPTQ-style error correction with a per-layer mix of bit-widths that meets a target bpw &
+  Yes & Any average bpw; fast GPU kernels & GPU only; no paper; no peer-reviewed evaluation found & None \\
+AQLM~\cite{egiazarian2024aqlm} & Encodes groups of weights as sums of vectors from learned codebooks & Yes &
+  Strongest at 2 bits & Slow to quantize; rare in local tools & Giagnorio, Afrin 2026, Vallecillos \\
+QuIP\#~\cite{tseng2024quipsharp} & Random Hadamard rotation, then an E8 lattice codebook & Yes & Built for 2 bits
+  & Largest loss of six methods at 4 bits in~\cite{afrin2026confidence} & Afrin 2026 \\
+NF4 (bitsandbytes)~\cite{dettmers2023qlora} & Fixed 4-bit NormalFloat levels applied when the model loads & No &
+  One line in Hugging Face transformers & Slow in the transformers runtime~\cite{vallecillos2026apr} & Afrin 2026,
+  Vallecillos \\
+HQQ~\cite{badri2023hqq} & Half-quadratic optimization of scale and zero point & No & Fast to apply, 1 to 8 bits &
+  Very slow at 3 bits in the transformers runtime~\cite{vallecillos2026apr} & Vallecillos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Metrics used by the studies}
+Correctness is measured by \emph{pass@k}, the chance that at least one of $k$ answers passes all unit tests:
+$\text{pass@}k = \mathbb{E}\big[1 - \binom{n-c}{k}/\binom{n}{k}\big]$ for $n$ samples with $c$ correct. Most
+studies report pass@1, and this review gives all pass rates in percent. \emph{Perplexity} (PPL) and the
+\emph{KL divergence} to the full-precision model measure how much the token distribution changes, without running
+code. For speed, the studies report latency, tokens per second or energy. During generation, every new token
+needs all weights to be read from memory once, so decoding speed is limited roughly by
+\begin{equation}
+  \text{TPS}_{\max} \approx \frac{\text{memory bandwidth}}{\text{bytes of weights read per token}}.
+\end{equation}
+Fewer bits should therefore give faster decoding, but only if the runtime has kernels that read the packed weights
+directly. This point explains much of the disagreement in Section~\ref{sec:discussion}.
+
+
+% ---------------------------------------------------------------- 4
+\section{Summaries of the Ten Studies}
+\label{sec:summaries}
+
+Each study is summarized in the same fields, newest first. In the Findings row, each line starts with its topic,
+and the one number to remember is in bold. Small gray page numbers refer to the PDF versions in the literature
+folder. The ``Our view'' row is the evaluation of this review, not a claim of the authors.
+
+\subsection{\texorpdfstring{Alizadeh et al., 2026: The cost of AI-assisted coding~\cite{alizadeh2026cost}}{Alizadeh et al., 2026: The cost of AI-assisted coding}}
+\begin{card}
+Venue & Empirical Software Engineering 32(2), 2026, extending an MSR 2025 paper. University of Twente. Pages refer
+  to arXiv v3. \\ \rowsep
+Aim & Measure the energy and accuracy of local language models on four software tasks, at full precision and
+  quantized. \\ \rowsep
+Setting & 26 model families in 78 variants (fp16, q8, q4 or q5), up to 20B, as GGUF files from the Ollama library,
+  run with Ollama. HumanEvalPack Python: code generation, bug fixing, docstring and test generation, scored with
+  tests. Temperature 0.1, three runs. An A100 for all models and an RTX 3070 Laptop GPU (8~GB) for small
+  quantized models; energy from NVML and RAPL\pg{7--10}. \\ \rowsep
+Findings & \fl{Accuracy} Quantized large models usually beat full-precision medium ones; a quantized model had the
+  top score in every task, tied with an fp16 model in code generation\pg{21}.\newline
+  \fl{Exceptions} Qwen2.5-Coder-7B code generation: fp16 75.0\ra q8 76.2\ra q4 \textbf{61.6}\pg{18}.\newline
+  \fl{Energy} Active parameters, output length and bit-width explain 89 to 94\% of the energy variance\pg{5};
+  Qwen2.5-Coder-7B needs 9.8, 7.5 and 6.2~Wh for code generation in fp16, q8 and q4\pg{17}. \\ \rowsep
+Strengths & Peer reviewed twice; a real laptop GPU; GGUF in a common local runtime; measured energy; four tasks
+  scored with tests; replication package. \\ \rowsep
+Weaknesses & Ollama files with an unknown recipe and unstated k-quant type; only 8, 5 and 4 bits; no
+  full-precision run on the laptop GPU; no paired test of the quantization effect per model, so drops like the
+  one above are not discussed; temperature 0.1 instead of greedy decoding. \\ \rowsep
+Our view & The study closest to this project's setting. A consumer GPU alone is therefore not a gap. \\
+\end{card}
+
+\subsection{\texorpdfstring{Patodiya, 2026: Broken on arrival~\cite{patodiya2026broken}}{Patodiya, 2026: Broken on arrival}}
+\begin{card}
+Venue & arXiv preprint (v3, October 2026), single author, submitted to the IEEE. \\ \rowsep
+Aim & Find out how many quantized code-model files in a public registry do not work, and why. \\ \rowsep
+Setting & All 305 eligible code-capable GGUF tags of 15 model lines in the Ollama library, plus 22 Hugging Face
+  files. A 15-task HumanEval+ screen, then all 164 tasks for suspects; greedy decoding, EvalPlus tests. Failing
+  files rebuilt from the original weights and compared tensor by tensor; imatrix from WikiText or Python code. An
+  RTX 4090, repeated on an Apple M2\pg{3--4}. \\ \rowsep
+Findings & \fl{Prevalence} 7 of 305 tags (2.3\%) do not work; all are Q2\_K to Q3\_K\_L files of models with at
+  most 4B parameters\pg{4}.\newline
+  \fl{Cause} The four failing Qwen2.5-Coder-3B files are exact uncalibrated quantizations, not corrupted
+  files\pg{5}.\newline
+  \fl{Calibration} An imatrix lifts Qwen2.5-Coder-3B Q2\_K from \textbf{0} to 106--113 of 164 tasks; the same plain
+  recipe leaves the 1.5B model working\pg{5--6}.\newline
+  \fl{Detection} Every broken build measured has 27 to 5,700 times the fp16 perplexity\pg{7}. \\ \rowsep
+Strengths & Careful rebuild and tensor comparison; EvalPlus tests; greedy decoding; two backends; tools and data
+  released; corrections between versions are documented. \\ \rowsep
+Weaknesses & A single-author preprint revised three times in two months; a registry audit, not a format study; no
+  speed, AWQ or EXL2; the rescue rule was fixed after the first results; most evidence comes from one model. \\ \rowsep
+Our view & Directly relevant: same model family and GGUF levels as this project. Any low-bit result of the
+  project on small models must be compared with it. \\
+\end{card}
+
+\subsection{\texorpdfstring{Afrin, Haque and Mastropaolo, 2026: Quantize with confidence?~\cite{afrin2026confidence}}{Afrin, Haque and Mastropaolo, 2026: Quantize with confidence?}}
+\begin{card}
+Venue & arXiv preprint, July 2026. William \& Mary. \\ \rowsep
+Aim & Compare six 4-bit methods on the same code models, for correctness, code quality and sensitivity to prompt
+  complexity. \\ \rowsep
+Setting & Qwen2.5-Coder-7B-Instruct and CodeLlama-7B-Instruct, FP16 baseline; GPTQ, AWQ, QuIP\#, AQLM,
+  bitsandbytes NF4 and GGUF Q4\_K\_M, all at 4 bits. McEval (42 Python, 53 Java tasks), CoderEval and BigCodeBench
+  (1,140 Python tasks). Greedy decoding, four NVIDIA L40S GPUs, Hugging Face transformers for every model. McNemar
+  and Wilcoxon tests with Holm correction\pg{4--6}. \\ \rowsep
+Findings & \fl{Accuracy} 4 bits largely keeps pass@1; AQLM matches or beats FP16\pg{6--7}.\newline
+  \fl{Methods} Qwen on BigCodeBench: 41.0 in FP16, AWQ and GPTQ, 40.0 with GGUF, \textbf{32.0} with
+  QuIP\#\pg{8}.\newline
+  \fl{Quality} Security hotspots stay at zero; AWQ adds Java code smells (medium effect)\pg{7--8}.\newline
+  \fl{Memory} 4 bits cuts Qwen's VRAM from 14.2~GB to about 5~GB\pg{10}. \\ \rowsep
+Strengths & Six methods in one design; the same model family as this project; BigCodeBench; paired tests with
+  correction; code quality beyond pass@1; open replication package. \\ \rowsep
+Weaknesses & One bit-width only. Most models are pre-quantized files from Hugging Face, so the recipes and the
+  calibration data differ. All formats run through transformers, so GGUF speed is not llama.cpp speed. The McEval
+  subsets are small (one Python task is 2.4 points). Server GPUs; no PPL or KL; no EXL2. \\ \rowsep
+Our view & The closest prior work on formats. It answers ``which 4-bit method'' but not ``how many bits'' or ``how
+  fast on a laptop''. The authors name 2 to 3 bits and code calibration as future work\pg{11}, which this project
+  tests. \\
+\end{card}
+
+\subsection{\texorpdfstring{Vallecillos-Ruiz et al., 2026: Smaller models, unexpected costs~\cite{vallecillos2026apr}}{Vallecillos-Ruiz et al., 2026: Smaller models, unexpected costs}}
+\begin{card}
+Venue & ICSME 2026, research track. Simula and University of L'Aquila. \\ \rowsep
+Aim & Measure how quantization changes repair success, memory, time and energy in automated program repair. \\ \rowsep
+Setting & Six models from 6.7B to 70B (Llama-3, DeepSeek-Coder, Mistral, Mixtral). 13 configurations: AQLM 2,
+  AWQ 4, bitsandbytes 4, HQQ 3/4/8 and Quanto 4/8 on weights, and HQQ or Quanto on the KV cache. HumanEval-Java
+  (164) and Defects4J (525 bugs); 10 patches per bug. NVIDIA GH200, transformers stack, NVML energy, bootstrap
+  confidence intervals. \\ \rowsep
+Findings & \fl{Accuracy} In 11 of 12 cases at least one quantized setting repairs more bugs than the base model, but
+  the solved sets overlap less than the counts suggest\pg{5}.\newline
+  \fl{Speed and energy} Every setting was slower and used more energy than the base model, up to \textbf{+886\%}
+  time for HQQ at 3 bits\pg{6--7}.\newline
+  \fl{Memory} 42\% to 86\% less; 48\% of settings were Pareto-dominated; AWQ 4-bit was the safest default. \\ \rowsep
+Strengths & Peer reviewed; many methods and sizes; careful efficiency measurement; a new consistency metric that
+  shows hidden shifts. \\ \rowsep
+Weaknesses & Only the transformers stack, without the optimized kernels of llama.cpp, vLLM or ExLlamaV2, which the
+  authors themselves give as the likely cause of the slowdown. Java repair only; one run; no GGUF or EXL2. They
+  warn that the results ``may not easily extrapolate'' to consumer GPUs\pg{10}. \\ \rowsep
+Our view & The main counterpoint on speed. It shows that speed must be measured in the runtime and on the hardware
+  where the model will run. \\
+\end{card}
+
+\subsection{\texorpdfstring{Giagnorio et al., 2026: Evaluating the impact of post-training quantization~\cite{giagnorio2025quant}}{Giagnorio et al., 2026: Evaluating the impact of post-training quantization}}
+\begin{card}
+Venue & ICPC 2026. Università della Svizzera italiana, William \& Mary and University of Sannio. Pages refer to
+  arXiv v2. \\ \rowsep
+Aim & Replicate Wei et al.~\cite{wei2023greener} with newer models, lower bit-widths and different calibration
+  data. \\ \rowsep
+Setting & AQLM at 8, 4, 3 and 2 bits; CodeLlama 7B/13B/34B and DeepSeek-Coder 1B/7B/33B (base models).
+  MultiPL-E HumanEval (Python, Java) and McEval. Three calibration sets of 1,024 samples: random, mixed (code and
+  Stack Overflow) and code only. 20 samples per task; McNemar with Benjamini-Hochberg correction. Hardware not
+  stated. \\ \rowsep
+Findings & \fl{Ladder} DeepSeek-Coder 7B, Python: 45.8\ra 46.2\ra 45.2\ra 41.1\ra \textbf{27.6} from FP16 to 2
+  bits\pg{6}.\newline
+  \fl{Calibration} No effect at 8 and 4 bits; at 2 bits the mixed set gives 35.7 against 27.6 for random
+  text\pg{6--7}.\newline
+  \fl{Size} A 2-bit CodeLlama 34B (9.4~GB) beats the FP16 7B (13.5~GB)\pg{8}. \\ \rowsep
+Strengths & Full ladder down to 2 bits; a controlled test of the calibration domain for code; model size study;
+  repeated sampling; paired tests. \\ \rowsep
+Weaknesses & One method, and AQLM is rare in local tools; base models only; no speed, energy or hardware details;
+  HumanEval without extra tests. \\ \rowsep
+Our view & The direct source of the claim that code calibration helps at low bits. It was tested only for AQLM, so
+  it is open for GGUF imatrix and EXL2. \\
+\end{card}
+
+\subsection{\texorpdfstring{Melin et al., 2026: Precision or peril~\cite{melin2026peril}}{Melin et al., 2026: Precision or peril}}
+\begin{card}
+Venue & AI-SQE '26 workshop (ACM). Boise State University and University of Tennessee. \\ \rowsep
+Aim & Check functional correctness, similarity to reference code and static code quality of small code models at
+  8 and 4 bits. \\ \rowsep
+Setting & CodeLlama, Mistral Instruct, WizardCoder and StarCoder2, all 7B; AWQ at 8 and 4 bits, quantized by the
+  authors. HumanEval+ and MBPP+ pass@1, CodeBLEU and SonarQube. One RTX 3090 (24~GB); temperature
+  0.1\pg{3--4}. \\ \rowsep
+Findings & \fl{Accuracy} Mixed: Mistral on HumanEval+ 25.6\ra 14.6 (8 bits)\ra 14.0 (4 bits), while its MBPP+
+  score rises from 27.6 to 34.1\pg{4}.\newline
+  \fl{Baselines} Very low: CodeLlama scores \textbf{3.7} and StarCoder2 0.6 on HumanEval+ at full
+  precision\pg{4}.\newline
+  \fl{Quality} 1,848 SonarQube issues, 85\% about maintainability and 3 about security\pg{6}. \\ \rowsep
+Strengths & Peer reviewed (workshop); EvalPlus tests on a consumer GPU; static analysis next to tests. \\ \rowsep
+Weaknesses & Baselines far below published scores point to prompt or answer-extraction problems; an 11-point loss
+  at 8 bits, as large as at 4 bits, goes against every other study; one sample per task, no significance tests; no speed or memory data;
+  older models. \\ \rowsep
+Our view & EvalPlus has been used on a consumer GPU before. The low baselines are the clearest reason to check
+  full-precision scores against published numbers before trusting any quantized result. \\
+\end{card}
+
+\subsection{\texorpdfstring{Kurt, 2026: Which quantization should I use?~\cite{kurt2026llamacpp}}{Kurt, 2026: Which quantization should I use?}}
+\begin{card}
+Venue & arXiv preprint, January 2026. Single author. \\ \rowsep
+Aim & Give a unified comparison of llama.cpp GGUF formats on one modern model. \\ \rowsep
+Setting & Llama-3.1-8B-Instruct; 13 formats from Q3\_K\_S to Q8\_0, all made from one FP16 GGUF with the official
+  tool (no imatrix). GSM8K, HellaSwag, IFEval, MMLU, TruthfulQA and WikiText-2 perplexity; throughput for 512
+  prompt and 128 generated tokens. Dual Intel Xeon 8488C, CPU only\pg{5}. \\ \rowsep
+Findings & \fl{Accuracy} Average score F16 69.5\ra Q8\_0 69.4\ra Q4\_K\_M 69.2\ra Q3\_K\_M 68.1\ra Q3\_K\_S
+  \textbf{65.5}; GSM8K is the most sensitive task\pg{6--7}.\newline
+  \fl{Perplexity} Formats with the same perplexity can differ on tasks\pg{7}.\newline
+  \fl{Speed} Decoding 2.8 tokens/s in F16 and 9.9 in Q3\_K\_S; prompt processing does not follow
+  bit-width\pg{8--9}. \\ \rowsep
+Strengths & Clean ladder from one checkpoint; explains the formats with equations; reports both PPL and task
+  scores; separates prefill and decoding. \\ \rowsep
+Weaknesses & No code tasks; no significance tests (the author warns that small gains over F16 may be noise); CPU
+  only; no imatrix; some decoding speeds are not monotonic, which suggests a noisy setup; not peer reviewed. \\ \rowsep
+Our view & The best external check for a GGUF ladder, but on a CPU and without code. \\
+\end{card}
+
+\subsection{\texorpdfstring{Kurti\'c et al., 2025: ``Give me BF16 or give me death''?~\cite{kurtic2025bf16}}{Kurtic et al., 2025: Give me BF16 or give me death?}}
+\begin{card}
+Venue & ACL 2025, main conference. Red Hat AI and Institute of Science and Technology Austria. \\ \rowsep
+Aim & Measure the accuracy and the serving speed of the quantization formats that vLLM supports, at scale. \\ \rowsep
+Setting & Llama-3.1-Instruct 8B, 70B and 405B. FP8 and INT8 weights and activations, and INT4 weights (GPTQ,
+  group size 128); GPTQ against AWQ at 4 bits. More than 500,000 evaluations, including HumanEval and HumanEval+
+  through EvalPlus. Latency and throughput in vLLM on A6000, A100 and H100 GPUs\pg{1--4, 7}. \\ \rowsep
+Findings & \fl{Accuracy} 8B on HumanEval+: BF16 60.7\ra INT8 60.0\ra INT4 59.1; FP8 is lossless at every
+  size\pg{5}.\newline
+  \fl{Methods} At 4 bits on 8B, GPTQ scores 67.1 on HumanEval and AWQ \textbf{63.0} (BF16 67.3)\pg{4}.\newline
+  \fl{Speed} 8B code completion on one A6000: 24.5~s in BF16, 15.9~s in INT8 and 9.7~s in INT4\pg{8}. \\ \rowsep
+Strengths & Top venue; a very large evaluation; EvalPlus tests; speed in an optimized runtime; three sizes of one
+  family. \\ \rowsep
+Weaknesses & General models, not code models; only 8 and 4 bits; data-centre GPUs; no GGUF or EXL2; no
+  significance tests; the authors build the vLLM quantization tools, and the AWQ run used a simpler clipping than
+  GPTQ. \\ \rowsep
+Our view & The strongest evidence that 4-bit models are faster when the runtime has packed low-bit kernels, and a
+  published GPTQ against AWQ comparison on code. \\
+\end{card}
+
+\subsection{\texorpdfstring{Nyamsuren, 2025: Quantized code LLMs on low-resource language benchmarks~\cite{nyamsuren2024lua}}{Nyamsuren, 2025: Quantized code LLMs on low-resource language benchmarks}}
+\begin{card}
+Venue & Journal of Computer Languages 84, 2025. University College Cork. Pages refer to the arXiv version. \\ \rowsep
+Aim & Check whether quantized 7B code models are usable on a normal laptop without a GPU. \\ \rowsep
+Setting & Five 7B code models (CodeQwen 1.5, DeepSeek-Coder, CodeLlama, CodeGemma, StarCoder2) as GGUF Q2\_K,
+  Q4\_K\_M and Q8\_0 files downloaded from Hugging Face; FP16 models of 1.3B to 3B for comparison. 608 Lua tasks
+  (MultiPL-E HumanEval and MBPP, McEval); near-greedy decoding. Intel Core i5 laptop, 16~GB RAM,
+  llama.cpp\pg{5--8}. \\ \rowsep
+Findings & \fl{Ladder} Mean pass@1 43.1 at 8 bits\ra 40.9 at 4 bits\ra \textbf{26.4} at 2 bits\pg{10}.\newline
+  \fl{Failures} CodeGemma at 2 bits produced only nonsense; syntax errors grow at low bits\pg{11--12}.\newline
+  \fl{Size} A 4-bit 7B model clearly beats a 16-bit model of 3B or less at a similar size\pg{14}. \\ \rowsep
+Strengths & Real consumer hardware; GGUF through llama.cpp; error types; an equal-size comparison. \\ \rowsep
+Weaknesses & No FP16 baseline for the 7B models, so the loss is not measured; third-party files (one is a
+  fine-tuned variant); CPU only; Lua only; the statistical model explains little variance. \\ \rowsep
+Our view & The earliest consumer-hardware study in this set. Its ``bigger model at 4 bits beats smaller model at 16
+  bits'' result is the CPU version of the project's equal-memory question. \\
+\end{card}
+
+\subsection{\texorpdfstring{Wei et al., 2023: Towards greener yet powerful code generation~\cite{wei2023greener}}{Wei et al., 2023: Towards greener yet powerful code generation}}
+\begin{card}
+Venue & ESEC/FSE 2023. AWS AI Labs. \\ \rowsep
+Aim & Show that int8 quantization lets large code models run on a normal laptop without losing accuracy or
+  robustness. \\ \rowsep
+Setting & Int8 weights and activations, dynamic or calibrated (5k CodeSearchNet samples). CodeGen 350M to 16B and
+  InCoder 1.3B/6.7B; HumanEval and MBPP; pass@1 and pass@5 from 10 samples. AWS CPUs, a MacBook Pro M1 and an
+  A100 with int8 kernels. Prompt perturbations for robustness. \\ \rowsep
+Findings & \fl{Speed} Int8 cuts laptop latency for CodeGen-6B from 70.4~s to \textbf{25.4~s} per answer and
+  needs 29\% of the FP32 size\pg{7}.\newline
+  \fl{Accuracy} Less than 2 points lost on average; robustness unchanged.\newline
+  \fl{Lower bits} 4-bit weights cost about 2.4 points on CodeGen-2B; 4-bit activations break the model\pg{9}. \\ \rowsep
+Strengths & The authors call it the first attempt at compressing a state-of-the-art code model; top SE venue;
+  size, latency, cost and carbon on laptop and cloud; robustness with a statistical test. \\ \rowsep
+Weaknesses & Savings are measured against FP32, not FP16; old and weak models (pass@1 under 30\%); 8 bits only;
+  activation quantization, which local runtimes do not use. \\ \rowsep
+Our view & The starting point of this research line and the paper Giagnorio et al.\ replicate. \\
+\end{card}
+
+% ---------------------------------------------------------------- 5
+\section{Comparison}
+\label{sec:comparison}
+
+Table~\ref{tab:settings} puts the settings side by side. Table~\ref{tab:coverage} shows which aspects each study
+covers, with this project as the last row. Table~\ref{tab:themes} groups the findings by theme, and
+Table~\ref{tab:numbers} collects published numbers that the project can compare against.
+
+\begin{table}[!htbp]
+\caption{Settings of the reviewed studies}
+\label{tab:settings}
+\centering\footnotesize
+\rowcolors{2}{}{zebra}
+\begin{tabularx}{\textwidth}{@{}N{2.2cm} L L N{0.9cm} N{1.7cm} L@{}}
+\toprule
+\rowcolor{headfill}
+Study (venue) & Models & Methods & Bits & Hardware & Task and benchmarks \\
+\midrule
+Alizadeh 2026~\cite{alizadeh2026cost} (EMSE) & 26 families, up to 20B & GGUF (Ollama files) & 4, 5, 8 & A100,
+  RTX 3070 Laptop & Four SE tasks: HumanEvalPack Python \\
+Patodiya 2026~\cite{patodiya2026broken} (arXiv) & 15 model lines, up to 8~GB files & GGUF, with and without
+  imatrix & 2 to 8 & RTX 4090, Apple M2 & Generation: HumanEval+ \\
+Afrin 2026~\cite{afrin2026confidence} (arXiv) & Qwen2.5-Coder-7B, CodeLlama-7B & GPTQ, AWQ, QuIP\#, AQLM, NF4,
+  GGUF & 4 & 4$\times$ L40S & Generation: McEval, CoderEval, BigCodeBench \\
+Vallecillos-Ruiz 2026~\cite{vallecillos2026apr} (ICSME) & Six LLMs, 6.7B to 70B & AQLM, AWQ, NF4, HQQ, Quanto;
+  KV cache & 2 to 8 & GH200 & Repair: HumanEval-Java, Defects4J \\
+Giagnorio 2026~\cite{giagnorio2025quant} (ICPC) & CodeLlama 7B to 34B, DeepSeek-Coder 1B to 33B & AQLM & 2 to 8 &
+  Not stated & Generation: MultiPL-E HumanEval, McEval \\
+Melin 2026~\cite{melin2026peril} (AI-SQE) & Four 7B code LLMs & AWQ & 4, 8 & RTX 3090 & Generation and quality:
+  HumanEval+, MBPP+ \\
+Kurt 2026~\cite{kurt2026llamacpp} (arXiv) & Llama-3.1-8B-Instruct & 13 GGUF formats & 3 to 8 & 2$\times$ Xeon CPU
+  & General: GSM8K, MMLU, IFEval and others \\
+Kurti\'c 2025~\cite{kurtic2025bf16} (ACL) & Llama-3.1 8B, 70B, 405B & FP8, INT8, GPTQ, AWQ & 4, 8 & A6000, A100,
+  H100 & General and code: HumanEval+, Arena-Hard and others \\
+Nyamsuren 2025~\cite{nyamsuren2024lua} (J. Comp. Lang.) & Five 7B code LLMs & GGUF & 2, 4, 8 & Laptop CPU &
+  Generation in Lua: MultiPL-E, McEval \\
+Wei 2023~\cite{wei2023greener} (ESEC/FSE) & CodeGen, InCoder up to 16B & Int8 W8A8 & 8 (4) & CPU, laptop, A100 &
+  Generation: HumanEval, MBPP \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:coverage} includes columns where this project is weak (energy, several model families, languages
+other than Python), so that the comparison is not built only from the project's own design choices.
+
+\begin{table}[!htbp]
+\caption{Coverage of the reviewed studies and of this project}
+\label{tab:coverage}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\rowcolors{2}{}{zebra}
+\begin{tabular}{@{}l *{19}{C}@{}}
+\toprule
+\rowcolor{headfill}
+Study & \rot{Code task with tests} & \rot{3 bits or fewer} & \rot{Several methods or formats} & \rot{GGUF} &
+  \rot{AWQ} & \rot{EXL2} & \rot{Own quants, one checkpoint} & \rot{Calibration domain test} &
+  \rot{Consumer hardware} & \rot{Consumer GPU} & \rot{Speed} & \rot{Memory} & \rot{Energy} &
+  \rot{Code quality or security} & \rot{Paired significance tests} & \rot{EvalPlus tests} &
+  \rot{Prompt strategies} & \rot{Several model families} & \rot{Languages beyond Python} \\
+\midrule
+Alizadeh 2026    & \y &    &    & \y &    &    &    &    & \y & \y & \p &    & \y &    &    &    &    & \y &    \\
+Patodiya 2026    & \y & \y & \p & \y &    &    & \y & \y & \y & \y &    &    &    &    & \p & \y &    & \y &    \\
+Afrin 2026       & \y &    & \y & \y & \y &    & \p &    &    &    & \p & \y &    & \y & \y &    &    & \y & \y \\
+Vallecillos 2026 & \y & \y & \y &    & \y &    & \p &    &    &    & \y & \y & \y &    & \p &    &    & \y & \y \\
+Giagnorio 2026   & \y & \y &    &    &    &    & \y & \y &    &    &    & \y &    &    & \y &    &    & \y & \y \\
+Melin 2026       & \y &    &    &    & \y &    & \y &    & \y & \y &    &    &    & \y &    & \y &    & \y &    \\
+Kurt 2026        &    & \y & \y & \y &    &    & \y &    &    &    & \y & \y &    &    &    &    &    &    &    \\
+Kurti\'c 2025    & \y &    & \y &    & \y &    & \y &    &    &    & \y &    &    &    &    & \y &    &    &    \\
+Nyamsuren 2025   & \y & \y &    & \y &    &    &    &    & \y &    & \y & \y &    &    &    &    &    & \y & \y \\
+Wei 2023         & \y &    & \p &    &    &    & \y & \p & \y &    & \y & \y & \y &    & \p &    &    & \y &    \\
+\midrule
+\rowcolor{ourfill}
+\textbf{This project} & \y & \y & \y & \y & \y & \y & \y & \y & \y & \y & \y & \y &    & \p & \y & \y & \y &    &    \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\textwidth}{\footnotesize \y\ covered, \p\ partly covered, blank not covered. Partly: Alizadeh reports
+inference time only in its appendix; Patodiya compares GGUF levels with and without imatrix only, and uses an exact
+McNemar test for one model; Afrin 2026 uses pre-quantized files for four of six methods and gives throughput only
+in its replication package; Vallecillos-Ruiz uses public files for the calibrated methods and bootstrap intervals
+only for efficiency; Wei compares int8 variants, varies only the calibration size and tests only robustness. For
+this project, code quality is covered through the failure taxonomy and the sandboxed guard layer, not static
+analysis; energy is not measured; all models come from the Qwen2.5-Coder family and all tasks are in Python.}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Findings grouped by theme}
+\label{tab:themes}
+\centering\footnotesize
+\rowcolors{2}{}{zebra}
+\begin{tabularx}{\textwidth}{@{}N{2.0cm} L L N{2.4cm}@{}}
+\toprule
+\rowcolor{headfill}
+Theme & Where the studies agree & Where they disagree or stay open & Studies \\
+\midrule
+8 bits & Accuracy is kept on code and general tasks & Melin reports an 11-point drop for one model, likely a setup
+  problem & Wei, Giagnorio, Kurt, Kurti\'c, Alizadeh, Nyamsuren \\
+4 bits & Small average loss for most methods & Large drops for some models and methods (Qwen2.5-Coder-7B q4 in
+  Alizadeh; QuIP\# in Afrin 2026; AWQ in Kurti\'c) & Afrin 2026, Giagnorio, Kurti\'c, Alizadeh, Kurt \\
+3 and 2 bits & Clear losses; some models stop working & How much depends on the method, the calibration and the
+  model size & Giagnorio, Patodiya, Nyamsuren, Kurt, Vallecillos \\
+Format vs bit-width & The format and its details matter, not only the nominal bits & Few code studies compare
+  formats; none includes EXL2 & Kurt, Afrin 2026, Kurti\'c \\
+Calibration data & Matters little at 8 and 4 bits & Helps at 3 and 2 bits for AQLM and the GGUF imatrix; code
+  against WikiText made little difference for the imatrix in one study & Giagnorio, Patodiya, Wei \\
+Speed and energy & Model size falls with fewer bits & Faster with packed low-bit kernels (llama.cpp, vLLM, int8 on
+  CPU); slower in a generic stack that dequantizes on the fly & Wei, Kurt, Nyamsuren, Kurti\'c vs Vallecillos \\
+Model size & A larger quantized model often matches or beats a smaller full-precision one & Rarely tested at equal
+  memory; never at about 3 bits against 8 bits on a GPU with code & Giagnorio, Nyamsuren, Alizadeh \\
+PPL as a proxy & PPL flags broken files & Formats with equal PPL can differ on tasks & Patodiya, Kurt \\
+Beyond averages & Averages hide which problems change & Few studies look at single problems & Vallecillos, Afrin
+  2026 \\
+Code quality & Static code quality is mostly kept & Melin's low baselines make its quality results hard to read &
+  Afrin 2026, Melin \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Published pass rates by bit-width (percent)}
+\label{tab:numbers}
+\centering\footnotesize
+\rowcolors{2}{}{zebra}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}N{1.75cm} L N{1.2cm} N{1.2cm} N{2.35cm} N{1.55cm} N{1.55cm}@{}}
+\toprule
+\rowcolor{headfill}
+Study & Model and benchmark & 16-bit & 8-bit & 4-bit & 3-bit & 2-bit \\
+\midrule
+Alizadeh 2026 & Qwen2.5-Coder-7B-Instruct, HumanEvalPack code generation (GGUF) & 75.0 & 76.2 & \textbf{61.6} &
+  -- & -- \\
+Patodiya 2026 & Qwen2.5-Coder-3B-Instruct, HumanEval+ (GGUF; plain / imatrix) & -- & -- & 80.5 &
+  \textbf{0.0} / \textbf{46--54} & \textbf{0.0} / \textbf{65--69} \\
+Afrin 2026 & Qwen2.5-Coder-7B-Instruct, BigCodeBench & 41.0 & -- & 41.0 AWQ\newline 41.0 GPTQ\newline 40.0
+  GGUF\newline \textbf{32.0} QuIP\# & -- & -- \\
+Kurti\'c 2025 & Llama-3.1-8B-Instruct, HumanEval+ & 60.7 & 60.0 INT8 & 59.1 GPTQ & -- & -- \\
+Kurti\'c 2025 & Llama-3.1-8B-Instruct, HumanEval & 67.3 & 67.1 INT8 & 67.1 GPTQ\newline 63.0 AWQ & -- & -- \\
+Melin 2026 & Mistral-7B-Instruct, HumanEval+ (AWQ) & 25.6 & \textbf{14.6} & \textbf{14.0} & -- & -- \\
+Giagnorio 2026 & DeepSeek-Coder-7B base, MultiPL-E HumanEval Python (AQLM; random / mixed calibration) & 45.8 &
+  46.2 & 45.2 & 41.1 / 43.7 & \textbf{27.6} / \textbf{35.7} \\
+Vallecillos 2026 & DeepSeek-Coder-6.7B-Instruct, HumanEval-Java, bugs with a plausible patch & 54.9 & -- & 57.9
+  AWQ\newline 65.2 Quanto & -- & \textbf{41.5} AQLM \\
+Kurt 2026 & Llama-3.1-8B-Instruct, GSM8K accuracy (GGUF) & 77.6 & 77.5 & 77.4 & 73.2 & -- \\
+Nyamsuren 2025 & Five 7B code LLMs (mean), Lua tasks (GGUF) & -- & 43.1 & 40.9 & -- & \textbf{26.4} \\
+Wei 2023 & CodeGen-16B, HumanEval & 29.4\textsuperscript{a} & 27.7 & -- & -- & -- \\
+Wei 2023 & CodeGen-2B, HumanEval & 20.9\textsuperscript{a} & -- & 18.5 & -- & -- \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\parbox{\textwidth}{\footnotesize Bold: 5 points or more below the highest-precision value in the same row.
+\textsuperscript{a}\,FP32. Patodiya gives no 16-bit pass rate, so its row is compared with the 4-bit file; its
+ranges cover the WikiText and code imatrix and the Q3\_K\_M and Q3\_K\_L levels (76 to 89 and 106 to 113 of 164
+tasks). Vallecillos-Ruiz gives the share of the 164 tasks with a plausible patch among 10 samples; Wei and Giagnorio sample
+answers, the others decode greedily or near greedily.}
+\end{table}
+
+Only Alizadeh et al., Patodiya and Afrin et al.\ use the Qwen2.5-Coder family, so only their rows can be compared
+directly with the results of this project. Afrin et al.'s BigCodeBench baseline (41.0 for Qwen2.5-Coder-7B) matches
+the official report (41.0~\cite{hui2024qwen25coder}). Alizadeh et al.'s baseline (75.0) is below the official
+HumanEval score of 88.4~\cite{hui2024qwen25coder}, which fits their different prompts and sampling. The other rows
+use different models or tasks, so they can only show trends, not exact matches.
+
+% ---------------------------------------------------------------- 6
+\section{Evaluation and Discussion}
+\label{sec:discussion}
+
+\subsection{What the studies agree on}
+At 8 bits the reviewed studies find almost no loss, whether the model writes
+code~\cite{wei2023greener,giagnorio2025quant,kurtic2025bf16,alizadeh2026cost} or answers general
+questions~\cite{kurt2026llamacpp}. At 4 bits the average loss is small for most methods, which is why Afrin et al.\
+call 4 bits ``the most widely adopted operating point''~\cite{afrin2026confidence}. Averages hide exceptions,
+though. Qwen2.5-Coder-7B loses 13.4 points on code generation at q4 in Alizadeh et al.~\cite{alizadeh2026cost},
+and AWQ loses 4.3 points on HumanEval in Kurti\'c et al.~\cite{kurtic2025bf16}. Below 4 bits the loss becomes
+large, and some models stop working: CodeGemma at Q2\_K~\cite{nyamsuren2024lua}, AQLM and HQQ at 2 and 3 bits in
+program repair~\cite{vallecillos2026apr}, and uncalibrated Qwen2.5-Coder-3B files from Q2\_K to
+Q3\_K\_L~\cite{patodiya2026broken}.
+
+Calibration explains part of this. Code-containing calibration data helps AQLM at 3 and 2
+bits~\cite{giagnorio2025quant}, and an imatrix rescues most of the failing 3B files~\cite{patodiya2026broken}. Both
+fit a general finding outside code: the choice of calibration data changes downstream results more than is often
+assumed~\cite{williams2024calibration}. Finally, in the studies that test it, a larger quantized model matches or
+beats a smaller full-precision model~\cite{giagnorio2025quant,nyamsuren2024lua,alizadeh2026cost}. This agrees with
+the scaling laws of Dettmers and Zettlemoyer for general models, where 4 bits is ``almost universally optimal'' for
+a fixed number of model bits and 3 bits is worse~\cite{dettmers2023kbit}. None of the code comparisons is at
+exactly equal memory on a GPU.
+
+\subsection{Where they disagree, and why}
+The clearest disagreement is about speed and energy. Wei et al.\ found int8 models about 2.8 times faster on a
+laptop CPU~\cite{wei2023greener}. Kurt and Nyamsuren found faster decoding at fewer bits on
+CPUs~\cite{kurt2026llamacpp,nyamsuren2024lua}. Kurti\'c et al.\ found INT4 about 2.5 times faster than BF16 for
+code completion in vLLM on an A6000~\cite{kurtic2025bf16}. In contrast, Vallecillos-Ruiz et al.\ found every
+quantized setting slower and more energy hungry on a GH200~\cite{vallecillos2026apr}. The difference most likely
+comes from the software. The fast results use runtimes with kernels that work on packed low-bit weights. The slow
+results come from the generic transformers stack, which dequantizes weights on the fly; Vallecillos-Ruiz et al.\
+name this as the likely cause themselves.
+
+A second disagreement concerns perplexity. Patodiya shows that perplexity flags every broken file that was
+measured~\cite{patodiya2026broken}, while Kurt shows that formats with the same perplexity can still differ on
+tasks~\cite{kurt2026llamacpp}. Both can be true: perplexity separates broken files from working ones, but it does
+not rank working files well.
+
+\subsection{Common weaknesses}
+Five weaknesses appear again and again.
+\begin{enumerate}
+  \item \textbf{Consumer GPUs are rare.} Three of the ten use
+        one~\cite{alizadeh2026cost,melin2026peril,patodiya2026broken}, and none compares speed across formats and
+        bit-widths on it. Alizadeh et al.\ run full-precision models only on an A100, Melin et al.\ report no
+        speed, and Patodiya checks whether files work.
+  \item \textbf{Third-party files.} Several studies download pre-quantized
+        files~\cite{afrin2026confidence,nyamsuren2024lua,alizadeh2026cost,vallecillos2026apr}. Their recipes and
+        calibration data are unknown and differ between methods. Patodiya shows that such files can be exact
+        copies of a recipe and still not work~\cite{patodiya2026broken}, and Egashira et al.\ show that they can
+        even be malicious~\cite{egashira2025gguf}.
+  \item \textbf{Narrow designs.} Most studies test one method or at most two bit-widths. Only Giagnorio et al.\
+        and Patodiya test calibration below 4 bits, for AQLM and for the GGUF imatrix.
+  \item \textbf{Weak statistics and weak tests.} Half of the ten use no paired test for the quantization effect.
+        Some benchmarks are small (McEval has 42 to 53 tasks per language, so one task moves pass@1 by about 2
+        points). Only three studies use the stricter EvalPlus
+        tests~\cite{liu2023evalplus,kurtic2025bf16,melin2026peril,patodiya2026broken}.
+  \item \textbf{Baselines.} Wei et al.\ compare against FP32, which makes savings look larger. Nyamsuren has no
+        full-precision baseline for the quantized models. Melin et al.'s full-precision scores are far below
+        published values.
+\end{enumerate}
+
+\subsection{From the literature to the project design}
+Table~\ref{tab:lessons} lists the lessons that shaped the design of Project \#32.
+
+\begin{table}[!htbp]
+\caption{Lessons from the literature and how the project uses them}
+\label{tab:lessons}
+\centering\footnotesize
+\rowcolors{2}{}{zebra}
+\begin{tabularx}{\textwidth}{@{}L N{2.7cm} L@{}}
+\toprule
+\rowcolor{headfill}
+Lesson & Source & Design choice in the project \\
+\midrule
+Speed depends on the runtime and the hardware & Vallecillos, Kurti\'c, Wei & Measure on the target laptop GPU;
+  compare speed only within one runtime; compare decoding speed with the bandwidth limit \\
+Full-precision baselines can be far off & Melin & Match the published FP16 scores before trusting any quantized
+  number \\
+Third-party files hide their recipe, can fail and can be unsafe & Afrin 2026, Alizadeh, Patodiya,
+  Egashira~\cite{egashira2025gguf} & Make every GGUF, AWQ and EXL2 file from the official checkpoint; hash every
+  file \\
+Uncalibrated low-bit files of small models can fail completely & Patodiya & Build imatrix variants at low bits;
+  check KL divergence and PPL of every file before benchmarking \\
+Averages hide per-problem changes; small benchmarks are noisy & Vallecillos, Afrin 2026, Giagnorio & Paired
+  McNemar tests with Holm correction and bootstrap intervals; a failure taxonomy per level \\
+PPL catches broken files but does not rank working ones & Patodiya, Kurt & Report KL divergence and perplexity
+  together with pass@1 \\
+Code calibration may help at low bits & Giagnorio, Patodiya, Williams~\cite{williams2024calibration} & Compare
+  code and WikiText calibration for imatrix, EXL2 and AWQ \\
+Weak tests overestimate correctness & EvalPlus~\cite{liu2023evalplus}, Kurti\'c & HumanEval+ and MBPP+, plus
+  BigCodeBench for comparison with Afrin 2026 \\
+Generated code may import invented or unsafe packages & Haque~\cite{haque2025secure} & AST filter with an import
+  allowlist, an OPA policy and a Docker sandbox without network \\
+A larger model at low precision may beat a smaller one & Giagnorio, Nyamsuren, Alizadeh,
+  Dettmers~\cite{dettmers2023kbit} & An equal-memory comparison: 14B at about 3 bits against 7B at 8 bits \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------- 7
+\section{Research Gap and How the Project Addresses It}
+\label{sec:gap}
+
+Table~\ref{tab:coverage} shows what the reviewed studies cover. Consumer
+GPUs~\cite{alizadeh2026cost,melin2026peril,patodiya2026broken} and the EvalPlus
+tests~\cite{kurtic2025bf16,melin2026peril,patodiya2026broken} are no longer missing. The failure of uncalibrated
+low-bit Qwen2.5-Coder-3B files and their rescue by an imatrix are also already reported~\cite{patodiya2026broken}.
+What none of the reviewed studies does is the following:
+\begin{enumerate}[label=(\alph*)]
+  \item compare GGUF with and without imatrix, AWQ and EXL2 made from the same checkpoint, across the ladder from
+        8 to about 2 bits;
+  \item measure speed and memory for each format on one consumer GPU, within each runtime, next to accuracy;
+  \item test the calibration domain (code against general text) for the imatrix and EXL2 on code tasks;
+  \item compare a larger model at about 3 bits with a smaller model at 8 bits at equal memory, with code scored by
+        tests;
+  \item test whether prompting strategies recover part of the low-bit loss.
+\end{enumerate}
+No peer-reviewed study of EXL2 was found at all. The only comparison of EXL2 with GGUF and AWQ that was found is a
+2023 blog post, which measures perplexity, memory and speed on Llama-2-13B but no code
+tasks~\cite{oobabooga2023compare}. The closest work on prompting asks whether in-context learning and
+chain-of-thought survive quantization, not whether they recover the loss~\cite{liu2024emergent}. These statements are limited to what our search found. Project \#32 is designed to address these points:
+\begin{itemize}
+  \item \textbf{RQ1 Accuracy:} the full ladder for Qwen2.5-Coder 3B, 7B and 14B on HumanEval+, MBPP+ and
+        BigCodeBench, with paired tests.
+  \item \textbf{RQ2 Efficiency:} peak VRAM, time to first token and decoding speed on an RTX 4080 Laptop GPU,
+        within each runtime.
+  \item \textbf{RQ3 Format and calibration:} GGUF k-quants with and without imatrix, AWQ and EXL2 at equal bit
+        budgets, with code and WikiText calibration.
+  \item \textbf{RQ4 Equal memory:} 14B at about 3 bits against 7B at 8 bits on the same GPU.
+  \item \textbf{RQ5 Prompting:} whether few-shot or chain-of-thought prompts recover part of the low-bit loss.
+\end{itemize}
+
+The project also has clear limits, which Table~\ref{tab:coverage} shows. It uses one model family, Python tasks
+only, one laptop GPU with a fixed power limit and greedy decoding with one answer per task. It does not measure
+energy, and HumanEval and MBPP may be part of the models' training data, so absolute scores may be inflated even
+though the comparisons between levels stay valid.
+
+% ---------------------------------------------------------------- 8
+\section{Conclusion}
+
+The ten studies agree that 8 bits keeps accuracy and that 4 bits usually costs little on average, with clear
+exceptions for some models and methods. Below 4 bits the method, the calibration data and the model size decide
+how much is lost, and small models can stop working without calibration. The studies disagree on speed, and the
+disagreement follows the runtime and the hardware. Consumer GPUs and the stricter EvalPlus tests appear in a few
+recent studies, but none of them compares GGUF, AWQ and EXL2 from one checkpoint across bit-widths with speed
+measured on the same GPU. That gap, together with the calibration, equal-memory and prompting questions, defines
+the research questions of Project \#32.
+
+\medskip
+\noindent\textbf{Use of AI assistance.} I used AI assistants as a learning aid and an advisor for this review: to
+help search for papers, explain methods and papers, and give feedback on my drafts. The selection, the evaluation
+and the final text are my own, and I am responsible for them.
+
+% ---------------------------------------------------------------- references
+\FloatBarrier
+\footnotesize\setlength{\parskip}{0pt}
+\bibliographystyle{ieeetr}
+\bibliography{refs}
+
+\end{document}

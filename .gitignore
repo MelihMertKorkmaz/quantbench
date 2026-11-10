@@ -1,0 +1,41 @@
+# third-party code fetched by scripts/fetch_third_party.py (not redistributed)
+third_party/
+
+# environments and tools (rebuilt from requirements*.txt and docs/environment.md)
+.venv*/
+tools/
+
+# models and scratch (released separately with SHA256 sums)
+models/
+work/
+
+# downloaded raw datasets (rebuilt by the calibration scripts)
+data/raw/
+
+# large per-config outputs (released with the weights)
+results/eval/
+results/raw/
+
+# papers (copyright); the review, notes and README stay
+literature/papers/*.pdf
+literature/related/*.pdf
+
+# Python and test caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# editor and local tooling
+*.aux
+*.log.tmp
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+literature/review/*.log
+*.blg
+*.out
+
+# document PDFs (built from the LaTeX sources)
+literature/review/*.pdf

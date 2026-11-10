@@ -1,0 +1,8 @@
+Load from ground-truth from /cache/evalplus/8ed02f613a22a70060df99fb7ca96dde.pkl
+Reading samples...
+0it [00:00, ?it/s]20it [00:00, 472.33it/s]
+  0%|          | 0/20 [00:00<?, ?it/s] 45%|████▌     | 9/20 [00:00<00:00, 47.39it/s] 80%|████████  | 16/20 [00:00<00:00, 35.52it/s]100%|██████████| 20/20 [00:03<00:00,  4.17it/s]100%|██████████| 20/20 [00:03<00:00,  5.94it/s]
+humaneval (base tests)
+pass@1:	1.000
+humaneval+ (base + extra tests)
+pass@1:	1.000

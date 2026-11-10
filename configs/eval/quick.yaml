@@ -1,0 +1,6 @@
+# run_test.py --quick: one small, fast model for the reproducibility check.
+protocol: qwen_eval
+size: 3b
+suite: core
+models:
+  - artifact: qwc3b-gguf-Q4_K_M-nocal

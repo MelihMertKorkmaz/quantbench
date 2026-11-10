@@ -1,0 +1,77 @@
+{
+  "name": "wiki_v1",
+  "created": "2026-10-25T03:13:50+03:00",
+  "seed": 42,
+  "format": "plain text, no special tokens",
+  "instruct_template": "### Instruction\n{instruction}\n\n### Response\n{response}",
+  "doc_separator": "\n\n",
+  "target_tokens": 262144,
+  "mix_target": {
+    "wiki": 1.0
+  },
+  "mix_realized": {
+    "awq": {
+      "wiki": 1.0
+    },
+    "exl2_measure": {
+      "wiki": 1.0
+    },
+    "exl2": {
+      "wiki": 1.0
+    },
+    "imatrix": {
+      "wiki": 1.0
+    }
+  },
+  "tool_prefix_tokens": {
+    "awq": 131072,
+    "exl2_measure": 32768,
+    "exl2": 204800,
+    "imatrix": 262144
+  },
+  "tokenizer": {
+    "path": "models/hf/Qwen2.5-Coder-14B-Instruct/tokenizer.json",
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "sources": {
+    "wiki": {
+      "repo": "Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "license": "cc-by-sa-3.0",
+      "file": "wikitext/wikitext-2-raw-v1/train-00000-of-00001.parquet"
+    }
+  },
+  "pycode_filter": null,
+  "pool_sizes": {
+    "wiki": 629
+  },
+  "decontamination": {
+    "humaneval_plus": {
+      "version": "v0.1.9",
+      "problems": 164
+    },
+    "mbpp_plus": {
+      "version": "v0.1.0",
+      "problems": 399
+    },
+    "fields": "HumanEval+: prompt, canonical_solution, test; MBPP+: prompt, canonical_solution, assertion",
+    "ngram_words": 10,
+    "n_bench_ngrams": 36359,
+    "per_source": {
+      "wiki": {
+        "examined": 62,
+        "dropped": 0,
+        "taken": 62,
+        "tokens": 267585
+      }
+    }
+  },
+  "n_tokens": 262144,
+  "n_rows": 61,
+  "n_awq_blocks": 512,
+  "files": {
+    "calib.txt": "60fd1654a91e5d99ffd2d7b149de487c7a26df04586b04fae8ccea1003313044",
+    "calib.parquet": "aeda4ee6979ebc277674d2c4fc0d431bb9fdcb7b3037d98a0cb5a62add5f2b8d",
+    "calib_awq.jsonl": "124bc67e89b1fee1406c1cf58a561c4d012bba44dff2c47dc2e44c1baa5a6a6d"
+  }
+}

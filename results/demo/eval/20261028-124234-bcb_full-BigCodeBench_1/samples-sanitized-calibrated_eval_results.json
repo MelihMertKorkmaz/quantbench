@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-28 09:42",
+  "eval": {
+    "BigCodeBench/1": [
+      {
+        "task_id": "BigCodeBench/1",
+        "solution": "import collections\nimport random\nimport string\ndef task_func(length=100):\n\n    pass\nimport collections\nimport random\nimport string\ndef task_func(length=100):\n    if length < 0:\n        raise ValueError(\"Length cannot be negative\")\n    \n    # Generate a random string of the specified length\n    random_string = ''.join(random.choices(string.ascii_letters, k=length))\n    \n    # Count the occurrence of each character in the string\n    char_count = collections.Counter(random_string)\n    \n    return dict(char_count)",
+        "status": "pass",
+        "details": {}
+      }
+    ]
+  }
+}

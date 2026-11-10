@@ -1,0 +1,465 @@
+=== 7b 2026-10-28T16:34:52+03:00
+[qwc7b-gguf-Q8_0-nocal] 8/8  0.6 min  eta 0.0 min
+qwc7b-gguf-Q8_0-nocal                      humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   45.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q8_0-nocal                      humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   45.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q8_0-nocal                      humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   45.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q8_0-nocal                      humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   45.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q8_0-nocal                      mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   45.9  blocked 0  {'passed': 2}
+qwc7b-gguf-Q8_0-nocal                      mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   45.9  blocked 0  {'passed': 2}
+qwc7b-gguf-Q8_0-nocal                      mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   45.9  blocked 0  {'passed': 2}
+qwc7b-gguf-Q8_0-nocal                      mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   45.9  blocked 0  {'passed': 2}
+qwc7b-gguf-Q8_0-nocal                      bcb_full  primary   sanitized n=  2  base 100.0  plus 100.0  tps   45.9  blocked 0  {'passed': 2}
+qwc7b-gguf-Q8_0-nocal                      bcb_hard  primary   sanitized n=  2  base   0.0  plus   0.0  tps   45.9  blocked 0  {'runtime': 1, 'wrong_output': 1}
+[qwc7b-gguf-Q6_K-nocal] 4/4  0.2 min  eta 0.0 min
+qwc7b-gguf-Q6_K-nocal                      humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   58.2  blocked 0  {'passed': 2}
+qwc7b-gguf-Q6_K-nocal                      humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   58.2  blocked 0  {'passed': 2}
+qwc7b-gguf-Q6_K-nocal                      humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   58.2  blocked 0  {'passed': 2}
+qwc7b-gguf-Q6_K-nocal                      humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   58.2  blocked 0  {'passed': 2}
+qwc7b-gguf-Q6_K-nocal                      mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   57.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q6_K-nocal                      mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   57.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q6_K-nocal                      mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   57.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q6_K-nocal                      mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   57.6  blocked 0  {'passed': 2}
+[qwc7b-gguf-Q5_K_M-nocal] 4/4  0.2 min  eta 0.0 min
+qwc7b-gguf-Q5_K_M-nocal                    humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   64.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q5_K_M-nocal                    humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   64.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q5_K_M-nocal                    humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   64.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q5_K_M-nocal                    humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   64.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q5_K_M-nocal                    mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   65.7  blocked 0  {'passed': 2}
+qwc7b-gguf-Q5_K_M-nocal                    mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   65.7  blocked 0  {'passed': 2}
+qwc7b-gguf-Q5_K_M-nocal                    mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   65.7  blocked 0  {'passed': 2}
+qwc7b-gguf-Q5_K_M-nocal                    mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   65.7  blocked 0  {'passed': 2}
+[qwc7b-gguf-Q4_K_M-nocal] 8/8  0.4 min  eta 0.0 min
+qwc7b-gguf-Q4_K_M-nocal                    humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   72.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q4_K_M-nocal                    humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   72.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q4_K_M-nocal                    humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   72.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q4_K_M-nocal                    humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   72.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q4_K_M-nocal                    mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   73.7  blocked 0  {'passed': 2}
+qwc7b-gguf-Q4_K_M-nocal                    mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   73.7  blocked 0  {'passed': 2}
+qwc7b-gguf-Q4_K_M-nocal                    mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   73.7  blocked 0  {'passed': 2}
+qwc7b-gguf-Q4_K_M-nocal                    mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   73.7  blocked 0  {'passed': 2}
+qwc7b-gguf-Q4_K_M-nocal                    bcb_full  primary   sanitized n=  2  base 100.0  plus 100.0  tps   74.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q4_K_M-nocal                    bcb_hard  primary   sanitized n=  2  base   0.0  plus   0.0  tps   72.9  blocked 0  {'runtime': 1, 'wrong_output': 1}
+[qwc7b-gguf-Q3_K_M-nocal] 4/4  0.2 min  eta 0.0 min
+qwc7b-gguf-Q3_K_M-nocal                    humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   79.8  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-nocal                    humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   79.8  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-nocal                    humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   79.8  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-nocal                    humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   79.8  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-nocal                    mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   79.7  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-nocal                    mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   79.7  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-nocal                    mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   79.7  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-nocal                    mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   79.7  blocked 0  {'passed': 2}
+[qwc7b-gguf-Q3_K_M-im-code_v1] 8/8  0.3 min  eta 0.0 min
+qwc7b-gguf-Q3_K_M-im-code_v1               humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   80.1  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-code_v1               humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   80.1  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-code_v1               humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   80.1  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-code_v1               humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   80.1  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-code_v1               mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   79.5  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-code_v1               mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   79.5  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-code_v1               mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   79.5  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-code_v1               mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   79.5  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-code_v1               bcb_full  primary   sanitized n=  2  base 100.0  plus 100.0  tps   80.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-code_v1               bcb_hard  primary   sanitized n=  2  base   0.0  plus   0.0  tps   79.5  blocked 0  {'runtime': 1, 'wrong_output': 1}
+[qwc7b-gguf-Q3_K_M-im-wiki_v1] 4/4  0.2 min  eta 0.0 min
+qwc7b-gguf-Q3_K_M-im-wiki_v1               humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   80.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-wiki_v1               humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   80.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-wiki_v1               humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   80.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-wiki_v1               humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   80.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-wiki_v1               mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   81.2  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-wiki_v1               mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   81.2  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-wiki_v1               mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   81.2  blocked 0  {'passed': 2}
+qwc7b-gguf-Q3_K_M-im-wiki_v1               mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   81.2  blocked 0  {'passed': 2}
+[qwc7b-gguf-Q2_K-nocal] 4/4  0.1 min  eta 0.0 min
+qwc7b-gguf-Q2_K-nocal                      humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  100.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-nocal                      humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  100.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-nocal                      humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  100.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-nocal                      humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  100.0  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-nocal                      mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  102.3  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-nocal                      mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  102.3  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-nocal                      mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  102.3  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-nocal                      mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  102.3  blocked 0  {'passed': 2}
+[qwc7b-gguf-Q2_K-im-code_v1] 8/8  0.3 min  eta 0.0 min
+qwc7b-gguf-Q2_K-im-code_v1                 humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   99.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-im-code_v1                 humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   99.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-im-code_v1                 humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   99.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-im-code_v1                 humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   99.6  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-im-code_v1                 mbpp      primary   sanitized n=  2  base  50.0  plus  50.0  tps  100.5  blocked 0  {'passed': 1, 'wrong_output': 1}
+qwc7b-gguf-Q2_K-im-code_v1                 mbpp      primary   raw       n=  2  base  50.0  plus  50.0  tps  100.5  blocked 0  {'passed': 1, 'wrong_output': 1}
+qwc7b-gguf-Q2_K-im-code_v1                 mbpp      secondary sanitized n=  2  base  50.0  plus  50.0  tps  100.5  blocked 0  {'passed': 1, 'wrong_output': 1}
+qwc7b-gguf-Q2_K-im-code_v1                 mbpp      secondary raw       n=  2  base  50.0  plus  50.0  tps  100.5  blocked 0  {'passed': 1, 'wrong_output': 1}
+qwc7b-gguf-Q2_K-im-code_v1                 bcb_full  primary   sanitized n=  2  base 100.0  plus 100.0  tps  101.1  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-im-code_v1                 bcb_hard  primary   sanitized n=  2  base   0.0  plus   0.0  tps   98.5  blocked 0  {'runtime': 2}
+[qwc7b-gguf-Q2_K-im-wiki_v1] 4/4  0.1 min  eta 0.0 min
+qwc7b-gguf-Q2_K-im-wiki_v1                 humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   99.8  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-im-wiki_v1                 humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   99.8  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-im-wiki_v1                 humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   99.8  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-im-wiki_v1                 humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   99.8  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-im-wiki_v1                 mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  102.1  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-im-wiki_v1                 mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  102.1  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-im-wiki_v1                 mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  102.1  blocked 0  {'passed': 2}
+qwc7b-gguf-Q2_K-im-wiki_v1                 mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  102.1  blocked 0  {'passed': 2}
+[qwc7b-exl2-8.0bpw-code_v1] 4/4  0.3 min  eta 0.0 min
+qwc7b-exl2-8.0bpw-code_v1                  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   46.0  blocked 0  {'passed': 2}
+qwc7b-exl2-8.0bpw-code_v1                  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   46.0  blocked 0  {'passed': 2}
+qwc7b-exl2-8.0bpw-code_v1                  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   46.0  blocked 0  {'passed': 2}
+qwc7b-exl2-8.0bpw-code_v1                  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   46.0  blocked 0  {'passed': 2}
+qwc7b-exl2-8.0bpw-code_v1                  mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   47.0  blocked 0  {'passed': 2}
+qwc7b-exl2-8.0bpw-code_v1                  mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   47.0  blocked 0  {'passed': 2}
+qwc7b-exl2-8.0bpw-code_v1                  mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   47.0  blocked 0  {'passed': 2}
+qwc7b-exl2-8.0bpw-code_v1                  mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   47.0  blocked 0  {'passed': 2}
+[qwc7b-exl2-6.0bpw-code_v1] 4/4  0.3 min  eta 0.0 min
+qwc7b-exl2-6.0bpw-code_v1                  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   57.8  blocked 0  {'passed': 2}
+qwc7b-exl2-6.0bpw-code_v1                  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   57.8  blocked 0  {'passed': 2}
+qwc7b-exl2-6.0bpw-code_v1                  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   57.8  blocked 0  {'passed': 2}
+qwc7b-exl2-6.0bpw-code_v1                  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   57.8  blocked 0  {'passed': 2}
+qwc7b-exl2-6.0bpw-code_v1                  mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   59.8  blocked 0  {'passed': 2}
+qwc7b-exl2-6.0bpw-code_v1                  mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   59.8  blocked 0  {'passed': 2}
+qwc7b-exl2-6.0bpw-code_v1                  mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   59.8  blocked 0  {'passed': 2}
+qwc7b-exl2-6.0bpw-code_v1                  mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   59.8  blocked 0  {'passed': 2}
+[qwc7b-exl2-4.0bpw-code_v1] 8/8  0.4 min  eta 0.0 min
+qwc7b-exl2-4.0bpw-code_v1                  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   75.3  blocked 0  {'passed': 2}
+qwc7b-exl2-4.0bpw-code_v1                  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   75.3  blocked 0  {'passed': 2}
+qwc7b-exl2-4.0bpw-code_v1                  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   75.3  blocked 0  {'passed': 2}
+qwc7b-exl2-4.0bpw-code_v1                  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   75.3  blocked 0  {'passed': 2}
+qwc7b-exl2-4.0bpw-code_v1                  mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   77.8  blocked 0  {'passed': 2}
+qwc7b-exl2-4.0bpw-code_v1                  mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   77.8  blocked 0  {'passed': 2}
+qwc7b-exl2-4.0bpw-code_v1                  mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   77.8  blocked 0  {'passed': 2}
+qwc7b-exl2-4.0bpw-code_v1                  mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   77.8  blocked 0  {'passed': 2}
+qwc7b-exl2-4.0bpw-code_v1                  bcb_full  primary   sanitized n=  2  base 100.0  plus 100.0  tps   77.5  blocked 0  {'passed': 2}
+qwc7b-exl2-4.0bpw-code_v1                  bcb_hard  primary   sanitized n=  2  base   0.0  plus   0.0  tps   72.9  blocked 0  {'wrong_output': 2}
+[qwc7b-exl2-3.0bpw-code_v1] 4/4  0.2 min  eta 0.0 min
+qwc7b-exl2-3.0bpw-code_v1                  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   90.2  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-code_v1                  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   90.2  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-code_v1                  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   90.2  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-code_v1                  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   90.2  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-code_v1                  mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   96.2  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-code_v1                  mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   96.2  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-code_v1                  mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   96.2  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-code_v1                  mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   96.2  blocked 0  {'passed': 2}
+[qwc7b-exl2-3.0bpw-wiki_v1] 4/4  0.2 min  eta 0.0 min
+qwc7b-exl2-3.0bpw-wiki_v1                  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   90.6  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-wiki_v1                  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   90.6  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-wiki_v1                  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   90.6  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-wiki_v1                  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   90.6  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-wiki_v1                  mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   96.6  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-wiki_v1                  mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   96.6  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-wiki_v1                  mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   96.6  blocked 0  {'passed': 2}
+qwc7b-exl2-3.0bpw-wiki_v1                  mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   96.6  blocked 0  {'passed': 2}
+[qwc7b-exl2-2.5bpw-code_v1] 4/4  0.2 min  eta 0.0 min
+qwc7b-exl2-2.5bpw-code_v1                  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  101.5  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-code_v1                  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  101.5  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-code_v1                  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  101.5  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-code_v1                  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  101.5  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-code_v1                  mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  110.2  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-code_v1                  mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  110.2  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-code_v1                  mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  110.2  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-code_v1                  mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  110.2  blocked 0  {'passed': 2}
+[qwc7b-exl2-2.5bpw-wiki_v1] 4/4  0.2 min  eta 0.0 min
+qwc7b-exl2-2.5bpw-wiki_v1                  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  101.4  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-wiki_v1                  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  101.4  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-wiki_v1                  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  101.4  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-wiki_v1                  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  101.4  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-wiki_v1                  mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  108.1  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-wiki_v1                  mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  108.1  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-wiki_v1                  mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  108.1  blocked 0  {'passed': 2}
+qwc7b-exl2-2.5bpw-wiki_v1                  mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  108.1  blocked 0  {'passed': 2}
+[qwc7b-awq-w4g128-code_v1] 8/8  0.6 min  eta 0.0 min
+qwc7b-awq-w4g128-code_v1                   humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   74.7  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-code_v1                   humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   74.7  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-code_v1                   humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   74.7  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-code_v1                   humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   74.7  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-code_v1                   mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   74.5  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-code_v1                   mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   74.5  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-code_v1                   mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   74.5  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-code_v1                   mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   74.5  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-code_v1                   bcb_full  primary   sanitized n=  2  base 100.0  plus 100.0  tps   75.4  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-code_v1                   bcb_hard  primary   sanitized n=  2  base   0.0  plus   0.0  tps   75.1  blocked 0  {'runtime': 1, 'wrong_output': 1}
+[qwc7b-awq-w4g128-wiki_v1] 4/4  0.5 min  eta 0.0 min
+qwc7b-awq-w4g128-wiki_v1                   humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   74.3  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-wiki_v1                   humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   74.3  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-wiki_v1                   humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   74.3  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-wiki_v1                   humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   74.3  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-wiki_v1                   mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   75.2  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-wiki_v1                   mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   75.2  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-wiki_v1                   mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   75.2  blocked 0  {'passed': 2}
+qwc7b-awq-w4g128-wiki_v1                   mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   75.2  blocked 0  {'passed': 2}
+=== 3b 2026-10-28T16:43:43+03:00
+[qwc3b-gguf-BF16-nocal] 8/8  0.6 min  eta 0.0 min
+qwc3b-gguf-BF16-nocal                      humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   57.0  blocked 0  {'passed': 2}
+qwc3b-gguf-BF16-nocal                      humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   57.0  blocked 0  {'passed': 2}
+qwc3b-gguf-BF16-nocal                      humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   57.0  blocked 0  {'passed': 2}
+qwc3b-gguf-BF16-nocal                      humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   57.0  blocked 0  {'passed': 2}
+qwc3b-gguf-BF16-nocal                      mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   58.1  blocked 0  {'passed': 2}
+qwc3b-gguf-BF16-nocal                      mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   58.1  blocked 0  {'passed': 2}
+qwc3b-gguf-BF16-nocal                      mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   58.1  blocked 0  {'passed': 2}
+qwc3b-gguf-BF16-nocal                      mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   58.1  blocked 0  {'passed': 2}
+qwc3b-gguf-BF16-nocal                      bcb_full  primary   sanitized n=  2  base 100.0  plus 100.0  tps   57.0  blocked 0  {'passed': 2}
+qwc3b-gguf-BF16-nocal                      bcb_hard  primary   sanitized n=  2  base   0.0  plus   0.0  tps   56.9  blocked 0  {'runtime': 1, 'wrong_output': 1}
+[qwc3b-gguf-Q8_0-nocal] 4/4  0.1 min  eta 0.0 min
+qwc3b-gguf-Q8_0-nocal                      humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   95.7  blocked 0  {'passed': 2}
+qwc3b-gguf-Q8_0-nocal                      humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   95.7  blocked 0  {'passed': 2}
+qwc3b-gguf-Q8_0-nocal                      humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   95.7  blocked 0  {'passed': 2}
+qwc3b-gguf-Q8_0-nocal                      humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   95.7  blocked 0  {'passed': 2}
+qwc3b-gguf-Q8_0-nocal                      mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   96.0  blocked 0  {'passed': 2}
+qwc3b-gguf-Q8_0-nocal                      mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   96.0  blocked 0  {'passed': 2}
+qwc3b-gguf-Q8_0-nocal                      mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   96.0  blocked 0  {'passed': 2}
+qwc3b-gguf-Q8_0-nocal                      mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   96.0  blocked 0  {'passed': 2}
+[qwc3b-gguf-Q6_K-nocal] 4/4  0.1 min  eta 0.0 min
+qwc3b-gguf-Q6_K-nocal                      humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  116.2  blocked 0  {'passed': 2}
+qwc3b-gguf-Q6_K-nocal                      humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  116.2  blocked 0  {'passed': 2}
+qwc3b-gguf-Q6_K-nocal                      humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  116.2  blocked 0  {'passed': 2}
+qwc3b-gguf-Q6_K-nocal                      humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  116.2  blocked 0  {'passed': 2}
+qwc3b-gguf-Q6_K-nocal                      mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  115.9  blocked 0  {'passed': 2}
+qwc3b-gguf-Q6_K-nocal                      mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  115.9  blocked 0  {'passed': 2}
+qwc3b-gguf-Q6_K-nocal                      mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  115.9  blocked 0  {'passed': 2}
+qwc3b-gguf-Q6_K-nocal                      mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  115.9  blocked 0  {'passed': 2}
+[qwc3b-gguf-Q5_K_M-nocal] 4/4  0.1 min  eta 0.0 min
+qwc3b-gguf-Q5_K_M-nocal                    humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  128.0  blocked 0  {'passed': 2}
+qwc3b-gguf-Q5_K_M-nocal                    humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  128.0  blocked 0  {'passed': 2}
+qwc3b-gguf-Q5_K_M-nocal                    humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  128.0  blocked 0  {'passed': 2}
+qwc3b-gguf-Q5_K_M-nocal                    humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  128.0  blocked 0  {'passed': 2}
+qwc3b-gguf-Q5_K_M-nocal                    mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  126.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q5_K_M-nocal                    mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  126.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q5_K_M-nocal                    mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  126.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q5_K_M-nocal                    mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  126.5  blocked 0  {'passed': 2}
+[qwc3b-gguf-Q4_K_M-nocal] 8/8  0.2 min  eta 0.0 min
+qwc3b-gguf-Q4_K_M-nocal                    humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  141.0  blocked 0  {'passed': 2}
+qwc3b-gguf-Q4_K_M-nocal                    humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  141.0  blocked 0  {'passed': 2}
+qwc3b-gguf-Q4_K_M-nocal                    humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  141.0  blocked 0  {'passed': 2}
+qwc3b-gguf-Q4_K_M-nocal                    humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  141.0  blocked 0  {'passed': 2}
+qwc3b-gguf-Q4_K_M-nocal                    mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  146.8  blocked 0  {'passed': 2}
+qwc3b-gguf-Q4_K_M-nocal                    mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  146.8  blocked 0  {'passed': 2}
+qwc3b-gguf-Q4_K_M-nocal                    mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  146.8  blocked 0  {'passed': 2}
+qwc3b-gguf-Q4_K_M-nocal                    mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  146.8  blocked 0  {'passed': 2}
+qwc3b-gguf-Q4_K_M-nocal                    bcb_full  primary   sanitized n=  2  base 100.0  plus 100.0  tps  140.8  blocked 0  {'passed': 2}
+qwc3b-gguf-Q4_K_M-nocal                    bcb_hard  primary   sanitized n=  2  base   0.0  plus   0.0  tps  141.5  blocked 0  {'runtime': 1, 'wrong_output': 1}
+[qwc3b-gguf-Q3_K_M-nocal] 4/4  0.0 min  eta 0.0 min
+qwc3b-gguf-Q3_K_M-nocal                    humaneval primary   sanitized n=  2  base   0.0  plus   0.0  tps  130.8  blocked 0  {'empty': 2}
+qwc3b-gguf-Q3_K_M-nocal                    humaneval primary   raw       n=  2  base   0.0  plus   0.0  tps  130.8  blocked 0  {'empty': 2}
+qwc3b-gguf-Q3_K_M-nocal                    humaneval secondary sanitized n=  2  base   0.0  plus   0.0  tps  130.8  blocked 0  {'empty': 2}
+qwc3b-gguf-Q3_K_M-nocal                    humaneval secondary raw       n=  2  base   0.0  plus   0.0  tps  130.8  blocked 0  {'empty': 2}
+qwc3b-gguf-Q3_K_M-nocal                    mbpp      primary   sanitized n=  2  base   0.0  plus   0.0  tps  152.9  blocked 0  {'empty': 2}
+qwc3b-gguf-Q3_K_M-nocal                    mbpp      primary   raw       n=  2  base   0.0  plus   0.0  tps  152.9  blocked 0  {'empty': 2}
+qwc3b-gguf-Q3_K_M-nocal                    mbpp      secondary sanitized n=  2  base   0.0  plus   0.0  tps  152.9  blocked 0  {'empty': 2}
+qwc3b-gguf-Q3_K_M-nocal                    mbpp      secondary raw       n=  2  base   0.0  plus   0.0  tps  152.9  blocked 0  {'empty': 2}
+[qwc3b-gguf-Q3_K_M-im-code_v1] 4/4  0.1 min  eta 0.0 min
+qwc3b-gguf-Q3_K_M-im-code_v1               humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  144.1  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-im-code_v1               humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  144.1  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-im-code_v1               humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  144.1  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-im-code_v1               humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  144.1  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-im-code_v1               mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  146.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-im-code_v1               mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  146.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-im-code_v1               mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  146.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-im-code_v1               mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  146.5  blocked 0  {'passed': 2}
+[qwc3b-gguf-Q3_K_M-g1q8-nocal] 4/4  0.1 min  eta 0.0 min
+qwc3b-gguf-Q3_K_M-g1q8-nocal               humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  142.1  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-nocal               humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  142.1  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-nocal               humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  142.1  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-nocal               humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  142.1  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-nocal               mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  142.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-nocal               mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  142.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-nocal               mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  142.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-nocal               mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  142.5  blocked 0  {'passed': 2}
+[qwc3b-gguf-Q3_K_M-g1q8-im-code_v1] 4/4  0.1 min  eta 0.0 min
+qwc3b-gguf-Q3_K_M-g1q8-im-code_v1          humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  142.9  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-im-code_v1          humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  142.9  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-im-code_v1          humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  142.9  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-im-code_v1          humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  142.9  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-im-code_v1          mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  146.4  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-im-code_v1          mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  146.4  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-im-code_v1          mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  146.4  blocked 0  {'passed': 2}
+qwc3b-gguf-Q3_K_M-g1q8-im-code_v1          mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  146.4  blocked 0  {'passed': 2}
+[qwc3b-gguf-Q2_K-nocal] 4/4  0.8 min  eta 0.0 min
+qwc3b-gguf-Q2_K-nocal                      humaneval primary   sanitized n=  2  base   0.0  plus   0.0  tps  168.2  blocked 0  {'empty': 2}
+qwc3b-gguf-Q2_K-nocal                      humaneval primary   raw       n=  2  base   0.0  plus   0.0  tps  168.2  blocked 0  {'empty': 2}
+qwc3b-gguf-Q2_K-nocal                      humaneval secondary sanitized n=  2  base   0.0  plus   0.0  tps  168.2  blocked 0  {'empty': 2}
+qwc3b-gguf-Q2_K-nocal                      humaneval secondary raw       n=  2  base   0.0  plus   0.0  tps  168.2  blocked 0  {'empty': 2}
+qwc3b-gguf-Q2_K-nocal                      mbpp      primary   sanitized n=  2  base   0.0  plus   0.0  tps  168.7  blocked 0  {'empty': 2}
+qwc3b-gguf-Q2_K-nocal                      mbpp      primary   raw       n=  2  base   0.0  plus   0.0  tps  168.7  blocked 0  {'empty': 2}
+qwc3b-gguf-Q2_K-nocal                      mbpp      secondary sanitized n=  2  base   0.0  plus   0.0  tps  168.7  blocked 0  {'empty': 2}
+qwc3b-gguf-Q2_K-nocal                      mbpp      secondary raw       n=  2  base   0.0  plus   0.0  tps  168.7  blocked 0  {'empty': 2}
+[qwc3b-gguf-Q2_K-im-code_v1] 4/4  0.1 min  eta 0.0 min
+qwc3b-gguf-Q2_K-im-code_v1                 humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  167.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-im-code_v1                 humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  167.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-im-code_v1                 humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  167.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-im-code_v1                 humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  167.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-im-code_v1                 mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  178.8  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-im-code_v1                 mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  178.8  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-im-code_v1                 mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  178.8  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-im-code_v1                 mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  178.8  blocked 0  {'passed': 2}
+[qwc3b-gguf-Q2_K-g1q8-nocal] 4/4  0.1 min  eta 0.0 min
+qwc3b-gguf-Q2_K-g1q8-nocal                 humaneval primary   sanitized n=  2  base  50.0  plus   0.0  tps  169.8  blocked 0  {'plus_only': 1, 'runtime': 1}
+qwc3b-gguf-Q2_K-g1q8-nocal                 humaneval primary   raw       n=  2  base  50.0  plus   0.0  tps  169.8  blocked 0  {'plus_only': 1, 'wrong_output': 1}
+qwc3b-gguf-Q2_K-g1q8-nocal                 humaneval secondary sanitized n=  2  base  50.0  plus   0.0  tps  169.8  blocked 0  {'plus_only': 1, 'runtime': 1}
+qwc3b-gguf-Q2_K-g1q8-nocal                 humaneval secondary raw       n=  2  base  50.0  plus   0.0  tps  169.8  blocked 0  {'plus_only': 1, 'wrong_output': 1}
+qwc3b-gguf-Q2_K-g1q8-nocal                 mbpp      primary   sanitized n=  2  base  50.0  plus  50.0  tps  171.4  blocked 0  {'passed': 1, 'wrong_output': 1}
+qwc3b-gguf-Q2_K-g1q8-nocal                 mbpp      primary   raw       n=  2  base  50.0  plus  50.0  tps  171.4  blocked 0  {'passed': 1, 'wrong_output': 1}
+qwc3b-gguf-Q2_K-g1q8-nocal                 mbpp      secondary sanitized n=  2  base  50.0  plus  50.0  tps  171.4  blocked 0  {'passed': 1, 'wrong_output': 1}
+qwc3b-gguf-Q2_K-g1q8-nocal                 mbpp      secondary raw       n=  2  base  50.0  plus  50.0  tps  171.4  blocked 0  {'passed': 1, 'wrong_output': 1}
+[qwc3b-gguf-Q2_K-g1q8-im-code_v1] 4/4  0.1 min  eta 0.0 min
+qwc3b-gguf-Q2_K-g1q8-im-code_v1            humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  168.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-g1q8-im-code_v1            humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  168.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-g1q8-im-code_v1            humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  168.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-g1q8-im-code_v1            humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  168.5  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-g1q8-im-code_v1            mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  177.9  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-g1q8-im-code_v1            mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  177.9  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-g1q8-im-code_v1            mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  177.9  blocked 0  {'passed': 2}
+qwc3b-gguf-Q2_K-g1q8-im-code_v1            mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  177.9  blocked 0  {'passed': 2}
+[official-qwen2.5-coder-3b-instruct-q3_k_m] 4/4  0.1 min  eta 0.0 min
+official-qwen2.5-coder-3b-instruct-q3_k_m  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  144.2  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q3_k_m  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  144.2  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q3_k_m  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  144.2  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q3_k_m  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  144.2  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q3_k_m  mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  142.9  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q3_k_m  mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  142.9  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q3_k_m  mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  142.9  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q3_k_m  mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  142.9  blocked 0  {'passed': 2}
+[official-qwen2.5-coder-3b-instruct-q2_k] 4/4  0.1 min  eta 0.0 min
+official-qwen2.5-coder-3b-instruct-q2_k    humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  169.0  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q2_k    humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  169.0  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q2_k    humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  169.0  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q2_k    humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  169.0  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q2_k    mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  182.1  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q2_k    mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  182.1  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q2_k    mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  182.1  blocked 0  {'passed': 2}
+official-qwen2.5-coder-3b-instruct-q2_k    mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  182.1  blocked 0  {'passed': 2}
+[qwc3b-exl2-8.0bpw-code_v1] 4/4  0.2 min  eta 0.0 min
+qwc3b-exl2-8.0bpw-code_v1                  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   87.5  blocked 0  {'passed': 2}
+qwc3b-exl2-8.0bpw-code_v1                  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   87.5  blocked 0  {'passed': 2}
+qwc3b-exl2-8.0bpw-code_v1                  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   87.5  blocked 0  {'passed': 2}
+qwc3b-exl2-8.0bpw-code_v1                  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   87.5  blocked 0  {'passed': 2}
+qwc3b-exl2-8.0bpw-code_v1                  mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   89.9  blocked 0  {'passed': 2}
+qwc3b-exl2-8.0bpw-code_v1                  mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   89.9  blocked 0  {'passed': 2}
+qwc3b-exl2-8.0bpw-code_v1                  mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   89.9  blocked 0  {'passed': 2}
+qwc3b-exl2-8.0bpw-code_v1                  mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   89.9  blocked 0  {'passed': 2}
+[qwc3b-exl2-6.0bpw-code_v1] 4/4  0.1 min  eta 0.0 min
+qwc3b-exl2-6.0bpw-code_v1                  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  105.5  blocked 0  {'passed': 2}
+qwc3b-exl2-6.0bpw-code_v1                  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  105.5  blocked 0  {'passed': 2}
+qwc3b-exl2-6.0bpw-code_v1                  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  105.5  blocked 0  {'passed': 2}
+qwc3b-exl2-6.0bpw-code_v1                  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  105.5  blocked 0  {'passed': 2}
+qwc3b-exl2-6.0bpw-code_v1                  mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  112.1  blocked 0  {'passed': 2}
+qwc3b-exl2-6.0bpw-code_v1                  mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  112.1  blocked 0  {'passed': 2}
+qwc3b-exl2-6.0bpw-code_v1                  mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  112.1  blocked 0  {'passed': 2}
+qwc3b-exl2-6.0bpw-code_v1                  mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  112.1  blocked 0  {'passed': 2}
+[qwc3b-exl2-4.0bpw-code_v1] 4/4  0.1 min  eta 0.0 min
+qwc3b-exl2-4.0bpw-code_v1                  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  134.1  blocked 0  {'passed': 2}
+qwc3b-exl2-4.0bpw-code_v1                  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  134.1  blocked 0  {'passed': 2}
+qwc3b-exl2-4.0bpw-code_v1                  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  134.1  blocked 0  {'passed': 2}
+qwc3b-exl2-4.0bpw-code_v1                  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  134.1  blocked 0  {'passed': 2}
+qwc3b-exl2-4.0bpw-code_v1                  mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  146.8  blocked 0  {'passed': 2}
+qwc3b-exl2-4.0bpw-code_v1                  mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  146.8  blocked 0  {'passed': 2}
+qwc3b-exl2-4.0bpw-code_v1                  mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  146.8  blocked 0  {'passed': 2}
+qwc3b-exl2-4.0bpw-code_v1                  mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  146.8  blocked 0  {'passed': 2}
+[qwc3b-exl2-3.0bpw-code_v1] 4/4  0.1 min  eta 0.0 min
+qwc3b-exl2-3.0bpw-code_v1                  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  152.4  blocked 0  {'passed': 2}
+qwc3b-exl2-3.0bpw-code_v1                  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  152.4  blocked 0  {'passed': 2}
+qwc3b-exl2-3.0bpw-code_v1                  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  152.4  blocked 0  {'passed': 2}
+qwc3b-exl2-3.0bpw-code_v1                  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  152.4  blocked 0  {'passed': 2}
+qwc3b-exl2-3.0bpw-code_v1                  mbpp      primary   sanitized n=  2  base  50.0  plus  50.0  tps  165.6  blocked 0  {'passed': 1, 'wrong_output': 1}
+qwc3b-exl2-3.0bpw-code_v1                  mbpp      primary   raw       n=  2  base  50.0  plus  50.0  tps  165.6  blocked 0  {'passed': 1, 'wrong_output': 1}
+qwc3b-exl2-3.0bpw-code_v1                  mbpp      secondary sanitized n=  2  base  50.0  plus  50.0  tps  165.6  blocked 0  {'passed': 1, 'wrong_output': 1}
+qwc3b-exl2-3.0bpw-code_v1                  mbpp      secondary raw       n=  2  base  50.0  plus  50.0  tps  165.6  blocked 0  {'passed': 1, 'wrong_output': 1}
+[qwc3b-exl2-2.5bpw-code_v1] 4/4  0.1 min  eta 0.0 min
+qwc3b-exl2-2.5bpw-code_v1                  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  164.0  blocked 0  {'passed': 2}
+qwc3b-exl2-2.5bpw-code_v1                  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  164.0  blocked 0  {'passed': 2}
+qwc3b-exl2-2.5bpw-code_v1                  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  164.0  blocked 0  {'passed': 2}
+qwc3b-exl2-2.5bpw-code_v1                  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  164.0  blocked 0  {'passed': 2}
+qwc3b-exl2-2.5bpw-code_v1                  mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  175.7  blocked 0  {'passed': 2}
+qwc3b-exl2-2.5bpw-code_v1                  mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  175.7  blocked 0  {'passed': 2}
+qwc3b-exl2-2.5bpw-code_v1                  mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  175.7  blocked 0  {'passed': 2}
+qwc3b-exl2-2.5bpw-code_v1                  mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  175.7  blocked 0  {'passed': 2}
+[qwc3b-awq-w4g128-code_v1] 4/4  0.3 min  eta 0.0 min
+qwc3b-awq-w4g128-code_v1                   humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps  132.1  blocked 0  {'passed': 2}
+qwc3b-awq-w4g128-code_v1                   humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps  132.1  blocked 0  {'passed': 2}
+qwc3b-awq-w4g128-code_v1                   humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps  132.1  blocked 0  {'passed': 2}
+qwc3b-awq-w4g128-code_v1                   humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps  132.1  blocked 0  {'passed': 2}
+qwc3b-awq-w4g128-code_v1                   mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps  140.6  blocked 0  {'passed': 2}
+qwc3b-awq-w4g128-code_v1                   mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps  140.6  blocked 0  {'passed': 2}
+qwc3b-awq-w4g128-code_v1                   mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps  140.6  blocked 0  {'passed': 2}
+qwc3b-awq-w4g128-code_v1                   mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps  140.6  blocked 0  {'passed': 2}
+=== 14b 2026-10-28T16:50:52+03:00
+[qwc14b-gguf-Q4_K_M-nocal] 4/4  0.3 min  eta 0.0 min
+qwc14b-gguf-Q4_K_M-nocal                   humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   37.9  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-nocal                   humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   37.9  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-nocal                   humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   37.9  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-nocal                   humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   37.9  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-nocal                   mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   37.7  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-nocal                   mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   37.7  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-nocal                   mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   37.7  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-nocal                   mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   37.7  blocked 0  {'passed': 2}
+[qwc14b-gguf-Q4_K_M-im-code_v1] 8/8  0.7 min  eta 0.0 min
+qwc14b-gguf-Q4_K_M-im-code_v1              humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   37.9  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-im-code_v1              humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   37.9  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-im-code_v1              humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   37.9  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-im-code_v1              humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   37.9  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-im-code_v1              mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   37.4  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-im-code_v1              mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   37.4  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-im-code_v1              mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   37.4  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-im-code_v1              mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   37.4  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-im-code_v1              bcb_full  primary   sanitized n=  2  base 100.0  plus 100.0  tps   37.3  blocked 0  {'passed': 2}
+qwc14b-gguf-Q4_K_M-im-code_v1              bcb_hard  primary   sanitized n=  2  base   0.0  plus   0.0  tps   37.1  blocked 0  {'wrong_output': 2}
+[qwc14b-gguf-Q3_K_M-nocal] 4/4  0.3 min  eta 0.0 min
+qwc14b-gguf-Q3_K_M-nocal                   humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   42.2  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-nocal                   humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   42.2  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-nocal                   humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   42.2  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-nocal                   humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   42.2  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-nocal                   mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   42.1  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-nocal                   mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   42.1  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-nocal                   mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   42.1  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-nocal                   mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   42.1  blocked 0  {'passed': 2}
+[qwc14b-gguf-Q3_K_M-im-code_v1] 8/8  0.6 min  eta 0.0 min
+qwc14b-gguf-Q3_K_M-im-code_v1              humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   42.4  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-im-code_v1              humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   42.4  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-im-code_v1              humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   42.4  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-im-code_v1              humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   42.4  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-im-code_v1              mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   42.2  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-im-code_v1              mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   42.2  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-im-code_v1              mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   42.2  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-im-code_v1              mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   42.2  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-im-code_v1              bcb_full  primary   sanitized n=  2  base 100.0  plus 100.0  tps   42.1  blocked 0  {'passed': 2}
+qwc14b-gguf-Q3_K_M-im-code_v1              bcb_hard  primary   sanitized n=  2  base   0.0  plus   0.0  tps   41.5  blocked 0  {'runtime': 1, 'wrong_output': 1}
+[qwc14b-gguf-Q2_K-nocal] 4/4  0.2 min  eta 0.0 min
+qwc14b-gguf-Q2_K-nocal                     humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   52.6  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-nocal                     humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   52.6  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-nocal                     humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   52.6  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-nocal                     humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   52.6  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-nocal                     mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   52.9  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-nocal                     mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   52.9  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-nocal                     mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   52.9  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-nocal                     mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   52.9  blocked 0  {'passed': 2}
+[qwc14b-gguf-Q2_K-im-code_v1] 4/4  0.2 min  eta 0.0 min
+qwc14b-gguf-Q2_K-im-code_v1                humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   52.6  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-im-code_v1                humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   52.6  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-im-code_v1                humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   52.6  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-im-code_v1                humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   52.6  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-im-code_v1                mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   53.0  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-im-code_v1                mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   53.0  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-im-code_v1                mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   53.0  blocked 0  {'passed': 2}
+qwc14b-gguf-Q2_K-im-code_v1                mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   53.0  blocked 0  {'passed': 2}
+[qwc14b-exl2-4.0bpw-code_v1] 4/4  0.4 min  eta 0.0 min
+qwc14b-exl2-4.0bpw-code_v1                 humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   38.7  blocked 0  {'passed': 2}
+qwc14b-exl2-4.0bpw-code_v1                 humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   38.7  blocked 0  {'passed': 2}
+qwc14b-exl2-4.0bpw-code_v1                 humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   38.7  blocked 0  {'passed': 2}
+qwc14b-exl2-4.0bpw-code_v1                 humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   38.7  blocked 0  {'passed': 2}
+qwc14b-exl2-4.0bpw-code_v1                 mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   41.2  blocked 0  {'passed': 2}
+qwc14b-exl2-4.0bpw-code_v1                 mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   41.2  blocked 0  {'passed': 2}
+qwc14b-exl2-4.0bpw-code_v1                 mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   41.2  blocked 0  {'passed': 2}
+qwc14b-exl2-4.0bpw-code_v1                 mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   41.2  blocked 0  {'passed': 2}
+[qwc14b-exl2-3.0bpw-code_v1] 4/4  0.3 min  eta 0.0 min
+qwc14b-exl2-3.0bpw-code_v1                 humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   47.2  blocked 0  {'passed': 2}
+qwc14b-exl2-3.0bpw-code_v1                 humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   47.2  blocked 0  {'passed': 2}
+qwc14b-exl2-3.0bpw-code_v1                 humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   47.2  blocked 0  {'passed': 2}
+qwc14b-exl2-3.0bpw-code_v1                 humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   47.2  blocked 0  {'passed': 2}
+qwc14b-exl2-3.0bpw-code_v1                 mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   50.4  blocked 0  {'passed': 2}
+qwc14b-exl2-3.0bpw-code_v1                 mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   50.4  blocked 0  {'passed': 2}
+qwc14b-exl2-3.0bpw-code_v1                 mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   50.4  blocked 0  {'passed': 2}
+qwc14b-exl2-3.0bpw-code_v1                 mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   50.4  blocked 0  {'passed': 2}
+[qwc14b-awq-w4g128-code_v1] 4/4  0.5 min  eta 0.0 min
+qwc14b-awq-w4g128-code_v1                  humaneval primary   sanitized n=  2  base 100.0  plus 100.0  tps   40.1  blocked 0  {'passed': 2}
+qwc14b-awq-w4g128-code_v1                  humaneval primary   raw       n=  2  base 100.0  plus 100.0  tps   40.1  blocked 0  {'passed': 2}
+qwc14b-awq-w4g128-code_v1                  humaneval secondary sanitized n=  2  base 100.0  plus 100.0  tps   40.1  blocked 0  {'passed': 2}
+qwc14b-awq-w4g128-code_v1                  humaneval secondary raw       n=  2  base 100.0  plus 100.0  tps   40.1  blocked 0  {'passed': 2}
+qwc14b-awq-w4g128-code_v1                  mbpp      primary   sanitized n=  2  base 100.0  plus 100.0  tps   40.8  blocked 0  {'passed': 2}
+qwc14b-awq-w4g128-code_v1                  mbpp      primary   raw       n=  2  base 100.0  plus 100.0  tps   40.8  blocked 0  {'passed': 2}
+qwc14b-awq-w4g128-code_v1                  mbpp      secondary sanitized n=  2  base 100.0  plus 100.0  tps   40.8  blocked 0  {'passed': 2}
+qwc14b-awq-w4g128-code_v1                  mbpp      secondary raw       n=  2  base 100.0  plus 100.0  tps   40.8  blocked 0  {'passed': 2}
+=== done 2026-10-28T16:56:21+03:00 status 0

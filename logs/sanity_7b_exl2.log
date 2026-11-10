@@ -1,0 +1,65 @@
+=== qwc7b-exl2-2.5bpw-code_v1
+```python
+import re
+def is_palindrome(s):
+    # Remove non-alphanumeric characters
+    cleaned = re.sub('[[^ alphanumeric]]', '', s)
+    # Check if cleaned string is a palindrome
+    return cleaned == cleaned[::-1]
+```
+[0.88s]
+=== qwc7b-exl2-2.5bpw-wiki_v1
+```python
+import re
+def is_palindrome(s):
+    # Remove non-alphanumeric characters and convert to lowercase
+    cleaned = re.sub(r'[\W]', '', s).lower()
+    # Check if cleaned string is palindrome
+    return cleaned == cleaned[::-1]
+```
+[0.90s]
+=== qwc7b-exl2-3.0bpw-code_v1
+```python
+import re
+def is_palindrome(s):
+    s = re.sub(r non-alphanumeric characters, '', s)
+    return s.lower() == s[::-1]
+```
+[0.74s]
+=== qwc7b-exl2-3.0bpw-wiki_v1
+```python
+```python
+```python
+```python
+```python
+```python
+```python
+```python
+```python
+```python
+```python
+[1.64s]
+=== qwc7b-exl2-4.0bpw-code_v1
+```python
+import re
+def is_palindrome(s):
+    cleaned = re.sub(r'', s, re.IGNORECASE)
+    return cleaned == cleaned[::-1]
+```
+[0.83s]
+=== qwc7b-exl2-6.0bpw-code_v1
+```python
+import re
+def is_palindrome(s):
+    cleaned = re.sub(r[^a-zA-Z]', '', s).lower()
+    return cleaned == cleaned[::-1]
+```
+[1.01s]
+=== qwc7b-exl2-8.0bpw-code_v1
+```python
+import re
+def is_palindrome(s):
+    cleaned = re.sub(r[^a-zA-Z]', '', s)
+    return cleaned.lower() == cleaned.lower()[::-1]
+```
+[1.22s]

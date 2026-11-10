@@ -1,0 +1,16 @@
+# Qwen2.5-Coder-14B-Instruct: 4 bits and below only (RQ4: 14B at ~3 bits vs 7B at 8 bits, same memory).
+protocol: qwen_eval
+suite: standard            # humaneval + mbpp; `suite: core` adds BigCodeBench-Instruct full + hard
+size: 14b
+models:
+  - artifact: qwc14b-gguf-Q4_K_M-nocal
+  - artifact: qwc14b-gguf-Q4_K_M-im-code_v1
+    suite: core
+  - artifact: qwc14b-gguf-Q3_K_M-nocal
+  - artifact: qwc14b-gguf-Q3_K_M-im-code_v1
+    suite: core
+  - artifact: qwc14b-gguf-Q2_K-nocal
+  - artifact: qwc14b-gguf-Q2_K-im-code_v1
+  - artifact: qwc14b-exl2-4.0bpw-code_v1
+  - artifact: qwc14b-exl2-3.0bpw-code_v1
+  - artifact: qwc14b-awq-w4g128-code_v1      # 9.98 GB of weights: may not fit next to a 4096 KV cache in vLLM

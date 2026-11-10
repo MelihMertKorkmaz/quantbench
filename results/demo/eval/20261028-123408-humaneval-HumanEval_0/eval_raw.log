@@ -1,0 +1,9 @@
+Computing expected output...
+Expected outputs computed in 0.01s
+Reading samples...
+0it [00:00, ?it/s]1it [00:00, 49.79it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00, 18.01it/s]
+humaneval (base tests)
+pass@1:	1.000
+humaneval+ (base + extra tests)
+pass@1:	1.000

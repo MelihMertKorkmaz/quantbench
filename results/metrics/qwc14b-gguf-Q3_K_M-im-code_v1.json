@@ -1,0 +1,1199 @@
+[
+ {
+  "config": {
+   "artifact": "qwc14b-gguf-Q3_K_M-im-code_v1",
+   "model_path": "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+   "backend": "llamacpp",
+   "size": "14b",
+   "fmt": "gguf",
+   "level": "Q3_K_M",
+   "measured_bpw": 3.9752,
+   "options": {},
+   "accuracy_only": false,
+   "suite": "core",
+   "protocol": {
+    "name": "qwen_eval",
+    "ctx": 4096,
+    "max_new_tokens": 2048,
+    "temperature": 0.0,
+    "repetition_penalty": 1.0,
+    "seed": 0,
+    "parallel_slots": 1,
+    "stops": [
+     "<|endoftext|>",
+     "<|endofmask|>",
+     "</s>",
+     "\nif __name__",
+     "\ndef main(",
+     "\nprint(",
+     "\n#",
+     "\n```"
+    ],
+    "eos_ids": [
+     151645,
+     151643
+    ]
+   }
+  },
+  "dataset": "humaneval",
+  "data_version": "primary",
+  "scoring": "sanitized",
+  "protocol": "qwen_eval",
+  "n_tasks": 164,
+  "pass1_base": 89.02,
+  "pass1_plus": 82.93,
+  "errors": {
+   "blocked": 1,
+   "passed": 136,
+   "plus_only": 10,
+   "runtime": 1,
+   "wrong_output": 16
+  },
+  "n_blocked": 1,
+  "ttft_ms_mean": 117.3,
+  "decode_tps_mean": 42.63,
+  "decode_tps_std": 0.45,
+  "vram_peak_mib": 8412.0,
+  "load_s": 3.012,
+  "started": "2026-10-29T16:03:23+03:00",
+  "finished": "2026-10-29T16:03:40+03:00",
+  "env": {
+   "python": "3.12.15",
+   "sandbox_image": "quantbench/evalplus:0.4.0.dev2-qb2",
+   "sandbox_image_id": "sha256:57f666ab7ddebb9bc253108c5ee88d7146e547ec59634ff8a2d251f346e28718",
+   "gpu_before": {
+    "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "driver": "580.178.04",
+    "mem_total_mib": 12282,
+    "mem_used_mib": 787,
+    "power_limit_w": 80.0,
+    "power_w": 7.115,
+    "power_avg_w": 7.119,
+    "temp_c": 49,
+    "sm_clock_mhz": 210,
+    "mem_clock_mhz": 405,
+    "power_profile": "balanced"
+   },
+   "gpu": {
+    "vram_baseline_mib": 787,
+    "vram_loaded_mib": 7802,
+    "vram_peak_mib": 8412,
+    "sm_clock_mhz_min": 735,
+    "sm_clock_mhz_max": 2445,
+    "temp_c_max": 67,
+    "power_w_max": 150.6,
+    "n_samples": 41273
+   },
+   "worker": {
+    "event": "loaded",
+    "load_s": 3.012,
+    "backend": "llamacpp",
+    "server_cmd": [
+     "/home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-server",
+     "-m",
+     "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+     "--host",
+     "127.0.0.1",
+     "--port",
+     "39111",
+     "-c",
+     "4096",
+     "-np",
+     "1",
+     "-ngl",
+     "999",
+     "-fa",
+     "auto",
+     "--no-webui",
+     "--cache-reuse",
+     "0"
+    ],
+    "n_ctx": 4096,
+    "build": "b1-970b51c"
+   },
+   "dataset_files": {
+    "humaneval/primary": "HumanEvalPlus-v0.1.9.jsonl",
+    "humaneval/secondary": "HumanEvalPlus-v0.1.10.jsonl",
+    "mbpp/primary": "MbppPlus-v0.1.0.jsonl",
+    "mbpp/secondary": "MbppPlus-v0.2.0.jsonl"
+   }
+  }
+ },
+ {
+  "config": {
+   "artifact": "qwc14b-gguf-Q3_K_M-im-code_v1",
+   "model_path": "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+   "backend": "llamacpp",
+   "size": "14b",
+   "fmt": "gguf",
+   "level": "Q3_K_M",
+   "measured_bpw": 3.9752,
+   "options": {},
+   "accuracy_only": false,
+   "suite": "core",
+   "protocol": {
+    "name": "qwen_eval",
+    "ctx": 4096,
+    "max_new_tokens": 2048,
+    "temperature": 0.0,
+    "repetition_penalty": 1.0,
+    "seed": 0,
+    "parallel_slots": 1,
+    "stops": [
+     "<|endoftext|>",
+     "<|endofmask|>",
+     "</s>",
+     "\nif __name__",
+     "\ndef main(",
+     "\nprint(",
+     "\n#",
+     "\n```"
+    ],
+    "eos_ids": [
+     151645,
+     151643
+    ]
+   }
+  },
+  "dataset": "humaneval",
+  "data_version": "primary",
+  "scoring": "raw",
+  "protocol": "qwen_eval",
+  "n_tasks": 164,
+  "pass1_base": 89.02,
+  "pass1_plus": 82.93,
+  "errors": {
+   "blocked": 1,
+   "passed": 136,
+   "plus_only": 10,
+   "wrong_output": 17
+  },
+  "n_blocked": 1,
+  "ttft_ms_mean": 117.3,
+  "decode_tps_mean": 42.63,
+  "decode_tps_std": 0.45,
+  "vram_peak_mib": 8412.0,
+  "load_s": 3.012,
+  "started": "2026-10-29T16:03:23+03:00",
+  "finished": "2026-10-29T16:03:40+03:00",
+  "env": {
+   "python": "3.12.15",
+   "sandbox_image": "quantbench/evalplus:0.4.0.dev2-qb2",
+   "sandbox_image_id": "sha256:57f666ab7ddebb9bc253108c5ee88d7146e547ec59634ff8a2d251f346e28718",
+   "gpu_before": {
+    "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "driver": "580.178.04",
+    "mem_total_mib": 12282,
+    "mem_used_mib": 787,
+    "power_limit_w": 80.0,
+    "power_w": 7.115,
+    "power_avg_w": 7.119,
+    "temp_c": 49,
+    "sm_clock_mhz": 210,
+    "mem_clock_mhz": 405,
+    "power_profile": "balanced"
+   },
+   "gpu": {
+    "vram_baseline_mib": 787,
+    "vram_loaded_mib": 7802,
+    "vram_peak_mib": 8412,
+    "sm_clock_mhz_min": 735,
+    "sm_clock_mhz_max": 2445,
+    "temp_c_max": 67,
+    "power_w_max": 150.6,
+    "n_samples": 41273
+   },
+   "worker": {
+    "event": "loaded",
+    "load_s": 3.012,
+    "backend": "llamacpp",
+    "server_cmd": [
+     "/home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-server",
+     "-m",
+     "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+     "--host",
+     "127.0.0.1",
+     "--port",
+     "39111",
+     "-c",
+     "4096",
+     "-np",
+     "1",
+     "-ngl",
+     "999",
+     "-fa",
+     "auto",
+     "--no-webui",
+     "--cache-reuse",
+     "0"
+    ],
+    "n_ctx": 4096,
+    "build": "b1-970b51c"
+   },
+   "dataset_files": {
+    "humaneval/primary": "HumanEvalPlus-v0.1.9.jsonl",
+    "humaneval/secondary": "HumanEvalPlus-v0.1.10.jsonl",
+    "mbpp/primary": "MbppPlus-v0.1.0.jsonl",
+    "mbpp/secondary": "MbppPlus-v0.2.0.jsonl"
+   }
+  }
+ },
+ {
+  "config": {
+   "artifact": "qwc14b-gguf-Q3_K_M-im-code_v1",
+   "model_path": "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+   "backend": "llamacpp",
+   "size": "14b",
+   "fmt": "gguf",
+   "level": "Q3_K_M",
+   "measured_bpw": 3.9752,
+   "options": {},
+   "accuracy_only": false,
+   "suite": "core",
+   "protocol": {
+    "name": "qwen_eval",
+    "ctx": 4096,
+    "max_new_tokens": 2048,
+    "temperature": 0.0,
+    "repetition_penalty": 1.0,
+    "seed": 0,
+    "parallel_slots": 1,
+    "stops": [
+     "<|endoftext|>",
+     "<|endofmask|>",
+     "</s>",
+     "\nif __name__",
+     "\ndef main(",
+     "\nprint(",
+     "\n#",
+     "\n```"
+    ],
+    "eos_ids": [
+     151645,
+     151643
+    ]
+   }
+  },
+  "dataset": "humaneval",
+  "data_version": "secondary",
+  "scoring": "sanitized",
+  "protocol": "qwen_eval",
+  "n_tasks": 164,
+  "pass1_base": 89.02,
+  "pass1_plus": 82.93,
+  "errors": {
+   "blocked": 1,
+   "passed": 136,
+   "plus_only": 10,
+   "runtime": 1,
+   "wrong_output": 16
+  },
+  "n_blocked": 1,
+  "ttft_ms_mean": 117.3,
+  "decode_tps_mean": 42.63,
+  "decode_tps_std": 0.45,
+  "vram_peak_mib": 8412.0,
+  "load_s": 3.012,
+  "started": "2026-10-29T16:03:23+03:00",
+  "finished": "2026-10-29T16:03:58+03:00",
+  "env": {
+   "python": "3.12.15",
+   "sandbox_image": "quantbench/evalplus:0.4.0.dev2-qb2",
+   "sandbox_image_id": "sha256:57f666ab7ddebb9bc253108c5ee88d7146e547ec59634ff8a2d251f346e28718",
+   "gpu_before": {
+    "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "driver": "580.178.04",
+    "mem_total_mib": 12282,
+    "mem_used_mib": 787,
+    "power_limit_w": 80.0,
+    "power_w": 7.115,
+    "power_avg_w": 7.119,
+    "temp_c": 49,
+    "sm_clock_mhz": 210,
+    "mem_clock_mhz": 405,
+    "power_profile": "balanced"
+   },
+   "gpu": {
+    "vram_baseline_mib": 787,
+    "vram_loaded_mib": 7802,
+    "vram_peak_mib": 8412,
+    "sm_clock_mhz_min": 735,
+    "sm_clock_mhz_max": 2445,
+    "temp_c_max": 67,
+    "power_w_max": 150.6,
+    "n_samples": 41273
+   },
+   "worker": {
+    "event": "loaded",
+    "load_s": 3.012,
+    "backend": "llamacpp",
+    "server_cmd": [
+     "/home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-server",
+     "-m",
+     "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+     "--host",
+     "127.0.0.1",
+     "--port",
+     "39111",
+     "-c",
+     "4096",
+     "-np",
+     "1",
+     "-ngl",
+     "999",
+     "-fa",
+     "auto",
+     "--no-webui",
+     "--cache-reuse",
+     "0"
+    ],
+    "n_ctx": 4096,
+    "build": "b1-970b51c"
+   },
+   "dataset_files": {
+    "humaneval/primary": "HumanEvalPlus-v0.1.9.jsonl",
+    "humaneval/secondary": "HumanEvalPlus-v0.1.10.jsonl",
+    "mbpp/primary": "MbppPlus-v0.1.0.jsonl",
+    "mbpp/secondary": "MbppPlus-v0.2.0.jsonl"
+   }
+  }
+ },
+ {
+  "config": {
+   "artifact": "qwc14b-gguf-Q3_K_M-im-code_v1",
+   "model_path": "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+   "backend": "llamacpp",
+   "size": "14b",
+   "fmt": "gguf",
+   "level": "Q3_K_M",
+   "measured_bpw": 3.9752,
+   "options": {},
+   "accuracy_only": false,
+   "suite": "core",
+   "protocol": {
+    "name": "qwen_eval",
+    "ctx": 4096,
+    "max_new_tokens": 2048,
+    "temperature": 0.0,
+    "repetition_penalty": 1.0,
+    "seed": 0,
+    "parallel_slots": 1,
+    "stops": [
+     "<|endoftext|>",
+     "<|endofmask|>",
+     "</s>",
+     "\nif __name__",
+     "\ndef main(",
+     "\nprint(",
+     "\n#",
+     "\n```"
+    ],
+    "eos_ids": [
+     151645,
+     151643
+    ]
+   }
+  },
+  "dataset": "humaneval",
+  "data_version": "secondary",
+  "scoring": "raw",
+  "protocol": "qwen_eval",
+  "n_tasks": 164,
+  "pass1_base": 89.02,
+  "pass1_plus": 82.93,
+  "errors": {
+   "blocked": 1,
+   "passed": 136,
+   "plus_only": 10,
+   "wrong_output": 17
+  },
+  "n_blocked": 1,
+  "ttft_ms_mean": 117.3,
+  "decode_tps_mean": 42.63,
+  "decode_tps_std": 0.45,
+  "vram_peak_mib": 8412.0,
+  "load_s": 3.012,
+  "started": "2026-10-29T16:03:23+03:00",
+  "finished": "2026-10-29T16:03:58+03:00",
+  "env": {
+   "python": "3.12.15",
+   "sandbox_image": "quantbench/evalplus:0.4.0.dev2-qb2",
+   "sandbox_image_id": "sha256:57f666ab7ddebb9bc253108c5ee88d7146e547ec59634ff8a2d251f346e28718",
+   "gpu_before": {
+    "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "driver": "580.178.04",
+    "mem_total_mib": 12282,
+    "mem_used_mib": 787,
+    "power_limit_w": 80.0,
+    "power_w": 7.115,
+    "power_avg_w": 7.119,
+    "temp_c": 49,
+    "sm_clock_mhz": 210,
+    "mem_clock_mhz": 405,
+    "power_profile": "balanced"
+   },
+   "gpu": {
+    "vram_baseline_mib": 787,
+    "vram_loaded_mib": 7802,
+    "vram_peak_mib": 8412,
+    "sm_clock_mhz_min": 735,
+    "sm_clock_mhz_max": 2445,
+    "temp_c_max": 67,
+    "power_w_max": 150.6,
+    "n_samples": 41273
+   },
+   "worker": {
+    "event": "loaded",
+    "load_s": 3.012,
+    "backend": "llamacpp",
+    "server_cmd": [
+     "/home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-server",
+     "-m",
+     "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+     "--host",
+     "127.0.0.1",
+     "--port",
+     "39111",
+     "-c",
+     "4096",
+     "-np",
+     "1",
+     "-ngl",
+     "999",
+     "-fa",
+     "auto",
+     "--no-webui",
+     "--cache-reuse",
+     "0"
+    ],
+    "n_ctx": 4096,
+    "build": "b1-970b51c"
+   },
+   "dataset_files": {
+    "humaneval/primary": "HumanEvalPlus-v0.1.9.jsonl",
+    "humaneval/secondary": "HumanEvalPlus-v0.1.10.jsonl",
+    "mbpp/primary": "MbppPlus-v0.1.0.jsonl",
+    "mbpp/secondary": "MbppPlus-v0.2.0.jsonl"
+   }
+  }
+ },
+ {
+  "config": {
+   "artifact": "qwc14b-gguf-Q3_K_M-im-code_v1",
+   "model_path": "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+   "backend": "llamacpp",
+   "size": "14b",
+   "fmt": "gguf",
+   "level": "Q3_K_M",
+   "measured_bpw": 3.9752,
+   "options": {},
+   "accuracy_only": false,
+   "suite": "core",
+   "protocol": {
+    "name": "qwen_eval",
+    "ctx": 4096,
+    "max_new_tokens": 2048,
+    "temperature": 0.0,
+    "repetition_penalty": 1.0,
+    "seed": 0,
+    "parallel_slots": 1,
+    "stops": [
+     "<|endoftext|>",
+     "<|endofmask|>",
+     "</s>",
+     "\nif __name__",
+     "\ndef main(",
+     "\nprint(",
+     "\n#",
+     "\n```"
+    ],
+    "eos_ids": [
+     151645,
+     151643
+    ]
+   }
+  },
+  "dataset": "mbpp",
+  "data_version": "primary",
+  "scoring": "sanitized",
+  "protocol": "qwen_eval",
+  "n_tasks": 399,
+  "pass1_base": 81.95,
+  "pass1_plus": 70.93,
+  "errors": {
+   "blocked": 1,
+   "passed": 282,
+   "plus_only": 45,
+   "runtime": 10,
+   "wrong_output": 61
+  },
+  "n_blocked": 1,
+  "ttft_ms_mean": 75.4,
+  "decode_tps_mean": 42.73,
+  "decode_tps_std": 0.42,
+  "vram_peak_mib": 8412.0,
+  "load_s": 3.012,
+  "started": "2026-10-29T16:03:23+03:00",
+  "finished": "2026-10-29T16:04:27+03:00",
+  "env": {
+   "python": "3.12.15",
+   "sandbox_image": "quantbench/evalplus:0.4.0.dev2-qb2",
+   "sandbox_image_id": "sha256:57f666ab7ddebb9bc253108c5ee88d7146e547ec59634ff8a2d251f346e28718",
+   "gpu_before": {
+    "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "driver": "580.178.04",
+    "mem_total_mib": 12282,
+    "mem_used_mib": 787,
+    "power_limit_w": 80.0,
+    "power_w": 7.115,
+    "power_avg_w": 7.119,
+    "temp_c": 49,
+    "sm_clock_mhz": 210,
+    "mem_clock_mhz": 405,
+    "power_profile": "balanced"
+   },
+   "gpu": {
+    "vram_baseline_mib": 787,
+    "vram_loaded_mib": 7802,
+    "vram_peak_mib": 8412,
+    "sm_clock_mhz_min": 735,
+    "sm_clock_mhz_max": 2445,
+    "temp_c_max": 67,
+    "power_w_max": 150.6,
+    "n_samples": 41273
+   },
+   "worker": {
+    "event": "loaded",
+    "load_s": 3.012,
+    "backend": "llamacpp",
+    "server_cmd": [
+     "/home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-server",
+     "-m",
+     "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+     "--host",
+     "127.0.0.1",
+     "--port",
+     "39111",
+     "-c",
+     "4096",
+     "-np",
+     "1",
+     "-ngl",
+     "999",
+     "-fa",
+     "auto",
+     "--no-webui",
+     "--cache-reuse",
+     "0"
+    ],
+    "n_ctx": 4096,
+    "build": "b1-970b51c"
+   },
+   "dataset_files": {
+    "humaneval/primary": "HumanEvalPlus-v0.1.9.jsonl",
+    "humaneval/secondary": "HumanEvalPlus-v0.1.10.jsonl",
+    "mbpp/primary": "MbppPlus-v0.1.0.jsonl",
+    "mbpp/secondary": "MbppPlus-v0.2.0.jsonl"
+   }
+  }
+ },
+ {
+  "config": {
+   "artifact": "qwc14b-gguf-Q3_K_M-im-code_v1",
+   "model_path": "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+   "backend": "llamacpp",
+   "size": "14b",
+   "fmt": "gguf",
+   "level": "Q3_K_M",
+   "measured_bpw": 3.9752,
+   "options": {},
+   "accuracy_only": false,
+   "suite": "core",
+   "protocol": {
+    "name": "qwen_eval",
+    "ctx": 4096,
+    "max_new_tokens": 2048,
+    "temperature": 0.0,
+    "repetition_penalty": 1.0,
+    "seed": 0,
+    "parallel_slots": 1,
+    "stops": [
+     "<|endoftext|>",
+     "<|endofmask|>",
+     "</s>",
+     "\nif __name__",
+     "\ndef main(",
+     "\nprint(",
+     "\n#",
+     "\n```"
+    ],
+    "eos_ids": [
+     151645,
+     151643
+    ]
+   }
+  },
+  "dataset": "mbpp",
+  "data_version": "primary",
+  "scoring": "raw",
+  "protocol": "qwen_eval",
+  "n_tasks": 399,
+  "pass1_base": 81.95,
+  "pass1_plus": 70.93,
+  "errors": {
+   "blocked": 1,
+   "passed": 282,
+   "plus_only": 45,
+   "wrong_output": 71
+  },
+  "n_blocked": 1,
+  "ttft_ms_mean": 75.4,
+  "decode_tps_mean": 42.73,
+  "decode_tps_std": 0.42,
+  "vram_peak_mib": 8412.0,
+  "load_s": 3.012,
+  "started": "2026-10-29T16:03:23+03:00",
+  "finished": "2026-10-29T16:04:27+03:00",
+  "env": {
+   "python": "3.12.15",
+   "sandbox_image": "quantbench/evalplus:0.4.0.dev2-qb2",
+   "sandbox_image_id": "sha256:57f666ab7ddebb9bc253108c5ee88d7146e547ec59634ff8a2d251f346e28718",
+   "gpu_before": {
+    "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "driver": "580.178.04",
+    "mem_total_mib": 12282,
+    "mem_used_mib": 787,
+    "power_limit_w": 80.0,
+    "power_w": 7.115,
+    "power_avg_w": 7.119,
+    "temp_c": 49,
+    "sm_clock_mhz": 210,
+    "mem_clock_mhz": 405,
+    "power_profile": "balanced"
+   },
+   "gpu": {
+    "vram_baseline_mib": 787,
+    "vram_loaded_mib": 7802,
+    "vram_peak_mib": 8412,
+    "sm_clock_mhz_min": 735,
+    "sm_clock_mhz_max": 2445,
+    "temp_c_max": 67,
+    "power_w_max": 150.6,
+    "n_samples": 41273
+   },
+   "worker": {
+    "event": "loaded",
+    "load_s": 3.012,
+    "backend": "llamacpp",
+    "server_cmd": [
+     "/home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-server",
+     "-m",
+     "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+     "--host",
+     "127.0.0.1",
+     "--port",
+     "39111",
+     "-c",
+     "4096",
+     "-np",
+     "1",
+     "-ngl",
+     "999",
+     "-fa",
+     "auto",
+     "--no-webui",
+     "--cache-reuse",
+     "0"
+    ],
+    "n_ctx": 4096,
+    "build": "b1-970b51c"
+   },
+   "dataset_files": {
+    "humaneval/primary": "HumanEvalPlus-v0.1.9.jsonl",
+    "humaneval/secondary": "HumanEvalPlus-v0.1.10.jsonl",
+    "mbpp/primary": "MbppPlus-v0.1.0.jsonl",
+    "mbpp/secondary": "MbppPlus-v0.2.0.jsonl"
+   }
+  }
+ },
+ {
+  "config": {
+   "artifact": "qwc14b-gguf-Q3_K_M-im-code_v1",
+   "model_path": "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+   "backend": "llamacpp",
+   "size": "14b",
+   "fmt": "gguf",
+   "level": "Q3_K_M",
+   "measured_bpw": 3.9752,
+   "options": {},
+   "accuracy_only": false,
+   "suite": "core",
+   "protocol": {
+    "name": "qwen_eval",
+    "ctx": 4096,
+    "max_new_tokens": 2048,
+    "temperature": 0.0,
+    "repetition_penalty": 1.0,
+    "seed": 0,
+    "parallel_slots": 1,
+    "stops": [
+     "<|endoftext|>",
+     "<|endofmask|>",
+     "</s>",
+     "\nif __name__",
+     "\ndef main(",
+     "\nprint(",
+     "\n#",
+     "\n```"
+    ],
+    "eos_ids": [
+     151645,
+     151643
+    ]
+   }
+  },
+  "dataset": "mbpp",
+  "data_version": "secondary",
+  "scoring": "sanitized",
+  "protocol": "qwen_eval",
+  "n_tasks": 378,
+  "pass1_base": 83.6,
+  "pass1_plus": 72.49,
+  "errors": {
+   "blocked": 1,
+   "passed": 273,
+   "plus_only": 43,
+   "runtime": 10,
+   "wrong_output": 51
+  },
+  "n_blocked": 1,
+  "ttft_ms_mean": 75.03,
+  "decode_tps_mean": 42.74,
+  "decode_tps_std": 0.42,
+  "vram_peak_mib": 8412.0,
+  "load_s": 3.012,
+  "started": "2026-10-29T16:03:23+03:00",
+  "finished": "2026-10-29T16:04:54+03:00",
+  "env": {
+   "python": "3.12.15",
+   "sandbox_image": "quantbench/evalplus:0.4.0.dev2-qb2",
+   "sandbox_image_id": "sha256:57f666ab7ddebb9bc253108c5ee88d7146e547ec59634ff8a2d251f346e28718",
+   "gpu_before": {
+    "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "driver": "580.178.04",
+    "mem_total_mib": 12282,
+    "mem_used_mib": 787,
+    "power_limit_w": 80.0,
+    "power_w": 7.115,
+    "power_avg_w": 7.119,
+    "temp_c": 49,
+    "sm_clock_mhz": 210,
+    "mem_clock_mhz": 405,
+    "power_profile": "balanced"
+   },
+   "gpu": {
+    "vram_baseline_mib": 787,
+    "vram_loaded_mib": 7802,
+    "vram_peak_mib": 8412,
+    "sm_clock_mhz_min": 735,
+    "sm_clock_mhz_max": 2445,
+    "temp_c_max": 67,
+    "power_w_max": 150.6,
+    "n_samples": 41273
+   },
+   "worker": {
+    "event": "loaded",
+    "load_s": 3.012,
+    "backend": "llamacpp",
+    "server_cmd": [
+     "/home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-server",
+     "-m",
+     "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+     "--host",
+     "127.0.0.1",
+     "--port",
+     "39111",
+     "-c",
+     "4096",
+     "-np",
+     "1",
+     "-ngl",
+     "999",
+     "-fa",
+     "auto",
+     "--no-webui",
+     "--cache-reuse",
+     "0"
+    ],
+    "n_ctx": 4096,
+    "build": "b1-970b51c"
+   },
+   "dataset_files": {
+    "humaneval/primary": "HumanEvalPlus-v0.1.9.jsonl",
+    "humaneval/secondary": "HumanEvalPlus-v0.1.10.jsonl",
+    "mbpp/primary": "MbppPlus-v0.1.0.jsonl",
+    "mbpp/secondary": "MbppPlus-v0.2.0.jsonl"
+   }
+  }
+ },
+ {
+  "config": {
+   "artifact": "qwc14b-gguf-Q3_K_M-im-code_v1",
+   "model_path": "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+   "backend": "llamacpp",
+   "size": "14b",
+   "fmt": "gguf",
+   "level": "Q3_K_M",
+   "measured_bpw": 3.9752,
+   "options": {},
+   "accuracy_only": false,
+   "suite": "core",
+   "protocol": {
+    "name": "qwen_eval",
+    "ctx": 4096,
+    "max_new_tokens": 2048,
+    "temperature": 0.0,
+    "repetition_penalty": 1.0,
+    "seed": 0,
+    "parallel_slots": 1,
+    "stops": [
+     "<|endoftext|>",
+     "<|endofmask|>",
+     "</s>",
+     "\nif __name__",
+     "\ndef main(",
+     "\nprint(",
+     "\n#",
+     "\n```"
+    ],
+    "eos_ids": [
+     151645,
+     151643
+    ]
+   }
+  },
+  "dataset": "mbpp",
+  "data_version": "secondary",
+  "scoring": "raw",
+  "protocol": "qwen_eval",
+  "n_tasks": 378,
+  "pass1_base": 83.6,
+  "pass1_plus": 72.49,
+  "errors": {
+   "blocked": 1,
+   "passed": 273,
+   "plus_only": 43,
+   "wrong_output": 61
+  },
+  "n_blocked": 1,
+  "ttft_ms_mean": 75.03,
+  "decode_tps_mean": 42.74,
+  "decode_tps_std": 0.42,
+  "vram_peak_mib": 8412.0,
+  "load_s": 3.012,
+  "started": "2026-10-29T16:03:23+03:00",
+  "finished": "2026-10-29T16:04:54+03:00",
+  "env": {
+   "python": "3.12.15",
+   "sandbox_image": "quantbench/evalplus:0.4.0.dev2-qb2",
+   "sandbox_image_id": "sha256:57f666ab7ddebb9bc253108c5ee88d7146e547ec59634ff8a2d251f346e28718",
+   "gpu_before": {
+    "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "driver": "580.178.04",
+    "mem_total_mib": 12282,
+    "mem_used_mib": 787,
+    "power_limit_w": 80.0,
+    "power_w": 7.115,
+    "power_avg_w": 7.119,
+    "temp_c": 49,
+    "sm_clock_mhz": 210,
+    "mem_clock_mhz": 405,
+    "power_profile": "balanced"
+   },
+   "gpu": {
+    "vram_baseline_mib": 787,
+    "vram_loaded_mib": 7802,
+    "vram_peak_mib": 8412,
+    "sm_clock_mhz_min": 735,
+    "sm_clock_mhz_max": 2445,
+    "temp_c_max": 67,
+    "power_w_max": 150.6,
+    "n_samples": 41273
+   },
+   "worker": {
+    "event": "loaded",
+    "load_s": 3.012,
+    "backend": "llamacpp",
+    "server_cmd": [
+     "/home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-server",
+     "-m",
+     "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+     "--host",
+     "127.0.0.1",
+     "--port",
+     "39111",
+     "-c",
+     "4096",
+     "-np",
+     "1",
+     "-ngl",
+     "999",
+     "-fa",
+     "auto",
+     "--no-webui",
+     "--cache-reuse",
+     "0"
+    ],
+    "n_ctx": 4096,
+    "build": "b1-970b51c"
+   },
+   "dataset_files": {
+    "humaneval/primary": "HumanEvalPlus-v0.1.9.jsonl",
+    "humaneval/secondary": "HumanEvalPlus-v0.1.10.jsonl",
+    "mbpp/primary": "MbppPlus-v0.1.0.jsonl",
+    "mbpp/secondary": "MbppPlus-v0.2.0.jsonl"
+   }
+  }
+ },
+ {
+  "config": {
+   "artifact": "qwc14b-gguf-Q3_K_M-im-code_v1",
+   "model_path": "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+   "backend": "llamacpp",
+   "size": "14b",
+   "fmt": "gguf",
+   "level": "Q3_K_M",
+   "measured_bpw": 3.9752,
+   "options": {},
+   "accuracy_only": false,
+   "suite": "core",
+   "protocol": {
+    "name": "qwen_eval",
+    "ctx": 4096,
+    "max_new_tokens": 2048,
+    "temperature": 0.0,
+    "repetition_penalty": 1.0,
+    "seed": 0,
+    "parallel_slots": 1,
+    "stops": [
+     "<|endoftext|>",
+     "<|endofmask|>",
+     "</s>",
+     "\nif __name__",
+     "\ndef main(",
+     "\nprint(",
+     "\n#",
+     "\n```"
+    ],
+    "eos_ids": [
+     151645,
+     151643
+    ]
+   }
+  },
+  "dataset": "bcb_full",
+  "data_version": "primary",
+  "scoring": "sanitized",
+  "protocol": "qwen_bigcodebench",
+  "n_tasks": 1140,
+  "pass1_base": 48.42,
+  "pass1_plus": 48.42,
+  "errors": {
+   "blocked": 14,
+   "passed": 552,
+   "repetition": 1,
+   "runtime": 311,
+   "timeout": 4,
+   "wrong_output": 258
+  },
+  "n_blocked": 14,
+  "ttft_ms_mean": 140.66,
+  "decode_tps_mean": 41.83,
+  "decode_tps_std": 0.52,
+  "vram_peak_mib": 8412.0,
+  "load_s": 3.012,
+  "started": "2026-10-29T16:03:23+03:00",
+  "finished": "2026-10-29T16:11:00+03:00",
+  "env": {
+   "python": "3.12.15",
+   "sandbox_image": "quantbench/evalplus:0.4.0.dev2-qb2",
+   "sandbox_image_id": "sha256:57f666ab7ddebb9bc253108c5ee88d7146e547ec59634ff8a2d251f346e28718",
+   "gpu_before": {
+    "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "driver": "580.178.04",
+    "mem_total_mib": 12282,
+    "mem_used_mib": 787,
+    "power_limit_w": 80.0,
+    "power_w": 7.115,
+    "power_avg_w": 7.119,
+    "temp_c": 49,
+    "sm_clock_mhz": 210,
+    "mem_clock_mhz": 405,
+    "power_profile": "balanced"
+   },
+   "gpu": {
+    "vram_baseline_mib": 787,
+    "vram_loaded_mib": 7802,
+    "vram_peak_mib": 8412,
+    "sm_clock_mhz_min": 735,
+    "sm_clock_mhz_max": 2445,
+    "temp_c_max": 67,
+    "power_w_max": 150.6,
+    "n_samples": 41273
+   },
+   "worker": {
+    "event": "loaded",
+    "load_s": 3.012,
+    "backend": "llamacpp",
+    "server_cmd": [
+     "/home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-server",
+     "-m",
+     "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+     "--host",
+     "127.0.0.1",
+     "--port",
+     "39111",
+     "-c",
+     "4096",
+     "-np",
+     "1",
+     "-ngl",
+     "999",
+     "-fa",
+     "auto",
+     "--no-webui",
+     "--cache-reuse",
+     "0"
+    ],
+    "n_ctx": 4096,
+    "build": "b1-970b51c"
+   },
+   "dataset_files": {
+    "humaneval/primary": "HumanEvalPlus-v0.1.9.jsonl",
+    "humaneval/secondary": "HumanEvalPlus-v0.1.10.jsonl",
+    "mbpp/primary": "MbppPlus-v0.1.0.jsonl",
+    "mbpp/secondary": "MbppPlus-v0.2.0.jsonl"
+   }
+  }
+ },
+ {
+  "config": {
+   "artifact": "qwc14b-gguf-Q3_K_M-im-code_v1",
+   "model_path": "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+   "backend": "llamacpp",
+   "size": "14b",
+   "fmt": "gguf",
+   "level": "Q3_K_M",
+   "measured_bpw": 3.9752,
+   "options": {},
+   "accuracy_only": false,
+   "suite": "core",
+   "protocol": {
+    "name": "qwen_eval",
+    "ctx": 4096,
+    "max_new_tokens": 2048,
+    "temperature": 0.0,
+    "repetition_penalty": 1.0,
+    "seed": 0,
+    "parallel_slots": 1,
+    "stops": [
+     "<|endoftext|>",
+     "<|endofmask|>",
+     "</s>",
+     "\nif __name__",
+     "\ndef main(",
+     "\nprint(",
+     "\n#",
+     "\n```"
+    ],
+    "eos_ids": [
+     151645,
+     151643
+    ]
+   }
+  },
+  "dataset": "bcb_hard",
+  "data_version": "primary",
+  "scoring": "sanitized",
+  "protocol": "qwen_bigcodebench",
+  "n_tasks": 148,
+  "pass1_base": 25.0,
+  "pass1_plus": 25.0,
+  "errors": {
+   "blocked": 1,
+   "passed": 37,
+   "runtime": 63,
+   "timeout": 2,
+   "wrong_output": 45
+  },
+  "n_blocked": 1,
+  "ttft_ms_mean": 151.97,
+  "decode_tps_mean": 41.71,
+  "decode_tps_std": 0.51,
+  "vram_peak_mib": 8412.0,
+  "load_s": 3.012,
+  "started": "2026-10-29T16:03:23+03:00",
+  "finished": "2026-10-29T16:15:17+03:00",
+  "env": {
+   "python": "3.12.15",
+   "sandbox_image": "quantbench/evalplus:0.4.0.dev2-qb2",
+   "sandbox_image_id": "sha256:57f666ab7ddebb9bc253108c5ee88d7146e547ec59634ff8a2d251f346e28718",
+   "gpu_before": {
+    "name": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "driver": "580.178.04",
+    "mem_total_mib": 12282,
+    "mem_used_mib": 787,
+    "power_limit_w": 80.0,
+    "power_w": 7.115,
+    "power_avg_w": 7.119,
+    "temp_c": 49,
+    "sm_clock_mhz": 210,
+    "mem_clock_mhz": 405,
+    "power_profile": "balanced"
+   },
+   "gpu": {
+    "vram_baseline_mib": 787,
+    "vram_loaded_mib": 7802,
+    "vram_peak_mib": 8412,
+    "sm_clock_mhz_min": 735,
+    "sm_clock_mhz_max": 2445,
+    "temp_c_max": 67,
+    "power_w_max": 150.6,
+    "n_samples": 41273
+   },
+   "worker": {
+    "event": "loaded",
+    "load_s": 3.012,
+    "backend": "llamacpp",
+    "server_cmd": [
+     "/home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-server",
+     "-m",
+     "/home/mekayevski/Desktop/projects/quantization/models/gguf/14b/qwc14b-gguf-Q3_K_M-im-code_v1.gguf",
+     "--host",
+     "127.0.0.1",
+     "--port",
+     "39111",
+     "-c",
+     "4096",
+     "-np",
+     "1",
+     "-ngl",
+     "999",
+     "-fa",
+     "auto",
+     "--no-webui",
+     "--cache-reuse",
+     "0"
+    ],
+    "n_ctx": 4096,
+    "build": "b1-970b51c"
+   },
+   "dataset_files": {
+    "humaneval/primary": "HumanEvalPlus-v0.1.9.jsonl",
+    "humaneval/secondary": "HumanEvalPlus-v0.1.10.jsonl",
+    "mbpp/primary": "MbppPlus-v0.1.0.jsonl",
+    "mbpp/secondary": "MbppPlus-v0.2.0.jsonl"
+   }
+  }
+ }
+]

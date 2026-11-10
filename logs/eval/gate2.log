@@ -1,0 +1,328 @@
+[qwc3b-gguf-BF16-nocal] 10/1140  0.7 min  eta 78.5 min
+[qwc3b-gguf-BF16-nocal] 20/1140  1.4 min  eta 79.2 min
+[qwc3b-gguf-BF16-nocal] 30/1140  1.9 min  eta 69.8 min
+[qwc3b-gguf-BF16-nocal] 40/1140  2.6 min  eta 72.0 min
+[qwc3b-gguf-BF16-nocal] 50/1140  3.4 min  eta 74.6 min
+[qwc3b-gguf-BF16-nocal] 60/1140  4.1 min  eta 73.2 min
+[qwc3b-gguf-BF16-nocal] 70/1140  4.7 min  eta 72.4 min
+[qwc3b-gguf-BF16-nocal] 80/1140  5.5 min  eta 72.8 min
+[qwc3b-gguf-BF16-nocal] 90/1140  6.6 min  eta 77.0 min
+[qwc3b-gguf-BF16-nocal] 100/1140  7.4 min  eta 76.7 min
+[qwc3b-gguf-BF16-nocal] 110/1140  8.2 min  eta 77.0 min
+[qwc3b-gguf-BF16-nocal] 120/1140  8.9 min  eta 75.4 min
+[qwc3b-gguf-BF16-nocal] 130/1140  9.6 min  eta 74.8 min
+[qwc3b-gguf-BF16-nocal] 140/1140  10.3 min  eta 73.6 min
+[qwc3b-gguf-BF16-nocal] 150/1140  10.9 min  eta 71.9 min
+[qwc3b-gguf-BF16-nocal] 160/1140  11.6 min  eta 71.0 min
+[qwc3b-gguf-BF16-nocal] 170/1140  12.2 min  eta 69.7 min
+[qwc3b-gguf-BF16-nocal] 180/1140  13.1 min  eta 69.6 min
+[qwc3b-gguf-BF16-nocal] 190/1140  13.8 min  eta 69.2 min
+[qwc3b-gguf-BF16-nocal] 200/1140  14.5 min  eta 68.3 min
+[qwc3b-gguf-BF16-nocal] 210/1140  15.2 min  eta 67.3 min
+[qwc3b-gguf-BF16-nocal] 220/1140  15.9 min  eta 66.6 min
+[qwc3b-gguf-BF16-nocal] 230/1140  16.5 min  eta 65.5 min
+[qwc3b-gguf-BF16-nocal] 240/1140  17.3 min  eta 64.9 min
+[qwc3b-gguf-BF16-nocal] 250/1140  18.0 min  eta 64.1 min
+[qwc3b-gguf-BF16-nocal] 260/1140  18.7 min  eta 63.3 min
+[qwc3b-gguf-BF16-nocal] 270/1140  19.5 min  eta 62.8 min
+[qwc3b-gguf-BF16-nocal] 280/1140  20.3 min  eta 62.4 min
+[qwc3b-gguf-BF16-nocal] 290/1140  21.0 min  eta 61.7 min
+[qwc3b-gguf-BF16-nocal] 300/1140  21.6 min  eta 60.6 min
+[qwc3b-gguf-BF16-nocal] 310/1140  22.5 min  eta 60.2 min
+[qwc3b-gguf-BF16-nocal] 320/1140  23.1 min  eta 59.3 min
+[qwc3b-gguf-BF16-nocal] 330/1140  23.7 min  eta 58.2 min
+[qwc3b-gguf-BF16-nocal] 340/1140  24.3 min  eta 57.3 min
+[qwc3b-gguf-BF16-nocal] 350/1140  25.0 min  eta 56.4 min
+[qwc3b-gguf-BF16-nocal] 360/1140  25.7 min  eta 55.7 min
+[qwc3b-gguf-BF16-nocal] 370/1140  26.3 min  eta 54.7 min
+[qwc3b-gguf-BF16-nocal] 380/1140  26.9 min  eta 53.8 min
+[qwc3b-gguf-BF16-nocal] 390/1140  27.6 min  eta 53.2 min
+[qwc3b-gguf-BF16-nocal] 400/1140  28.3 min  eta 52.4 min
+[qwc3b-gguf-BF16-nocal] 410/1140  29.0 min  eta 51.6 min
+[qwc3b-gguf-BF16-nocal] 420/1140  29.7 min  eta 50.9 min
+[qwc3b-gguf-BF16-nocal] 430/1140  30.4 min  eta 50.2 min
+[qwc3b-gguf-BF16-nocal] 440/1140  31.1 min  eta 49.5 min
+[qwc3b-gguf-BF16-nocal] 450/1140  31.9 min  eta 48.9 min
+[qwc3b-gguf-BF16-nocal] 460/1140  32.5 min  eta 48.0 min
+[qwc3b-gguf-BF16-nocal] 470/1140  33.1 min  eta 47.1 min
+[qwc3b-gguf-BF16-nocal] 480/1140  33.8 min  eta 46.5 min
+[qwc3b-gguf-BF16-nocal] 490/1140  34.8 min  eta 46.2 min
+[qwc3b-gguf-BF16-nocal] 500/1140  35.5 min  eta 45.4 min
+[qwc3b-gguf-BF16-nocal] 510/1140  36.2 min  eta 44.7 min
+[qwc3b-gguf-BF16-nocal] 520/1140  36.8 min  eta 43.9 min
+[qwc3b-gguf-BF16-nocal] 530/1140  37.6 min  eta 43.2 min
+[qwc3b-gguf-BF16-nocal] 540/1140  38.4 min  eta 42.7 min
+[qwc3b-gguf-BF16-nocal] 550/1140  38.9 min  eta 41.7 min
+[qwc3b-gguf-BF16-nocal] 560/1140  39.5 min  eta 40.9 min
+[qwc3b-gguf-BF16-nocal] 570/1140  40.3 min  eta 40.3 min
+[qwc3b-gguf-BF16-nocal] 580/1140  41.1 min  eta 39.6 min
+[qwc3b-gguf-BF16-nocal] 590/1140  41.8 min  eta 38.9 min
+[qwc3b-gguf-BF16-nocal] 600/1140  42.5 min  eta 38.3 min
+[qwc3b-gguf-BF16-nocal] 610/1140  43.1 min  eta 37.5 min
+[qwc3b-gguf-BF16-nocal] 620/1140  44.0 min  eta 36.9 min
+[qwc3b-gguf-BF16-nocal] 630/1140  44.6 min  eta 36.1 min
+[qwc3b-gguf-BF16-nocal] 640/1140  45.2 min  eta 35.3 min
+[qwc3b-gguf-BF16-nocal] 650/1140  45.7 min  eta 34.5 min
+[qwc3b-gguf-BF16-nocal] 660/1140  46.4 min  eta 33.8 min
+[qwc3b-gguf-BF16-nocal] 670/1140  47.1 min  eta 33.1 min
+[qwc3b-gguf-BF16-nocal] 680/1140  47.6 min  eta 32.2 min
+[qwc3b-gguf-BF16-nocal] 690/1140  48.1 min  eta 31.4 min
+[qwc3b-gguf-BF16-nocal] 700/1140  48.6 min  eta 30.6 min
+[qwc3b-gguf-BF16-nocal] 710/1140  49.1 min  eta 29.7 min
+[qwc3b-gguf-BF16-nocal] 720/1140  49.9 min  eta 29.1 min
+[qwc3b-gguf-BF16-nocal] 730/1140  50.5 min  eta 28.4 min
+[qwc3b-gguf-BF16-nocal] 740/1140  51.1 min  eta 27.6 min
+[qwc3b-gguf-BF16-nocal] 750/1140  51.8 min  eta 26.9 min
+[qwc3b-gguf-BF16-nocal] 760/1140  52.4 min  eta 26.2 min
+[qwc3b-gguf-BF16-nocal] 770/1140  53.2 min  eta 25.6 min
+[qwc3b-gguf-BF16-nocal] 780/1140  53.9 min  eta 24.9 min
+[qwc3b-gguf-BF16-nocal] 790/1140  54.7 min  eta 24.2 min
+[qwc3b-gguf-BF16-nocal] 800/1140  55.2 min  eta 23.5 min
+[qwc3b-gguf-BF16-nocal] 810/1140  55.9 min  eta 22.8 min
+[qwc3b-gguf-BF16-nocal] 820/1140  56.5 min  eta 22.1 min
+[qwc3b-gguf-BF16-nocal] 830/1140  57.2 min  eta 21.4 min
+[qwc3b-gguf-BF16-nocal] 840/1140  57.7 min  eta 20.6 min
+[qwc3b-gguf-BF16-nocal] 850/1140  58.5 min  eta 19.9 min
+[qwc3b-gguf-BF16-nocal] 860/1140  59.1 min  eta 19.2 min
+[qwc3b-gguf-BF16-nocal] 870/1140  59.6 min  eta 18.5 min
+[qwc3b-gguf-BF16-nocal] 880/1140  60.4 min  eta 17.8 min
+[qwc3b-gguf-BF16-nocal] 890/1140  61.1 min  eta 17.2 min
+[qwc3b-gguf-BF16-nocal] 900/1140  61.7 min  eta 16.5 min
+[qwc3b-gguf-BF16-nocal] 910/1140  62.6 min  eta 15.8 min
+[qwc3b-gguf-BF16-nocal] 920/1140  63.2 min  eta 15.1 min
+[qwc3b-gguf-BF16-nocal] 930/1140  63.7 min  eta 14.4 min
+[qwc3b-gguf-BF16-nocal] 940/1140  64.2 min  eta 13.7 min
+[qwc3b-gguf-BF16-nocal] 950/1140  65.0 min  eta 13.0 min
+[qwc3b-gguf-BF16-nocal] 960/1140  65.6 min  eta 12.3 min
+[qwc3b-gguf-BF16-nocal] 970/1140  66.4 min  eta 11.6 min
+[qwc3b-gguf-BF16-nocal] 980/1140  67.3 min  eta 11.0 min
+[qwc3b-gguf-BF16-nocal] 990/1140  68.1 min  eta 10.3 min
+[qwc3b-gguf-BF16-nocal] 1000/1140  68.8 min  eta 9.6 min
+[qwc3b-gguf-BF16-nocal] 1010/1140  69.6 min  eta 9.0 min
+[qwc3b-gguf-BF16-nocal] 1020/1140  70.5 min  eta 8.3 min
+[qwc3b-gguf-BF16-nocal] 1030/1140  71.3 min  eta 7.6 min
+[qwc3b-gguf-BF16-nocal] 1040/1140  72.0 min  eta 6.9 min
+[qwc3b-gguf-BF16-nocal] 1050/1140  72.9 min  eta 6.2 min
+[qwc3b-gguf-BF16-nocal] 1060/1140  73.8 min  eta 5.6 min
+[qwc3b-gguf-BF16-nocal] 1070/1140  74.6 min  eta 4.9 min
+[qwc3b-gguf-BF16-nocal] 1080/1140  75.3 min  eta 4.2 min
+[qwc3b-gguf-BF16-nocal] 1090/1140  76.0 min  eta 3.5 min
+[qwc3b-gguf-BF16-nocal] 1100/1140  76.7 min  eta 2.8 min
+[qwc3b-gguf-BF16-nocal] 1110/1140  77.4 min  eta 2.1 min
+[qwc3b-gguf-BF16-nocal] 1120/1140  78.3 min  eta 1.4 min
+[qwc3b-gguf-BF16-nocal] 1130/1140  79.0 min  eta 0.7 min
+[qwc3b-gguf-BF16-nocal] 1140/1140  79.8 min  eta 0.0 min
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:17: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:17: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:12: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:12: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:9: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:9: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:17: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:17: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:12: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:12: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\W'
+qwc3b-gguf-BF16-nocal                      bcb_full  primary   sanitized n=1140  base  33.8  plus  33.8  tps   59.6  blocked 70  {'blocked': 70, 'passed': 385, 'repetition': 2, 'runtime': 375, 'timeout': 5, 'truncation': 2, 'wrong_output': 301}
+qwc3b-gguf-BF16-nocal                      bcb_hard  primary   sanitized n=148  base  10.8  plus  10.8  tps   59.6  blocked 3  {'blocked': 3, 'passed': 16, 'runtime': 72, 'timeout': 2, 'truncation': 1, 'wrong_output': 54}
+[qwc7b-gguf-Q8_0-nocal] 10/1140  0.7 min  eta 74.7 min
+[qwc7b-gguf-Q8_0-nocal] 20/1140  1.5 min  eta 84.0 min
+[qwc7b-gguf-Q8_0-nocal] 30/1140  2.0 min  eta 74.1 min
+[qwc7b-gguf-Q8_0-nocal] 40/1140  3.0 min  eta 81.6 min
+[qwc7b-gguf-Q8_0-nocal] 50/1140  3.9 min  eta 85.0 min
+[qwc7b-gguf-Q8_0-nocal] 60/1140  4.7 min  eta 84.0 min
+[qwc7b-gguf-Q8_0-nocal] 70/1140  5.4 min  eta 82.9 min
+[qwc7b-gguf-Q8_0-nocal] 80/1140  6.3 min  eta 83.5 min
+[qwc7b-gguf-Q8_0-nocal] 90/1140  7.4 min  eta 86.3 min
+[qwc7b-gguf-Q8_0-nocal] 100/1140  8.3 min  eta 86.1 min
+[qwc7b-gguf-Q8_0-nocal] 110/1140  9.4 min  eta 87.9 min
+[qwc7b-gguf-Q8_0-nocal] 120/1140  10.3 min  eta 87.5 min
+[qwc7b-gguf-Q8_0-nocal] 130/1140  11.2 min  eta 86.9 min
+[qwc7b-gguf-Q8_0-nocal] 140/1140  12.0 min  eta 86.1 min
+[qwc7b-gguf-Q8_0-nocal] 150/1140  12.8 min  eta 84.3 min
+[qwc7b-gguf-Q8_0-nocal] 160/1140  13.7 min  eta 84.0 min
+[qwc7b-gguf-Q8_0-nocal] 170/1140  14.8 min  eta 84.5 min
+[qwc7b-gguf-Q8_0-nocal] 180/1140  15.6 min  eta 83.3 min
+[qwc7b-gguf-Q8_0-nocal] 190/1140  16.5 min  eta 82.6 min
+[qwc7b-gguf-Q8_0-nocal] 200/1140  17.5 min  eta 82.2 min
+[qwc7b-gguf-Q8_0-nocal] 210/1140  18.2 min  eta 80.7 min
+[qwc7b-gguf-Q8_0-nocal] 220/1140  19.3 min  eta 80.7 min
+[qwc7b-gguf-Q8_0-nocal] 230/1140  20.1 min  eta 79.7 min
+[qwc7b-gguf-Q8_0-nocal] 240/1140  21.2 min  eta 79.4 min
+[qwc7b-gguf-Q8_0-nocal] 250/1140  22.0 min  eta 78.4 min
+[qwc7b-gguf-Q8_0-nocal] 260/1140  22.9 min  eta 77.4 min
+[qwc7b-gguf-Q8_0-nocal] 270/1140  23.6 min  eta 76.0 min
+[qwc7b-gguf-Q8_0-nocal] 280/1140  24.4 min  eta 74.9 min
+[qwc7b-gguf-Q8_0-nocal] 290/1140  25.1 min  eta 73.7 min
+[qwc7b-gguf-Q8_0-nocal] 300/1140  25.9 min  eta 72.5 min
+[qwc7b-gguf-Q8_0-nocal] 310/1140  26.8 min  eta 71.6 min
+[qwc7b-gguf-Q8_0-nocal] 320/1140  27.5 min  eta 70.5 min
+[qwc7b-gguf-Q8_0-nocal] 330/1140  28.3 min  eta 69.4 min
+[qwc7b-gguf-Q8_0-nocal] 340/1140  28.9 min  eta 68.1 min
+[qwc7b-gguf-Q8_0-nocal] 350/1140  29.8 min  eta 67.2 min
+[qwc7b-gguf-Q8_0-nocal] 360/1140  30.7 min  eta 66.6 min
+[qwc7b-gguf-Q8_0-nocal] 370/1140  31.4 min  eta 65.3 min
+[qwc7b-gguf-Q8_0-nocal] 380/1140  32.2 min  eta 64.4 min
+[qwc7b-gguf-Q8_0-nocal] 390/1140  33.2 min  eta 63.8 min
+[qwc7b-gguf-Q8_0-nocal] 400/1140  34.0 min  eta 62.9 min
+[qwc7b-gguf-Q8_0-nocal] 410/1140  34.7 min  eta 61.8 min
+[qwc7b-gguf-Q8_0-nocal] 420/1140  35.7 min  eta 61.1 min
+[qwc7b-gguf-Q8_0-nocal] 430/1140  36.6 min  eta 60.5 min
+[qwc7b-gguf-Q8_0-nocal] 440/1140  37.4 min  eta 59.4 min
+[qwc7b-gguf-Q8_0-nocal] 450/1140  38.5 min  eta 59.0 min
+[qwc7b-gguf-Q8_0-nocal] 460/1140  39.5 min  eta 58.4 min
+[qwc7b-gguf-Q8_0-nocal] 470/1140  40.2 min  eta 57.3 min
+[qwc7b-gguf-Q8_0-nocal] 480/1140  41.1 min  eta 56.6 min
+[qwc7b-gguf-Q8_0-nocal] 490/1140  42.3 min  eta 56.1 min
+[qwc7b-gguf-Q8_0-nocal] 500/1140  43.2 min  eta 55.3 min
+[qwc7b-gguf-Q8_0-nocal] 510/1140  44.1 min  eta 54.5 min
+[qwc7b-gguf-Q8_0-nocal] 520/1140  44.8 min  eta 53.4 min
+[qwc7b-gguf-Q8_0-nocal] 530/1140  45.7 min  eta 52.6 min
+[qwc7b-gguf-Q8_0-nocal] 540/1140  46.5 min  eta 51.7 min
+[qwc7b-gguf-Q8_0-nocal] 550/1140  47.2 min  eta 50.6 min
+[qwc7b-gguf-Q8_0-nocal] 560/1140  48.0 min  eta 49.7 min
+[qwc7b-gguf-Q8_0-nocal] 570/1140  48.8 min  eta 48.8 min
+[qwc7b-gguf-Q8_0-nocal] 580/1140  49.6 min  eta 47.8 min
+[qwc7b-gguf-Q8_0-nocal] 590/1140  50.4 min  eta 47.0 min
+[qwc7b-gguf-Q8_0-nocal] 600/1140  51.3 min  eta 46.1 min
+[qwc7b-gguf-Q8_0-nocal] 610/1140  52.2 min  eta 45.3 min
+[qwc7b-gguf-Q8_0-nocal] 620/1140  53.6 min  eta 44.9 min
+[qwc7b-gguf-Q8_0-nocal] 630/1140  54.3 min  eta 44.0 min
+[qwc7b-gguf-Q8_0-nocal] 640/1140  55.1 min  eta 43.0 min
+[qwc7b-gguf-Q8_0-nocal] 650/1140  55.8 min  eta 42.0 min
+[qwc7b-gguf-Q8_0-nocal] 660/1140  56.8 min  eta 41.3 min
+[qwc7b-gguf-Q8_0-nocal] 670/1140  57.6 min  eta 40.4 min
+[qwc7b-gguf-Q8_0-nocal] 680/1140  58.3 min  eta 39.4 min
+[qwc7b-gguf-Q8_0-nocal] 690/1140  58.8 min  eta 38.3 min
+[qwc7b-gguf-Q8_0-nocal] 700/1140  59.4 min  eta 37.4 min
+[qwc7b-gguf-Q8_0-nocal] 710/1140  60.1 min  eta 36.4 min
+[qwc7b-gguf-Q8_0-nocal] 720/1140  60.7 min  eta 35.4 min
+[qwc7b-gguf-Q8_0-nocal] 730/1140  61.3 min  eta 34.4 min
+[qwc7b-gguf-Q8_0-nocal] 740/1140  61.8 min  eta 33.4 min
+[qwc7b-gguf-Q8_0-nocal] 750/1140  62.5 min  eta 32.5 min
+[qwc7b-gguf-Q8_0-nocal] 760/1140  63.3 min  eta 31.7 min
+[qwc7b-gguf-Q8_0-nocal] 770/1140  64.2 min  eta 30.8 min
+[qwc7b-gguf-Q8_0-nocal] 780/1140  65.0 min  eta 30.0 min
+[qwc7b-gguf-Q8_0-nocal] 790/1140  65.9 min  eta 29.2 min
+[qwc7b-gguf-Q8_0-nocal] 800/1140  66.5 min  eta 28.3 min
+[qwc7b-gguf-Q8_0-nocal] 810/1140  67.3 min  eta 27.4 min
+[qwc7b-gguf-Q8_0-nocal] 820/1140  68.0 min  eta 26.6 min
+[qwc7b-gguf-Q8_0-nocal] 830/1140  68.7 min  eta 25.6 min
+[qwc7b-gguf-Q8_0-nocal] 840/1140  69.4 min  eta 24.8 min
+[qwc7b-gguf-Q8_0-nocal] 850/1140  70.2 min  eta 23.9 min
+[qwc7b-gguf-Q8_0-nocal] 860/1140  70.9 min  eta 23.1 min
+[qwc7b-gguf-Q8_0-nocal] 870/1140  71.6 min  eta 22.2 min
+[qwc7b-gguf-Q8_0-nocal] 880/1140  72.5 min  eta 21.4 min
+[qwc7b-gguf-Q8_0-nocal] 890/1140  73.3 min  eta 20.6 min
+[qwc7b-gguf-Q8_0-nocal] 900/1140  74.1 min  eta 19.8 min
+[qwc7b-gguf-Q8_0-nocal] 910/1140  74.8 min  eta 18.9 min
+[qwc7b-gguf-Q8_0-nocal] 920/1140  75.7 min  eta 18.1 min
+[qwc7b-gguf-Q8_0-nocal] 930/1140  76.3 min  eta 17.2 min
+[qwc7b-gguf-Q8_0-nocal] 940/1140  76.9 min  eta 16.4 min
+[qwc7b-gguf-Q8_0-nocal] 950/1140  77.9 min  eta 15.6 min
+[qwc7b-gguf-Q8_0-nocal] 960/1140  78.6 min  eta 14.7 min
+[qwc7b-gguf-Q8_0-nocal] 970/1140  79.5 min  eta 13.9 min
+[qwc7b-gguf-Q8_0-nocal] 980/1140  80.5 min  eta 13.1 min
+[qwc7b-gguf-Q8_0-nocal] 990/1140  81.5 min  eta 12.4 min
+[qwc7b-gguf-Q8_0-nocal] 1000/1140  82.3 min  eta 11.5 min
+[qwc7b-gguf-Q8_0-nocal] 1010/1140  83.3 min  eta 10.7 min
+[qwc7b-gguf-Q8_0-nocal] 1020/1140  84.1 min  eta 9.9 min
+[qwc7b-gguf-Q8_0-nocal] 1030/1140  85.1 min  eta 9.1 min
+[qwc7b-gguf-Q8_0-nocal] 1040/1140  86.0 min  eta 8.3 min
+[qwc7b-gguf-Q8_0-nocal] 1050/1140  86.9 min  eta 7.4 min
+[qwc7b-gguf-Q8_0-nocal] 1060/1140  88.0 min  eta 6.6 min
+[qwc7b-gguf-Q8_0-nocal] 1070/1140  89.0 min  eta 5.8 min
+[qwc7b-gguf-Q8_0-nocal] 1080/1140  89.9 min  eta 5.0 min
+[qwc7b-gguf-Q8_0-nocal] 1090/1140  90.8 min  eta 4.2 min
+[qwc7b-gguf-Q8_0-nocal] 1100/1140  91.7 min  eta 3.3 min
+[qwc7b-gguf-Q8_0-nocal] 1110/1140  92.4 min  eta 2.5 min
+[qwc7b-gguf-Q8_0-nocal] 1120/1140  93.0 min  eta 1.7 min
+[qwc7b-gguf-Q8_0-nocal] 1130/1140  93.8 min  eta 0.8 min
+[qwc7b-gguf-Q8_0-nocal] 1140/1140  94.5 min  eta 0.0 min
+<unknown>:21: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:10: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:27: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:27: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:17: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:17: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:12: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:12: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:9: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:9: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:21: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:27: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:27: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:17: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:17: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:12: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:12: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:14: SyntaxWarning: invalid escape sequence '\W'
+qwc7b-gguf-Q8_0-nocal                      bcb_full  primary   sanitized n=1140  base  38.8  plus  38.8  tps   49.6  blocked 84  {'blocked': 84, 'passed': 442, 'runtime': 335, 'timeout': 4, 'wrong_output': 275}
+qwc7b-gguf-Q8_0-nocal                      bcb_hard  primary   sanitized n=148  base  16.2  plus  16.2  tps   49.5  blocked 3  {'blocked': 3, 'passed': 24, 'runtime': 73, 'timeout': 1, 'wrong_output': 47}
+exit 0

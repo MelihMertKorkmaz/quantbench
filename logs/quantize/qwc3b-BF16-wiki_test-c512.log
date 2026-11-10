@@ -1,0 +1,16 @@
+
+# 2026-10-27T19:08:40+03:00
+$ /home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-perplexity -m /home/mekayevski/Desktop/projects/quantization/work/gguf/3b/qwc3b-gguf-BF16-nocal.gguf -f /home/mekayevski/Desktop/projects/quantization/data/eval_text/wiki_test.txt -c 512 --chunks 50 -ngl auto --kl-divergence-base /home/mekayevski/Desktop/projects/quantization/work/gguf/3b/kld/qwc3b-BF16-wiki_test-c512.kld
+0.00.657.581 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.01.340.928 I cmn          init: llama threadpool init, n_threads = 8
+0.01.403.479 I 
+0.01.403.572 I system_info: n_threads = 8 (n_threads_batch = 8) / 32 | CUDA : ARCHS = 890 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.01.403.649 I perplexity: saving all logits to /home/mekayevski/Desktop/projects/quantization/work/gguf/3b/kld/qwc3b-BF16-wiki_test-c512.kld
+0.01.403.660 I perplexity: tokenizing the input ..
+0.02.154.708 I perplexity: tokenization took 751.04 ms
+0.02.154.851 I perplexity: calculating perplexity over 50 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.02.960.728 I perplexity: 0.73 seconds per pass - ETA 0.15 minutes
+[1]7.5643,[2]10.5371,[3]10.0721,[4]10.1480,[5]10.3932,[6]10.5941,[7]10.8304,[8]11.4415,[9]11.9973,[10]12.4721,[11]12.4178,[12]12.6273,[13]13.0940,[14]12.6157,[15]12.4079,[16]12.5672,[17]11.7496,[18]11.8703,[19]11.6720,[20]11.7107,[21]11.3371,[22]11.3420,[23]10.8357,[24]10.3263,[25]10.0522,[26]9.8042,[27]9.5133,[28]9.3746,[29]9.4360,[30]9.3851,[31]9.3020,[32]9.2991,[33]9.1650,[34]9.1812,[35]9.2631,[36]9.3573,[37]9.5146,[38]9.5629,[39]9.4963,[40]9.5610,[41]9.5774,[42]9.5756,[43]9.6237,[44]9.5993,[45]9.6125,[46]9.5863,[47]9.7647,[48]9.8513,[49]9.7884,[50]9.8660,
+0.09.575.222 I Final estimate: PPL = 9.8660 +/- 0.24648
+
+# exit 0

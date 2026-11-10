@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/mekayevski/Desktop/projects/quantization/harness/workers/llamacpp.py", line 99, in <module>
+    serve(LlamaCppRunner(), sys.argv[1])
+  File "/home/mekayevski/Desktop/projects/quantization/harness/runners/base.py", line 91, in serve
+    for raw in sys.stdin:
+               ^^^^^^^^^
+KeyboardInterrupt

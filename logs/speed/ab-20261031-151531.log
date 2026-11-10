@@ -1,0 +1,20 @@
+=== A: powermode bench
+profile:           bench
+ppd profile:       performance
+platform profile:  max-power
+turbo:             enabled
+governor:          performance
+EPP:               performance
+min/max perf %:    100 / 100
+clock lock:        none
+uncore min/max:    800 / 4800 MHz
+AC power:          yes
+P-core clock:      1970 MHz avg (CPUs 0-15)
+E-core clock:      2046 MHz avg (CPUs 16-31)
+package temp:      56 °C
+power.limit [W]
+[N/A]
+log: logs/speed/speed-20261031-151728.log
+power profile performance, platform max-power, GPU power limit 80 W
+power profile 'performance', GPU limit 80 W: run `powermode bench` (or fixed) first (or pass --allow-balanced for a test run)
+scripts/run_speed.sh failed with exit status 1.

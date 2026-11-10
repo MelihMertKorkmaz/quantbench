@@ -1,0 +1,5 @@
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (51200 > 32768). Running this sequence through the model will result in indexing errors
+layer  AWQ rel err  RTN rel err  AWQ / RTN
+    0       0.0980       0.0993       0.99
+   18       0.1577       0.1691       0.93
+   35       0.0926       0.1132       0.82

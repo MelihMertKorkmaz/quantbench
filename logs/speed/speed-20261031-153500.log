@@ -1,0 +1,12 @@
+power profile performance, platform max-power, GPU power limit 80 W
+qwc3b-gguf-Q4_K_M-nocal                    llamacpp TTFT    71.6 +-   0.8 ms   decode  146.5 +-  0.4 tok/s   peak VRAM   2300 MiB   pass 1  start 42 C  power-capped 6.93 s
+qwc3b-exl2-4.0bpw-code_v1                  exl2     TTFT    72.8 +-   0.5 ms   decode  133.5 +-  1.1 tok/s   peak VRAM   3788 MiB   pass 1  start 46 C  power-capped 3.22 s
+power profile performance, platform max-power, GPU power limit 80 W
+qwc7b-gguf-Q8_0-nocal                      llamacpp TTFT   141.9 +-   0.9 ms   decode   49.0 +-  0.1 tok/s   peak VRAM   7768 MiB   pass 1  start 46 C  power-capped 19.66 s
+power profile performance, platform max-power, GPU power limit 80 W
+power profile performance, platform max-power, GPU power limit 80 W
+power profile performance, platform max-power, GPU power limit 80 W
+qwc7b-gguf-Q8_0-nocal                      llamacpp TTFT   142.8 +-   1.4 ms   decode   49.0 +-  0.1 tok/s   peak VRAM   7768 MiB   pass 2  start 48 C  power-capped 18.51 s
+power profile performance, platform max-power, GPU power limit 80 W
+qwc3b-exl2-4.0bpw-code_v1                  exl2     TTFT    73.9 +-   0.5 ms   decode  133.2 +-  1.0 tok/s   peak VRAM   3010 MiB   pass 2  start 50 C  power-capped 2.77 s
+qwc3b-gguf-Q4_K_M-nocal                    llamacpp TTFT    72.5 +-   0.8 ms   decode  146.7 +-  0.3 tok/s   peak VRAM   2300 MiB   pass 2  start 50 C  power-capped 6.97 s

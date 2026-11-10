@@ -1,0 +1,8 @@
+qwc3b-gguf-BF16-nocal                      humaneval primary   sanitized n=164  base  82.9  plus  79.3  tps   59.9  blocked 0  {'passed': 130, 'plus_only': 6, 'runtime': 3, 'wrong_output': 25}
+qwc3b-gguf-BF16-nocal                      humaneval primary   raw       n=164  base  82.9  plus  79.3  tps   59.9  blocked 0  {'passed': 130, 'plus_only': 6, 'wrong_output': 28}
+qwc3b-gguf-BF16-nocal                      humaneval secondary sanitized n=164  base  82.9  plus  79.3  tps   59.9  blocked 0  {'passed': 130, 'plus_only': 6, 'runtime': 3, 'wrong_output': 25}
+qwc3b-gguf-BF16-nocal                      humaneval secondary raw       n=164  base  82.9  plus  79.3  tps   59.9  blocked 0  {'passed': 130, 'plus_only': 6, 'wrong_output': 28}
+qwc3b-gguf-BF16-nocal                      mbpp      primary   sanitized n=399  base  73.9  plus  63.2  tps   60.2  blocked 0  {'passed': 251, 'plus_only': 44, 'runtime': 18, 'wrong_output': 86}
+qwc3b-gguf-BF16-nocal                      mbpp      primary   raw       n=399  base  74.2  plus  63.2  tps   60.2  blocked 0  {'passed': 252, 'plus_only': 44, 'wrong_output': 103}
+qwc3b-gguf-BF16-nocal                      mbpp      secondary sanitized n=378  base  74.6  plus  63.5  tps   60.2  blocked 0  {'passed': 238, 'plus_only': 44, 'runtime': 19, 'wrong_output': 77}
+qwc3b-gguf-BF16-nocal                      mbpp      secondary raw       n=378  base  74.9  plus  63.5  tps   60.2  blocked 0  {'passed': 239, 'plus_only': 44, 'wrong_output': 95}

@@ -1,0 +1,169 @@
+\begin{thebibliography}{10}
+
+\bibitem{afrin2025dealbreaker}
+S.~Afrin, B.~Xu, and A.~Mastropaolo, ``Is quantization a deal-breaker?
+  {E}mpirical insights from large code models,'' in {\em Proc. IEEE Int. Conf.
+  on Software Maintenance and Evolution (ICSME)}, pp.~1--13, 2025.
+\newblock doi:10.1109/ICSME64153.2025.00049.
+
+\bibitem{haque2025secure}
+M.~N. Haque, E.~Lin, L.~Arkoh, B.~Tadesse, and B.~Xu, ``Secure or suspect?
+  {I}nvestigating package hallucinations of shell command in original and
+  quantized {LLMs}.'' arXiv:2512.08213, 2025.
+
+\bibitem{egashira2025gguf}
+K.~Egashira, R.~Staab, M.~Vero, J.~He, and M.~Vechev, ``Mind the gap: A
+  practical attack on {GGUF} quantization,'' in {\em Proc. 42nd Int. Conf. on
+  Machine Learning (ICML), PMLR}, vol.~267, pp.~15038--15065, 2025.
+
+\bibitem{jin2024comprehensive}
+R.~Jin, J.~Du, W.~Huang, W.~Liu, J.~Luan, B.~Wang, and D.~Xiong, ``A
+  comprehensive evaluation of quantization strategies for large language
+  models,'' in {\em Findings of the Association for Computational Linguistics:
+  ACL 2024}, pp.~12186--12215, 2024.
+\newblock doi:10.18653/v1/2024.findings-acl.726.
+
+\bibitem{williams2024calibration}
+M.~Williams and N.~Aletras, ``On the impact of calibration data in
+  post-training quantization and pruning,'' in {\em Proc. 62nd Annual Meeting
+  of the Association for Computational Linguistics (ACL)}, pp.~10100--10118,
+  2024.
+\newblock doi:10.18653/v1/2024.acl-long.544.
+
+\bibitem{wei2023greener}
+X.~Wei, S.~K. Gonugondla, S.~Wang, W.~Ahmad, B.~Ray, H.~Qian, {\em et~al.},
+  ``Towards greener yet powerful code generation via quantization: An empirical
+  study,'' in {\em Proc. 31st ACM Joint European Software Engineering Conf. and
+  Symp. on the Foundations of Software Engineering (ESEC/FSE)}, pp.~224--236,
+  2023.
+\newblock doi:10.1145/3611643.3616302.
+
+\bibitem{xiao2023smoothquant}
+G.~Xiao, J.~Lin, M.~Seznec, H.~Wu, J.~Demouth, and S.~Han, ``{SmoothQuant}:
+  Accurate and efficient post-training quantization for large language
+  models,'' in {\em Proc. 40th Int. Conf. on Machine Learning (ICML), PMLR},
+  vol.~202, pp.~38087--38099, 2023.
+
+\bibitem{frantar2023gptq}
+E.~Frantar, S.~Ashkboos, T.~Hoefler, and D.~Alistarh, ``{GPTQ}: Accurate
+  post-training quantization for generative pre-trained transformers,'' in {\em
+  Proc. Int. Conf. on Learning Representations (ICLR)}, 2023.
+
+\bibitem{kurtic2025bf16}
+E.~Kurti{\'c}, A.~Marques, S.~Pandit, M.~Kurtz, and D.~Alistarh, ``{`Give Me
+  BF16 or Give Me Death'? Accuracy-Performance Trade-Offs in LLM
+  Quantization},'' in {\em Proc. 63rd Annual Meeting of the Association for
+  Computational Linguistics (ACL)}, pp.~26872--26886, 2025.
+\newblock doi:10.18653/v1/2025.acl-long.1304.
+
+\bibitem{lin2024awq}
+J.~Lin, J.~Tang, H.~Tang, S.~Yang, W.-M. Chen, W.-C. Wang, {\em et~al.},
+  ``{AWQ}: Activation-aware weight quantization for on-device {LLM} compression
+  and acceleration,'' in {\em Proc. Machine Learning and Systems (MLSys)},
+  vol.~6, pp.~87--100, 2024.
+
+\bibitem{llamacpp}
+G.~Gerganov {\em et~al.}, ``llama.cpp: {LLM} inference in {C/C++}.''
+  \url{https://github.com/ggml-org/llama.cpp}, 2026.
+
+\bibitem{kurt2026llamacpp}
+U.~Kurt, ``Which quantization should {I} use? {A} unified evaluation of
+  llama.cpp quantization on {Llama-3.1-8B-Instruct}.'' arXiv:2601.14277, 2026.
+
+\bibitem{patodiya2026broken}
+A.~Patodiya, ``Broken on arrival: Non-functional quantized {LLM} artifacts in
+  public model registries and how to catch them.'' arXiv:2609.05881v3, 2026.
+
+\bibitem{exllamav2}
+turboderp, ``{ExLlamaV2}.'' \url{https://github.com/turboderp-org/exllamav2},
+  2026.
+
+\bibitem{egiazarian2024aqlm}
+V.~Egiazarian, A.~Panferov, D.~Kuznedelev, E.~Frantar, A.~Babenko, and
+  D.~Alistarh, ``Extreme compression of large language models via additive
+  quantization,'' in {\em Proc. 41st Int. Conf. on Machine Learning (ICML),
+  PMLR}, vol.~235, pp.~12284--12303, 2024.
+
+\bibitem{tseng2024quipsharp}
+A.~Tseng, J.~Chee, Q.~Sun, V.~Kuleshov, and C.~De~Sa, ``{QuIP\#}: Even better
+  {LLM} quantization with {Hadamard} incoherence and lattice codebooks,'' in
+  {\em Proc. 41st Int. Conf. on Machine Learning (ICML), PMLR}, vol.~235,
+  pp.~48630--48656, 2024.
+
+\bibitem{afrin2026confidence}
+S.~Afrin, M.~Z. Haque, and A.~Mastropaolo, ``Quantize with confidence? {A}n
+  empirical study of quantization for code generation.'' arXiv:2607.14181,
+  2026.
+
+\bibitem{dettmers2023qlora}
+T.~Dettmers, A.~Pagnoni, A.~Holtzman, and L.~Zettlemoyer, ``{QLoRA}: Efficient
+  finetuning of quantized {LLMs},'' in {\em Advances in Neural Information
+  Processing Systems (NeurIPS)}, vol.~36, 2023.
+
+\bibitem{vallecillos2026apr}
+F.~Vallecillos-Ruiz, G.~d'Aloisio, M.~Hort, L.~Traini, A.~Di~Marco, and
+  L.~Moonen, ``Smaller models, unexpected costs: Trade-offs in {LLM}
+  quantization for automated program repair.'' in Proc. 42nd IEEE Int. Conf. on
+  Software Maintenance and Evolution (ICSME), 2026. arXiv:2606.27205v2, 2026.
+
+\bibitem{badri2023hqq}
+H.~Badri and A.~Shaji, ``Half-quadratic quantization of large machine learning
+  models.'' \url{https://mobiusml.github.io/hqq_blog/}, 2023.
+
+\bibitem{alizadeh2026cost}
+N.~Alizadeh, B.~Belchev, N.~Saurabh, P.~Kelbert, and F.~Castor, ``The cost of
+  {AI}-assisted coding: An extensive investigation of energy vs. accuracy in
+  language models,'' {\em Empirical Software Engineering}, vol.~32, no.~2,
+  p.~Art. 69, 2026.
+\newblock doi:10.1007/s10664-026-10984-3. Extends the MSR 2025 paper, pp.
+  725--736.
+
+\bibitem{giagnorio2025quant}
+A.~Giagnorio, A.~Mastropaolo, S.~Afrin, M.~Di~Penta, and G.~Bavota,
+  ``Evaluating the impact of post-training quantization on large language
+  models for code generation,'' in {\em Proc. 34th IEEE/ACM Int. Conf. on
+  Program Comprehension (ICPC)}, pp.~195--206, 2026.
+\newblock doi:10.1145/3794763.3794810.
+
+\bibitem{melin2026peril}
+E.~L. Melin, A.~J. Torek, N.~U. Eisty, and C.~Kennington, ``Precision or peril:
+  A {PoC} of {Python} code quality from quantized large language models,'' in
+  {\em Proc. 1st Int. Workshop on AI for Software Quality Evaluation (AI-SQE)},
+  pp.~29--37, 2026.
+\newblock doi:10.1145/3786175.3788343.
+
+\bibitem{nyamsuren2024lua}
+E.~Nyamsuren, ``Evaluating quantized large language models for code generation
+  on low-resource language benchmarks,'' {\em Journal of Computer Languages},
+  vol.~84, p.~101351, 2025.
+\newblock doi:10.1016/j.cola.2025.101351.
+
+\bibitem{hui2024qwen25coder}
+B.~Hui, J.~Yang, Z.~Cui, J.~Yang, {\em et~al.}, ``{Qwen2.5-Coder} technical
+  report.'' arXiv:2409.12186, 2024.
+
+\bibitem{dettmers2023kbit}
+T.~Dettmers and L.~Zettlemoyer, ``The case for 4-bit precision: k-bit inference
+  scaling laws,'' in {\em Proc. 40th Int. Conf. on Machine Learning (ICML),
+  PMLR}, vol.~202, pp.~7750--7774, 2023.
+
+\bibitem{liu2023evalplus}
+J.~Liu, C.~S. Xia, Y.~Wang, and L.~Zhang, ``Is your code generated by {ChatGPT}
+  really correct? {R}igorous evaluation of large language models for code
+  generation,'' in {\em Advances in Neural Information Processing Systems
+  (NeurIPS)}, vol.~36, pp.~21558--21572, 2023.
+
+\bibitem{oobabooga2023compare}
+oobabooga, ``A detailed comparison between {GPTQ}, {AWQ}, {EXL2}, q4\_k\_m,
+  q4\_k\_s, and load\_in\_4bit: Perplexity, {VRAM}, speed, model size, and
+  loading time.'' Blog post,
+  \url{https://oobabooga.github.io/blog/posts/gptq-awq-exl2-llamacpp/}, 2023.
+
+\bibitem{liu2024emergent}
+P.~Liu, Z.~Liu, Z.-F. Gao, D.~Gao, W.~X. Zhao, Y.~Li, B.~Ding, and J.-R. Wen,
+  ``Do emergent abilities exist in quantized large language models: An
+  empirical study,'' in {\em Proc. Joint Int. Conf. on Computational
+  Linguistics, Language Resources and Evaluation (LREC-COLING)},
+  pp.~5174--5190, 2024.
+
+\end{thebibliography}

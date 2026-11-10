@@ -1,0 +1,93 @@
+=== models/exl2/7b/qwc7b-exl2-2.5bpw-code_v1
+```python
+def is_palindrome(s):
+    cleaned = ''.join(char.lower() for char in s if char.isalnum())
+    return cleaned == cleaned[::-1]
+```
+[0.71s]
+PPL qwc7b-exl2-2.5bpw-code_v1 code_heldout.txt 2.2909 (50 chunks, 12800 tokens)
+PPL qwc7b-exl2-2.5bpw-code_v1 wiki_test.txt 12.9153 (50 chunks, 12800 tokens)
+=== models/exl2/7b/qwc7b-exl2-2.5bpw-wiki_v1
+```python
+def is_palindrome(s):
+    cleaned = ''.join(c.lower() for c in s if c.isalnum())
+    return cleaned == cleaned[::-1]
+```
+[0.69s]
+PPL qwc7b-exl2-2.5bpw-wiki_v1 code_heldout.txt 2.3838 (50 chunks, 12800 tokens)
+PPL qwc7b-exl2-2.5bpw-wiki_v1 wiki_test.txt 11.0291 (50 chunks, 12800 tokens)
+=== models/exl2/7b/qwc7b-exl2-3.0bpw-code_v1
+```python
+import re
+
+def is_palindrome(s):
+    cleaned = re.sub(r'[^a-zA-Z0-9]', '', s).lower()
+    return cleaned == cleaned[::-1]
+```
+[0.81s]
+PPL qwc7b-exl2-3.0bpw-code_v1 code_heldout.txt 2.2546 (50 chunks, 12800 tokens)
+PPL qwc7b-exl2-3.0bpw-code_v1 wiki_test.txt 11.2933 (50 chunks, 12800 tokens)
+=== models/exl2/7b/qwc7b-exl2-3.0bpw-wiki_v1
+```python
+def is_palindrome(s):
+    # Filter out non-alphanumeric characters and convert to lowercase
+    filtered_chars = [char.lower() for char in s if char.isalnum()]
+    # Create a string from the filtered characters
+    filtered_str = ''.join(filtered_chars)
+    # Check if the string is equal to its reverse
+    return filtered_str == filtered_str[::-1]
+```
+[1.24s]
+PPL qwc7b-exl2-3.0bpw-wiki_v1 code_heldout.txt 2.2369 (50 chunks, 12800 tokens)
+PPL qwc7b-exl2-3.0bpw-wiki_v1 wiki_test.txt 9.8423 (50 chunks, 12800 tokens)
+=== models/exl2/7b/qwc7b-exl2-4.0bpw-code_v1
+```python
+import re
+
+def is_palindrome(s):
+    cleaned = re.sub(r'[^A-Za-z0-9]', '', s).lower()
+    return cleaned == cleaned[::-1]
+```
+[0.92s]
+PPL qwc7b-exl2-4.0bpw-code_v1 code_heldout.txt 2.2054 (50 chunks, 12800 tokens)
+PPL qwc7b-exl2-4.0bpw-code_v1 wiki_test.txt 9.5363 (50 chunks, 12800 tokens)
+=== models/exl2/7b/qwc7b-exl2-6.0bpw-code_v1
+```python
+import re
+
+def is_palindrome(s):
+    cleaned = re.sub(r'[^A-Za-z0-9]', '', s).lower()
+    return cleaned == cleaned[::-1]
+```
+[1.09s]
+PPL qwc7b-exl2-6.0bpw-code_v1 code_heldout.txt 2.1887 (50 chunks, 12800 tokens)
+PPL qwc7b-exl2-6.0bpw-code_v1 wiki_test.txt 9.2112 (50 chunks, 12800 tokens)
+=== models/exl2/7b/qwc7b-exl2-8.0bpw-code_v1
+```python
+import re
+
+def is_palindrome(s):
+    cleaned = re.sub(r'[^A-Za-z0-9]', '', s).lower()
+    return cleaned == cleaned[::-1]
+```
+[1.29s]
+PPL qwc7b-exl2-8.0bpw-code_v1 code_heldout.txt 2.1895 (50 chunks, 12800 tokens)
+PPL qwc7b-exl2-8.0bpw-code_v1 wiki_test.txt 9.1778 (50 chunks, 12800 tokens)
+=== models/exl2/14b/qwc14b-exl2-3.0bpw-code_v1
+```python
+def is_palindrome(s):
+    s = ''.join(c for c in s if c.isalnum()).lower()
+    return s == s[::-1]
+```
+[1.13s]
+PPL qwc14b-exl2-3.0bpw-code_v1 code_heldout.txt 2.2456 (50 chunks, 12800 tokens)
+PPL qwc14b-exl2-3.0bpw-code_v1 wiki_test.txt 9.1235 (50 chunks, 12800 tokens)
+=== models/exl2/14b/qwc14b-exl2-4.0bpw-code_v1
+```python
+def is_palindrome(s):
+    s = ''.join(c for c in s if c.isalnum()).lower()
+    return s == s[::-1]
+```
+[1.37s]
+PPL qwc14b-exl2-4.0bpw-code_v1 code_heldout.txt 2.1975 (50 chunks, 12800 tokens)
+PPL qwc14b-exl2-4.0bpw-code_v1 wiki_test.txt 7.8220 (50 chunks, 12800 tokens)

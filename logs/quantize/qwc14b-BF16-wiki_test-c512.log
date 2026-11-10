@@ -1,0 +1,16 @@
+
+# 2026-10-25T16:54:28+03:00
+$ /home/mekayevski/Desktop/projects/quantization/tools/llama.cpp/build/bin/llama-perplexity -m /home/mekayevski/Desktop/projects/quantization/work/gguf/14b/qwc14b-gguf-BF16-nocal.gguf -f /home/mekayevski/Desktop/projects/quantization/data/eval_text/wiki_test.txt -c 512 --chunks 50 -ngl auto --kl-divergence-base /home/mekayevski/Desktop/projects/quantization/work/gguf/14b/kld/qwc14b-BF16-wiki_test-c512.kld
+0.01.223.576 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.08.121.837 I cmn          init: llama threadpool init, n_threads = 8
+0.10.291.942 I 
+0.10.292.173 I system_info: n_threads = 8 (n_threads_batch = 8) / 32 | CUDA : ARCHS = 890 | USE_GRAPHS = 1 | FA_QUANTS = q4_0-q4_0,q8_0-q8_0,f16-f16,bf16-bf16 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.10.292.906 I perplexity: saving all logits to /home/mekayevski/Desktop/projects/quantization/work/gguf/14b/kld/qwc14b-BF16-wiki_test-c512.kld
+0.10.292.984 I perplexity: tokenizing the input ..
+0.11.077.581 I perplexity: tokenization took 784.591 ms
+0.11.077.674 I perplexity: calculating perplexity over 50 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.18.041.796 I perplexity: 6.92 seconds per pass - ETA 1.43 minutes
+[1]5.8267,[2]8.1241,[3]6.9816,[4]6.7597,[5]7.0719,[6]7.2316,[7]7.4106,[8]7.7721,[9]8.1212,[10]8.4213,[11]8.4037,[12]8.5670,[13]8.9179,[14]8.6218,[15]8.6117,[16]8.7965,[17]8.2846,[18]8.4225,[19]8.3923,[20]8.4132,[21]8.1658,[22]8.1868,[23]7.8492,[24]7.5119,[25]7.3453,[26]7.1789,[27]6.9903,[28]6.8651,[29]6.9280,[30]6.8684,[31]6.8258,[32]6.8275,[33]6.7513,[34]6.7555,[35]6.8369,[36]6.9360,[37]7.0723,[38]7.0986,[39]7.0883,[40]7.1583,[41]7.1960,[42]7.1972,[43]7.2314,[44]7.2067,[45]7.2120,[46]7.2140,[47]7.3640,[48]7.4420,[49]7.4229,[50]7.4783,
+1.34.613.225 I Final estimate: PPL = 7.4783 +/- 0.17594
+
+# exit 0

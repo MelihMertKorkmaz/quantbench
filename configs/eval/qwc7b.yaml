@@ -1,0 +1,34 @@
+# Qwen2.5-Coder-7B-Instruct: main accuracy study and the ablations (imatrix on/off, calibration domain).
+protocol: qwen_eval
+suite: standard            # humaneval + mbpp; `suite: core` adds BigCodeBench-Instruct full + hard
+size: 7b
+models:
+  - artifact: qwc7b-gguf-BF16-nocal          # 15.2 GB: partial offload to the CPU, accuracy only
+    options: {ngl: auto}
+    accuracy_only: true
+    enabled: false             # skipped for now (CPU offload, ~5 h); run with --only to include it
+  - artifact: qwc7b-gguf-Q8_0-nocal
+    suite: core
+  - artifact: qwc7b-gguf-Q6_K-nocal
+  - artifact: qwc7b-gguf-Q5_K_M-nocal
+  - artifact: qwc7b-gguf-Q4_K_M-nocal
+    suite: core
+  - artifact: qwc7b-gguf-Q3_K_M-nocal
+  - artifact: qwc7b-gguf-Q3_K_M-im-code_v1
+    suite: core
+  - artifact: qwc7b-gguf-Q3_K_M-im-wiki_v1
+  - artifact: qwc7b-gguf-Q2_K-nocal
+  - artifact: qwc7b-gguf-Q2_K-im-code_v1
+    suite: core
+  - artifact: qwc7b-gguf-Q2_K-im-wiki_v1
+  - artifact: qwc7b-exl2-8.0bpw-code_v1
+  - artifact: qwc7b-exl2-6.0bpw-code_v1
+  - artifact: qwc7b-exl2-4.0bpw-code_v1
+    suite: core
+  - artifact: qwc7b-exl2-3.0bpw-code_v1
+  - artifact: qwc7b-exl2-3.0bpw-wiki_v1
+  - artifact: qwc7b-exl2-2.5bpw-code_v1
+  - artifact: qwc7b-exl2-2.5bpw-wiki_v1
+  - artifact: qwc7b-awq-w4g128-code_v1
+    suite: core
+  - artifact: qwc7b-awq-w4g128-wiki_v1

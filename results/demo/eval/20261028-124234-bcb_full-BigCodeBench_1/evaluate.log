@@ -1,0 +1,12 @@
+Reading samples...
+0it [00:00, ?it/s]1it [00:00, 45.89it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]Intercepted command: ['fc-list', '--help']
+Intercepted subprocess run command: (['fc-list', '--help'],)
+Intercepted Popen command: (['fc-list', '--help'],)
+Intercepted command: ['fc-list', '--format=%{file}\\n']
+Intercepted subprocess run command: (['fc-list', '--format=%{file}\\n'],)
+Intercepted Popen command: (['fc-list', '--format=%{file}\\n'],)
+100%|██████████| 1/1 [00:00<00:00,  1.69it/s]100%|██████████| 1/1 [00:00<00:00,  1.69it/s]
+BigCodeBench-Instruct-calibrated (Full)
+Groundtruth is not checked
+pass@1:	1.000

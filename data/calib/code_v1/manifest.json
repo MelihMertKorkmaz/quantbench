@@ -1,0 +1,127 @@
+{
+  "name": "code_v1",
+  "created": "2026-10-25T03:13:48+03:00",
+  "seed": 42,
+  "format": "plain text, no special tokens",
+  "instruct_template": "### Instruction\n{instruction}\n\n### Response\n{response}",
+  "doc_separator": "\n\n",
+  "target_tokens": 262144,
+  "mix_target": {
+    "instruct": 0.7,
+    "pycode": 0.2,
+    "wiki": 0.1
+  },
+  "mix_realized": {
+    "awq": {
+      "instruct": 0.7095,
+      "pycode": 0.1934,
+      "wiki": 0.0972
+    },
+    "exl2_measure": {
+      "instruct": 0.6836,
+      "pycode": 0.2621,
+      "wiki": 0.0543
+    },
+    "exl2": {
+      "instruct": 0.7221,
+      "pycode": 0.1853,
+      "wiki": 0.0927
+    },
+    "imatrix": {
+      "instruct": 0.7024,
+      "pycode": 0.1934,
+      "wiki": 0.1042
+    }
+  },
+  "tool_prefix_tokens": {
+    "awq": 131072,
+    "exl2_measure": 32768,
+    "exl2": 204800,
+    "imatrix": 262144
+  },
+  "tokenizer": {
+    "path": "models/hf/Qwen2.5-Coder-14B-Instruct/tokenizer.json",
+    "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "sources": {
+    "instruct": {
+      "repo": "bigcode/self-oss-instruct-sc2-exec-filter-50k",
+      "revision": "356bb069eee815daa6e23e9a282eeefe1490ad44",
+      "license": "odc-by",
+      "file": "self-oss-instruct/data/train-00000-of-00001.parquet"
+    },
+    "pycode": {
+      "repo": "codeparrot/codeparrot-clean-valid",
+      "revision": "4db92d2ec0c1b4c41eeb439cfae16854511d9dcd",
+      "license": "per file, permissive only",
+      "file": "codeparrot-clean-valid/file-000000000054.json.gz"
+    },
+    "wiki": {
+      "repo": "Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "license": "cc-by-sa-3.0",
+      "file": "wikitext/wikitext-2-raw-v1/train-00000-of-00001.parquet"
+    }
+  },
+  "pycode_filter": {
+    "min_bytes": 1024,
+    "max_bytes": 12000,
+    "max_line": 1000,
+    "min_alpha_frac": 0.25,
+    "licenses": [
+      "apache-2.0",
+      "bsd-2-clause",
+      "bsd-3-clause",
+      "cc0-1.0",
+      "isc",
+      "mit",
+      "unlicense"
+    ]
+  },
+  "pool_sizes": {
+    "instruct": 50661,
+    "pycode": 31906,
+    "wiki": 629
+  },
+  "decontamination": {
+    "humaneval_plus": {
+      "version": "v0.1.9",
+      "problems": 164
+    },
+    "mbpp_plus": {
+      "version": "v0.1.0",
+      "problems": 399
+    },
+    "fields": "HumanEval+: prompt, canonical_solution, test; MBPP+: prompt, canonical_solution, assertion",
+    "ngram_words": 10,
+    "n_bench_ngrams": 36359,
+    "per_source": {
+      "instruct": {
+        "examined": 608,
+        "dropped": 6,
+        "taken": 602,
+        "tokens": 187176
+      },
+      "pycode": {
+        "examined": 51,
+        "dropped": 0,
+        "taken": 51,
+        "tokens": 53687
+      },
+      "wiki": {
+        "examined": 12,
+        "dropped": 0,
+        "taken": 12,
+        "tokens": 27306
+      }
+    }
+  },
+  "n_tokens": 262144,
+  "n_rows": 650,
+  "n_awq_blocks": 512,
+  "files": {
+    "calib.txt": "81619d792067101684f3819558de80a8a3312a638c6ac212750ec38be4d41d68",
+    "calib.parquet": "fa6145dcfba665f51bdf77b12e21fbb636f3b4cf57671371ba0334dd388fc814",
+    "calib_awq.jsonl": "b65b9388d5d53549580954815a8533082ff5de6333196797bf46453cd65a90a3"
+  }
+}

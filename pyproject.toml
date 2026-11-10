@@ -1,0 +1,21 @@
+[project]
+name = "quantbench"
+version = "0.1.0"
+description = "COM4541 Project #32: quantized code LLMs on a consumer laptop GPU"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "docker: needs Docker and the sandbox image (quantbench/evalplus:0.4.0.dev2-qb1)",
+    "gpu: loads a model on the GPU",
+]
+filterwarnings = ["ignore:invalid escape sequence:SyntaxWarning"]
+
+[tool.coverage.run]
+source = ["harness"]
+# Not importable in the main venv's process: the EXL2 and vLLM workers run in .venv-exl2 / .venv-vllm, and the
+# two sandbox scripts run only inside the Docker image. They are exercised by the smoke runs (configs/eval/smoke.yaml).
+omit = ["harness/workers/exl2.py", "harness/workers/vllm.py",
+        "harness/sandbox/patch_evalplus.py", "harness/sandbox/probe_runner.py"]

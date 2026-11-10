@@ -1,0 +1,54 @@
+Reading samples...
+0it [00:00, ?it/s]20it [00:00, 578.81it/s]
+  0%|          | 0/20 [00:00<?, ?it/s]Intercepted command: ['fc-list', '--help']
+Intercepted subprocess run command: (['fc-list', '--help'],)
+Intercepted Popen command: (['fc-list', '--help'],)
+Intercepted command: ['fc-list', '--format=%{file}\\n']
+Intercepted subprocess run command: (['fc-list', '--format=%{file}\\n'],)
+Intercepted Popen command: (['fc-list', '--format=%{file}\\n'],)
+  5%|▌         | 1/20 [00:00<00:12,  1.54it/s]Intercepted command: ['fc-list', '--help']
+Intercepted subprocess run command: (['fc-list', '--help'],)
+Intercepted Popen command: (['fc-list', '--help'],)
+Intercepted command: ['fc-list', '--format=%{file}\\n']
+Intercepted subprocess run command: (['fc-list', '--format=%{file}\\n'],)
+Intercepted Popen command: (['fc-list', '--format=%{file}\\n'],)
+Intercepted command: ['fc-list', '--help']
+Intercepted subprocess run command: (['fc-list', '--help'],)
+Intercepted Popen command: (['fc-list', '--help'],)
+Intercepted command: ['fc-list', '--format=%{file}\\n']
+Intercepted subprocess run command: (['fc-list', '--format=%{file}\\n'],)
+Intercepted Popen command: (['fc-list', '--format=%{file}\\n'],)
+ 15%|█▌        | 3/20 [00:00<00:03,  4.32it/s]Intercepted command: ['fc-list', '--help']
+Intercepted subprocess run command: (['fc-list', '--help'],)
+Intercepted Popen command: (['fc-list', '--help'],)
+Intercepted command: ['fc-list', '--format=%{file}\\n']
+Intercepted subprocess run command: (['fc-list', '--format=%{file}\\n'],)
+Intercepted Popen command: (['fc-list', '--format=%{file}\\n'],)
+Intercepted command: ['fc-list', '--help']
+Intercepted subprocess run command: (['fc-list', '--help'],)
+Intercepted Popen command: (['fc-list', '--help'],)
+Intercepted command: ['fc-list', '--format=%{file}\\n']
+Intercepted subprocess run command: (['fc-list', '--format=%{file}\\n'],)
+Intercepted Popen command: (['fc-list', '--format=%{file}\\n'],)
+Intercepted command: ['fc-list', '--help']
+Intercepted subprocess run command: (['fc-list', '--help'],)
+Intercepted Popen command: (['fc-list', '--help'],)
+Intercepted command: ['fc-list', '--format=%{file}\\n']
+Intercepted subprocess run command: (['fc-list', '--format=%{file}\\n'],)
+Intercepted Popen command: (['fc-list', '--format=%{file}\\n'],)
+ 25%|██▌       | 5/20 [00:01<00:02,  6.06it/s] 35%|███▌      | 7/20 [00:01<00:02,  5.41it/s] 40%|████      | 8/20 [00:01<00:02,  5.71it/s]Intercepted command: ['fc-list', '--help']
+Intercepted subprocess run command: (['fc-list', '--help'],)
+Intercepted Popen command: (['fc-list', '--help'],)
+Intercepted command: ['fc-list', '--format=%{file}\\n']
+Intercepted subprocess run command: (['fc-list', '--format=%{file}\\n'],)
+Intercepted Popen command: (['fc-list', '--format=%{file}\\n'],)
+Intercepted command: ['fc-list', '--help']
+Intercepted subprocess run command: (['fc-list', '--help'],)
+Intercepted Popen command: (['fc-list', '--help'],)
+Intercepted command: ['fc-list', '--format=%{file}\\n']
+Intercepted subprocess run command: (['fc-list', '--format=%{file}\\n'],)
+Intercepted Popen command: (['fc-list', '--format=%{file}\\n'],)
+ 50%|█████     | 10/20 [00:01<00:01,  7.78it/s] 70%|███████   | 14/20 [00:02<00:00, 10.08it/s] 80%|████████  | 16/20 [00:02<00:00,  8.69it/s] 85%|████████▌ | 17/20 [00:02<00:00,  7.91it/s] 90%|█████████ | 18/20 [00:02<00:00,  7.76it/s]100%|██████████| 20/20 [00:13<00:00,  2.08s/it]100%|██████████| 20/20 [00:13<00:00,  1.43it/s]
+BigCodeBench-Instruct-calibrated (Hard)
+Groundtruth is not checked
+pass@1:	0.100

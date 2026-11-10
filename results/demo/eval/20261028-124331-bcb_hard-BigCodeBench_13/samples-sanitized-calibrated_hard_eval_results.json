@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-28 09:43",
+  "eval": {
+    "BigCodeBench/13": [
+      {
+        "task_id": "BigCodeBench/13",
+        "solution": "import subprocess\nimport ftplib\nimport os\ndef task_func(ftp_server='ftp.dlptest.com', ftp_user='dlpuser', ftp_password='rNrKYTX9g7z3RgJRmxWuGHbeu', ftp_dir='/ftp/test'):\n\n    pass\nimport subprocess\nimport ftplib\nimport os\ndef task_func(ftp_server='ftp.dlptest.com', ftp_user='dlpuser', ftp_password='rNrKYTX9g7z3RgJRmxWuGHbeu', ftp_dir='/ftp/test'):\n    filenames = []\n    try:\n        # Connect to the FTP server\n        ftp = ftplib.FTP(ftp_server)\n        ftp.login(user=ftp_user, passwd=ftp_password)\n        ftp.cwd(ftp_dir)\n        \n        # List all files in the directory\n        files = ftp.nlst()\n        \n        # Attempt to download each file\n        for file in files:\n            filenames.append(file)\n            try:\n                with open(file, 'wb') as local_file:\n                    ftp.retrbinary('RETR ' + file, local_file.write)\n            except Exception as e:\n                print(f\"Failed to download file {file}: {str(e)}\")\n        \n        # Close the FTP connection\n        ftp.quit()\n    \n    except ftplib.all_errors as e:\n        print(f\"Failed to connect to FTP server {ftp_server}: {str(e)}\")\n        return []\n    \n    except Exception as e:\n        print(f\"Failed to log into FTP server {ftp_server} with user {ftp_user}: {str(e)}\")\n        return []\n    \n    return filenames",
+        "status": "fail",
+        "details": {
+          "test_case_2": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.10/unittest/mock.py\", line 1379, in patched\n    return func(*newargs, **newkeywargs)\n  File \"__test__.py\", line 71, in test_case_2\nAssertionError: Exception not raised\n",
+          "test_case_3": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.10/unittest/mock.py\", line 1379, in patched\n    return func(*newargs, **newkeywargs)\n  File \"__test__.py\", line 79, in test_case_3\nAssertionError: Exception not raised\n",
+          "test_case_4": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.10/unittest/mock.py\", line 1379, in patched\n    return func(*newargs, **newkeywargs)\n  File \"__test__.py\", line 87, in test_case_4\nAssertionError: Exception not raised\n",
+          "test_case_5": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.10/unittest/mock.py\", line 1379, in patched\n    return func(*newargs, **newkeywargs)\n  File \"__test__.py\", line 95, in test_case_5\nAssertionError: Exception not raised\n"
+        }
+      }
+    ]
+  }
+}

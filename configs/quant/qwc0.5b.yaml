@@ -1,0 +1,14 @@
+# Pipeline smoke test on Qwen2.5-Coder-0.5B-Instruct (not part of the study).
+# One of each step type, so every wrapper and tool path runs once.
+size: 0.5b
+gguf:
+  plain: [Q8_0, Q4_K_M, Q2_K]
+  imatrix:
+    code_v1: [Q4_K_M]
+  kld_base:
+    chunks: 10
+    texts: [code_heldout]
+exl2:
+  code_v1: [4.0]
+awq:
+  calib: [code_v1]
