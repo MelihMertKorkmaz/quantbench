@@ -12,7 +12,8 @@
 \usepackage{titlesec}
 \usepackage{caption}
 \usepackage{float}
-\usepackage{placeins}
+\usepackage[section]{placeins}
+\usepackage{needspace}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc}
 \usepackage[hidelinks]{hyperref}
@@ -50,6 +51,8 @@
 \captionsetup[figure]{name=Fig.,labelsep=period,font=small,skip=6pt}
 \captionsetup[table]{name=TABLE,labelsep=newline,font={small,sc},justification=centering,skip=4pt}
 
+% The comparison tables are placed exactly after their lead text ([H]). \Needspace before each lead keeps the
+% heading, the lead and its table on one page: the value is the table height plus a few lines.
 % Let text fill the space around the comparison tables instead of leaving half-empty pages.
 \renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.7}
 \renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.8}
@@ -277,7 +280,8 @@ Strengths & Peer reviewed twice; a real laptop GPU; GGUF in a common local runti
 Weaknesses & Ollama files with an unknown recipe and unstated k-quant type; only 8, 5 and 4 bits; no
   full-precision run on the laptop GPU; no paired test of the quantization effect per model, so drops like the
   one above are not discussed; temperature 0.1 instead of greedy decoding. \\ \rowsep
-Our view & The study closest to this project's setting. A consumer GPU alone is therefore not a gap. \\
+Our view & The study closest to this project's setting: GGUF files on a laptop GPU. It does not compare
+  formats or speed across bit-widths on that GPU. \\
 \end{card}
 
 \subsection{\texorpdfstring{Patodiya, 2026: Broken on arrival~\cite{patodiya2026broken}}{Patodiya, 2026: Broken on arrival}}
@@ -389,7 +393,7 @@ Strengths & Peer reviewed (workshop); EvalPlus tests on a consumer GPU; static a
 Weaknesses & Baselines far below published scores point to prompt or answer-extraction problems; an 11-point loss
   at 8 bits, as large as at 4 bits, goes against every other study; one sample per task, no significance tests; no speed or memory data;
   older models. \\ \rowsep
-Our view & EvalPlus has been used on a consumer GPU before. The low baselines are the clearest reason to check
+Our view & It shows that EvalPlus works on a consumer GPU. The low baselines are the clearest reason to check
   full-precision scores against published numbers before trusting any quantized result. \\
 \end{card}
 
@@ -473,11 +477,17 @@ Our view & The starting point of this research line and the paper Giagnorio et a
 \section{Comparison}
 \label{sec:comparison}
 
-Table~\ref{tab:settings} puts the settings side by side. Table~\ref{tab:coverage} shows which aspects each study
-covers, with this project as the last row. Table~\ref{tab:themes} groups the findings by theme, and
-Table~\ref{tab:numbers} collects published numbers that the project can compare against.
+This section compares the ten studies in four tables: their settings, what they cover, what they find and the
+numbers they publish.
 
-\begin{table}[!htbp]
+\Needspace*{0.62\textheight}
+\subsection{Settings}
+Table~\ref{tab:settings} puts the settings side by side. The hardware ranges from laptop CPUs to data-centre
+GPUs: five studies use a data-centre GPU, three a consumer GPU (Alizadeh, Patodiya and Melin), and Nyamsuren and
+Kurt only CPUs; Giagnorio et al.\ do not state theirs. The benchmarks also differ, from Python generation to Lua, Java repair and general tasks, so
+absolute scores can rarely be compared across rows.
+
+\begin{table}[H]
 \caption{Settings of the reviewed studies}
 \label{tab:settings}
 \centering\footnotesize
@@ -511,10 +521,14 @@ Wei 2023~\cite{wei2023greener} (ESEC/FSE) & CodeGen, InCoder up to 16B & Int8 W8
 \end{tabularx}
 \end{table}
 
-Table~\ref{tab:coverage} includes columns where this project is weak (energy, several model families, languages
-other than Python), so that the comparison is not built only from the project's own design choices.
+\Needspace*{0.6\textheight}
+\subsection{Coverage}
+Table~\ref{tab:coverage} shows which aspects each study covers, with this project as the last row. A column with
+few marks is an aspect that the reviewed studies rarely test: none of them includes EXL2 or prompting strategies,
+and only two test the calibration domain. The table also lists aspects this project does not cover: energy,
+several model families and languages other than Python.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Coverage of the reviewed studies and of this project}
 \label{tab:coverage}
 \centering\footnotesize
@@ -555,7 +569,13 @@ this project, code quality is covered through the failure taxonomy and the sandb
 analysis; energy is not measured; all models come from the Qwen2.5-Coder family and all tasks are in Python.}
 \end{table}
 
-\begin{table}[!htbp]
+\Needspace*{0.72\textheight}
+\subsection{Findings by theme}
+Table~\ref{tab:themes} groups the findings by theme. For each theme it gives what the studies agree on, where they
+disagree or leave the question open, and which studies the row is based on. Section~\ref{sec:discussion}
+discusses these points in more detail.
+
+\begin{table}[H]
 \caption{Findings grouped by theme}
 \label{tab:themes}
 \centering\footnotesize
@@ -588,7 +608,12 @@ Code quality & Static code quality is mostly kept & Melin's low baselines make i
 \end{tabularx}
 \end{table}
 
-\begin{table}[!htbp]
+\Needspace*{0.72\textheight}
+\subsection{Published numbers}
+Table~\ref{tab:numbers} collects published pass rates by bit-width, so that the results of this project can be
+placed next to them. Bold marks a loss of 5 points or more against the highest precision in the same row.
+
+\begin{table}[H]
 \caption{Published pass rates by bit-width (percent)}
 \label{tab:numbers}
 \centering\footnotesize
@@ -695,10 +720,12 @@ Five weaknesses appear again and again.
         published values.
 \end{enumerate}
 
+\Needspace*{0.66\textheight}
 \subsection{From the literature to the project design}
-Table~\ref{tab:lessons} lists the lessons that shaped the design of Project \#32.
+Table~\ref{tab:lessons} lists the lessons that shaped the design of Project \#32. Each row names a lesson, the
+studies it comes from and the design choice it led to. Section~\ref{sec:gap} then states what remains open.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \caption{Lessons from the literature and how the project uses them}
 \label{tab:lessons}
 \centering\footnotesize
@@ -737,11 +764,11 @@ A larger model at low precision may beat a smaller one & Giagnorio, Nyamsuren, A
 \section{Research Gap and How the Project Addresses It}
 \label{sec:gap}
 
-Table~\ref{tab:coverage} shows what the reviewed studies cover. Consumer
-GPUs~\cite{alizadeh2026cost,melin2026peril,patodiya2026broken} and the EvalPlus
-tests~\cite{kurtic2025bf16,melin2026peril,patodiya2026broken} are no longer missing. The failure of uncalibrated
-low-bit Qwen2.5-Coder-3B files and their rescue by an imatrix are also already reported~\cite{patodiya2026broken}.
-What none of the reviewed studies does is the following:
+Table~\ref{tab:coverage} shows what the reviewed studies cover. Some aspects of the question are covered:
+consumer GPUs in~\cite{alizadeh2026cost,melin2026peril,patodiya2026broken}, the EvalPlus tests
+in~\cite{kurtic2025bf16,melin2026peril,patodiya2026broken}, and Patodiya reports the failure of uncalibrated
+low-bit Qwen2.5-Coder-3B files and their rescue by an imatrix~\cite{patodiya2026broken}. None of the reviewed
+studies, however, does the following:
 \begin{enumerate}[label=(\alph*)]
   \item compare GGUF with and without imatrix, AWQ and EXL2 made from the same checkpoint, across the ladder from
         8 to about 2 bits;
@@ -781,11 +808,6 @@ disagreement follows the runtime and the hardware. Consumer GPUs and the stricte
 recent studies, but none of them compares GGUF, AWQ and EXL2 from one checkpoint across bit-widths with speed
 measured on the same GPU. That gap, together with the calibration, equal-memory and prompting questions, defines
 the research questions of Project \#32.
-
-\medskip
-\noindent\textbf{Use of AI assistance.} I used AI assistants as a learning aid and an advisor for this review: to
-help search for papers, explain methods and papers, and give feedback on my drafts. The selection, the evaluation
-and the final text are my own, and I am responsible for them.
 
 % ---------------------------------------------------------------- references
 \FloatBarrier
