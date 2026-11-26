@@ -8,6 +8,10 @@ committed here: this script downloads it into third_party/ (git-ignored) and che
 The data JSON (BigCodeBench v0.1.0_hf, Apache-2.0) is pinned in data/benchmarks/ and copied next to the code,
 where Qwen's data loader expects it.
 
+Reference files of Qwen's EvalPlus protocol (same repository and commit, `qwencoder-eval/instruct/eval_plus/`), and
+the two EvalPlus files of the version Qwen vendors (evalplus/evalplus@899b2b3, Apache-2.0): read only, by
+docs/refs/qwen_eval_protocol.md and one test. They go to third_party/qwen_eval_ref/.
+
 NLTK data (nltk/nltk_data, gh-pages): five packages that BigCodeBench tasks download at run time, which our offline
 sandbox cannot do. Checked against NLTK's index (MD5) when pinned on 2026-10-28, then by SHA256; unpacked into
 third_party/nltk_data/ the way nltk.download does, and mounted read-only at /usr/share/nltk_data in the sandbox.
@@ -49,6 +53,23 @@ FILES = {
 DATA = {"bigcodebench_v0.1.0_hf_full.json": "data/bigcodebench_full.json",
         "bigcodebench_v0.1.0_hf_hard.json": "data/bigcodebench_hard.json"}
 
+REF_DEST = ROOT / "third_party" / "qwen_eval_ref"
+EVALPLUS_COMMIT = "899b2b31bbe8d6e12337b865a8aa03fcd57c1121"
+# local name -> (URL, SHA256)
+REFS = {
+    "generate.py": (f"https://raw.githubusercontent.com/QwenLM/Qwen3-Coder/{COMMIT}/qwencoder-eval/instruct/eval_plus/generate.py",
+                    "decd6f5cf803ba905439f2766a6f64108bde48f1502a67ae14a6c24576c82b5b"),
+    "model.py": (f"https://raw.githubusercontent.com/QwenLM/Qwen3-Coder/{COMMIT}/qwencoder-eval/instruct/eval_plus/model.py",
+                 "5daaff624619433ae2319234f4790082317a3e58a727e60d872e1a469ac75eec"),
+    "requirements.txt": (f"https://raw.githubusercontent.com/QwenLM/Qwen3-Coder/{COMMIT}/qwencoder-eval/instruct/eval_plus/requirements.txt",
+                         "b791653d6493e1deafa81d1226cefcf7f209311261852eb318f15c272d0e836d"),
+    "test.sh": (f"https://raw.githubusercontent.com/QwenLM/Qwen3-Coder/{COMMIT}/qwencoder-eval/instruct/eval_plus/test.sh",
+                "f6630cfc0e49bc9b36efe68626f58a7d8515cbc3c781a574b148ffce739c0558"),
+    "evalplus_899b2b3_sanitize.py": (f"https://raw.githubusercontent.com/evalplus/evalplus/{EVALPLUS_COMMIT}/evalplus/sanitize.py",
+                                     "0a93a25f22bf3f46ecedd62a9bdd5414cc54ca069dab188267201924fbb0a0a7"),
+    "evalplus_899b2b3_setup.cfg": (f"https://raw.githubusercontent.com/evalplus/evalplus/{EVALPLUS_COMMIT}/setup.cfg",
+                                   "3864b65f692d00546a4b73c4f9e20014afd640795ecbe0aef5e9e3edf6be603a"),
+}
 
 NLTK_BASE = "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/"
 NLTK_DEST = ROOT / "third_party" / "nltk_data"
@@ -87,6 +108,20 @@ def fetch() -> None:
     print(f"ok: {len(FILES)} files + {len(DATA)} data files in {DEST.relative_to(ROOT)}")
 
 
+def fetch_refs() -> None:
+    for name, (url, digest) in REFS.items():
+        out = REF_DEST / name
+        if out.exists() and sha256(out.read_bytes()) == digest:
+            continue
+        with urllib.request.urlopen(url, timeout=60) as r:
+            data = r.read()
+        if sha256(data) != digest:
+            raise SystemExit(f"SHA256 mismatch for {name}: upstream changed; do not use it unchecked")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(data)
+    print(f"ok: {len(REFS)} reference files in {REF_DEST.relative_to(ROOT)}")
+
+
 def safe_extract(zf: zipfile.ZipFile, dest: Path) -> None:
     """Unzip, refusing members that would land outside dest."""
     root = dest.resolve()
@@ -114,5 +149,6 @@ def fetch_nltk() -> None:
 
 if __name__ == "__main__":
     fetch()
+    fetch_refs()
     fetch_nltk()
     sys.exit(0)

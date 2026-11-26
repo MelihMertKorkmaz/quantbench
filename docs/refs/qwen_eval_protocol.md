@@ -1,7 +1,8 @@
 # Qwen2.5-Coder evaluation protocol (EvalPlus, instruct models)
 
 Source: `QwenLM/Qwen2.5-Coder` (now redirects to `QwenLM/Qwen3-Coder`), path `qwencoder-eval/instruct/eval_plus/`,
-commit `33bc6aabd7791ad7b32f7e92104f11f2359ba890` (fetched 2026-10-27). Copies: `docs/refs/qwen_eval/*.txt`.
+commit `33bc6aabd7791ad7b32f7e92104f11f2359ba890` (fetched 2026-10-27). The repository declares no license, so the files are not copied here:
+`scripts/fetch_third_party.py` downloads them, pinned by SHA256, into `third_party/qwen_eval_ref/`.
 These are the files behind the published HumanEval(+) / MBPP(+) numbers of the Qwen2.5-Coder technical report.
 
 ## What they do
@@ -24,7 +25,7 @@ These are the files behind the published HumanEval(+) / MBPP(+) numbers of the Q
 - But `test.sh` runs `python -m evalplus.sanitize` inside the folder, and the folder vendors EvalPlus as a git submodule
   at `evalplus/evalplus@899b2b3` (2024-05-14). There, `sanitize` is the tree-sitter version with a CLI (0.2.1's
   `sanitize.py` has no CLI), and the data defaults are HumanEval+ **v0.1.10** and MBPP+ **v0.2.0** (378 tasks).
-  The folder also vendors `tree-sitter-python`. Copy: `qwen_eval/evalplus_899b2b3_sanitize.py.txt`.
+  The folder also vendors `tree-sitter-python`. Fetched as `third_party/qwen_eval_ref/evalplus_899b2b3_sanitize.py`.
 - So the published numbers are on one of the two data versions, most likely sanitized with the tree-sitter sanitizer.
   We therefore score **both** versions and report both. The image `ganler/evalplus` (0.4.0.dev2) has the same
   tree-sitter sanitizer lineage and both data versions can be forced with `HUMANEVAL_OVERRIDE_PATH` / `MBPP_OVERRIDE_PATH`.

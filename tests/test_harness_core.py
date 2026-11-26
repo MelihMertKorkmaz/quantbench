@@ -7,7 +7,7 @@ QWEN = prompts.get("qwen_eval")
 
 
 def test_qwen_prompt_matches_reference_text():
-    # Exact text of ChatML.codegen in Qwen's model.py (docs/refs/qwen_eval/model.py.txt), prompt stripped.
+    # Exact text of ChatML.codegen in Qwen's model.py (fetched by scripts/fetch_third_party.py), prompt stripped.
     expected = ("<|im_start|>system\n"
                 "You are an intelligent programming assistant to produce Python algorithmic solutions<|im_end|>\n"
                 "<|im_start|>user\nCan you complete the following Python function?\n"
@@ -16,7 +16,10 @@ def test_qwen_prompt_matches_reference_text():
 
 
 def test_qwen_prompt_text_is_in_the_reference_file():
-    ref = (tasks.ROOT / "docs/refs/qwen_eval/model.py.txt").read_text()
+    path = tasks.ROOT / "third_party/qwen_eval_ref/model.py"
+    if not path.exists():
+        pytest.skip("run scripts/fetch_third_party.py first")
+    ref = path.read_text()
     assert prompts.QWEN_SYSTEM in ref and "Can you complete the following Python function?" in ref
     for stop in prompts.QWEN_STOPS:
         assert repr(stop)[1:-1].replace("'", '"') in ref.replace("'", '"')
